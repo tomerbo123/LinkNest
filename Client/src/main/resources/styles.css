@@ -1,0 +1,100 @@
+/* LinkedNest - dark blue theme */
+
+.root-background {
+    -fx-background-color: linear-gradient(to bottom right, #030712, #0a1930, #123262);
+}
+
+.card {
+    -fx-background-color: rgba(17, 34, 64, 0.88);
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-border-color: rgba(100, 181, 246, 0.25);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 35, 0.25, 0, 12);
+}
+
+.logo-text {
+    -fx-text-fill: #64b5f6;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.header-title {
+    -fx-text-fill: #eaf1fb;
+    -fx-font-size: 21px;
+    -fx-font-weight: 600;
+}
+
+.header-subtitle {
+    -fx-text-fill: #8fa3c0;
+    -fx-font-size: 12.5px;
+}
+
+.field-label {
+    -fx-text-fill: #b8c7de;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.input-field {
+    -fx-background-color: #0d1f3c;
+    -fx-text-fill: #e8eef7;
+    -fx-prompt-text-fill: #5c7395;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #1e3a5f;
+    -fx-border-width: 1;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+}
+
+.input-field:focused {
+    -fx-border-color: #3a7bd5;
+    -fx-background-color: #10254a;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #1e5fbf, #3a7bd5);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-padding: 11 0 11 0;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #2a6dd0, #4c8fe6);
+}
+
+.primary-button:pressed {
+    -fx-background-color: linear-gradient(to right, #16509e, #2f6cc0);
+}
+
+.toggle-label {
+    -fx-text-fill: #8fa3c0;
+    -fx-font-size: 12px;
+}
+
+.toggle-link {
+    -fx-text-fill: #64b5f6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.toggle-link:hover {
+    -fx-text-fill: #90caf9;
+    -fx-underline: true;
+}
+
+.forgot-link {
+    -fx-text-fill: #5c88c4;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.forgot-link:hover {
+    -fx-text-fill: #8fb3e0;
+    -fx-underline: true;
+}
