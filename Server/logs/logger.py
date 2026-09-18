@@ -1,13 +1,10 @@
 import logging
 import os
-from dotenv import load_dotenv
 
 logger_source = "LOGGER"
 
-archived_path = os.getenv("archived_logs_path")
-log_path = os.getenv("logging_path")
-
-print(log_path)
+archived_path = os.getenv("archived_logs_dir")
+log_path = os.getenv("logging_dir")
 
 def santize_name(name):
     return name.replace(":", "-").replace(" ", "_")
@@ -31,6 +28,8 @@ def critical(source : str, message : str):
 def warning(source : str, message : str):
     log(source, message, logging.WARNING)
 
+def error(source : str, message : str):
+    log(source, message, logging.ERROR)
 
 def set_up():
     name = archive_and_get_new()

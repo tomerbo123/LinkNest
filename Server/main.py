@@ -7,6 +7,7 @@ load_dotenv()
 
 import logs.logger as logger
 from utils import client_utils, custom_errors
+from my_cryptography import cryptography
 
 handlers = {
             "310": client_utils.handle_disconnection,
@@ -31,7 +32,6 @@ handlers = {
 
 logger_source = "SERVER"
 
-
 error_message = lambda e : f"An error occured while handling client: {e}"
 
 class Server:
@@ -43,7 +43,11 @@ class Server:
         self.address = ('', 5555)
         self.server.bind(self.address)
         self.server.listen()
+
+        # {user : (client, addr)} so a string to a tuple.
         self.connected_users = {}
+
+        # [client sockets]
         self.clients = []
         self.mutex = Lock()
 
