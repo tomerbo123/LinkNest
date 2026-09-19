@@ -6,30 +6,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import logs.logger as logger
-from utils import client_utils, custom_errors
-from utils.server_utils import Constants, ServerUtils
-from my_cryptography.cryptography import CryptoHandler
 
-handlers = {
-            "310": client_utils.handle_disconnection,
-            "500": client_utils.handle_starting_call,
-            "600": client_utils.handle_adding_friend_request,
-            "601": client_utils.handle_accepting_friend,
-            "602": client_utils.handle_not_accepting_friend,
-            "603": client_utils.handle_removing_friend,
-            "700": client_utils.handle_adding_message,
-            "710": client_utils.handle_entering_chat,
-            "800": client_utils.handle_creating_group,
-            "802": client_utils.handle_joining_group,
-            "804": client_utils.handle_entering_group,
-            "806": client_utils.handle_joining_group_call,
-            "808": client_utils.handle_sending_group_message,
-            "810": client_utils.handle_leaving_group_call,
-            "850": client_utils.handle_fetch_chats,
-            "860": client_utils.handle_fetch_members,
-            "870": client_utils.handle_exit_group,
-            "880": client_utils.handle_remove_member,
-        }
+from utils import custom_errors
+from utils.client_utils import ClientHandlers
+from utils.server_utils import Constants, ServerUtils
+from utils.Clients import Clients
+from utils.ConnectedUsers import ConnectedUsers
+from utils.Cryptos import Cryptos
+from my_cryptography.cryptography import CryptoHandler
 
 logger_source = "SERVER"
 
@@ -46,19 +30,18 @@ class Server:
         self.server.listen()
 
         # {identifier : (client, addr)} so a string to a tuple.
-        self.connected_users : dict[str, tuple[socket.socket, tuple]]
+        self.connected_users = ConnectedUsers()
 
         # [client sockets]
-        self.clients : list[socket.socket]
+        self.clients = Clients()
 
         # {client socket : CryptoHandler} so it will be easy to access a clients crypto file (which has the symmetric key).
-        self.cryptos : dict[socket.socket, CryptoHandler]
-        
-        self.mutex = Lock()
+        self.cryptos = Cryptos()
+
+        #set the client handlers object
+        self.ch = ClientHandlers(self.connected_users, self.cryptos, self.mutex)
 
         logger.log(logger_source, "Finished setting up server - Server is listening")
-
-        #set up the database handlers, preferably with AWS
     
     def start_server(self):
         while True:
@@ -78,7 +61,7 @@ class Server:
             client.send(public_key)
             encrypted_key = client.recv(1024)
             crypto.set_symmetric_key(crypto.decrypt(encrypted_key))
-            self.cryptos[client] = crypto
+            self.cryptos.add(client, crypto)
             logger.log(logger_source, f"Finished cryptography exchange with client: {addr}.")
 
             Thread(target = self.handle_client, args = (client, addr))
@@ -89,8 +72,9 @@ class Server:
 
     def handle_client(self, client : socket.socket, addr : tuple):
         logger.log(logger_source, f"Established Communication with CLIENT {addr}")
-        with self.mutex:
-            self.clients.append(client)
+
+        self.clients.add(client)
+
         crashed = False
         connected = False
         connection_attempt = 0
@@ -101,8 +85,9 @@ class Server:
                 if not received:
                     raise custom_errors.BuggedPythonReceiving
                 
-                decrypted = self.cryptos[client].decrypt_with_symmetric_key(received).decode()
+                decrypted = self.cryptos.get(client).decrypt_with_symmetric_key(received).decode()
                 logger.log(logger_source, f"Received message from CLIENT {addr}:  {decrypted}")
+
                 splitted = decrypted.decode().split("\n")
 
                 if splitted[0] != Constants.BASE_PROTOCOL:
@@ -113,10 +98,10 @@ class Server:
                         message = Constants.ACTION_NOT_ALLOWED
                         connection_attempt += 1
                     else:
-                        handler = handlers.get(splitted[1])
+                        handler = self.ch.get(splitted[1])
                         message = handler(splitted)
                 else:
-                    handler = handlers.get(splitted[1])
+                    handler = self.ch.get(splitted[1])
                     if not handler:
                         message = Constants.ACTION_NOT_ALLOWED
                     else:
@@ -124,7 +109,7 @@ class Server:
 
                 logger.log(logger_source, f"Sending back to client {addr}: {message}")
                 encrypted = message.encode()
-                client.send(self.cryptos[client].decrypt(encrypted))
+                client.send(self.cryptos.get(client).decrypt(encrypted))
 
             except Exception as e:
                 crashed = True
