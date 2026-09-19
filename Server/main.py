@@ -7,6 +7,7 @@ load_dotenv()
 
 import logs.logger as logger
 from utils import client_utils, custom_errors
+from utils.server_utils import Constants, ServerUtils
 from my_cryptography.cryptography import CryptoHandler
 
 handlers = {
@@ -44,11 +45,15 @@ class Server:
         self.server.bind(self.address)
         self.server.listen()
 
-        # {user : (client, addr)} so a string to a tuple.
-        self.connected_users = {}
+        # {identifier : (client, addr)} so a string to a tuple.
+        self.connected_users : dict[str, tuple[socket.socket, tuple]]
 
         # [client sockets]
-        self.clients = []
+        self.clients : list[socket.socket]
+
+        # {client socket : CryptoHandler} so it will be easy to access a clients crypto file (which has the symmetric key).
+        self.cryptos : dict[socket.socket, CryptoHandler]
+        
         self.mutex = Lock()
 
         logger.log(logger_source, "Finished setting up server - Server is listening")
@@ -64,45 +69,66 @@ class Server:
             except Exception as e:
                 logger.critical(logger_source, error_message(e))
 
-    def handle_connection(self, client, addr):
+    def handle_connection(self, client : socket.socket, addr : tuple):
         #this function only accepts a CLIENT, not a user, we don't know the user yet
+        crypto = CryptoHandler()
+        public_key = crypto.get_public_key_bytes()
         try:
-            """
-            to do: VALIDATION!
-
-            received = client.recv(1024)
-            message = "LNP\n100"
-            client.send(message.encode())
-            """
+            #handle the cryptography exchange.
+            client.send(public_key)
+            encrypted_key = client.recv(1024)
+            crypto.set_symmetric_key(crypto.decrypt(encrypted_key))
+            self.cryptos[client] = crypto
+            logger.log(logger_source, f"Finished cryptography exchange with client: {addr}.")
 
             Thread(target = self.handle_client, args = (client, addr))
+            logger.log(logger_source, f"Client {addr} was accepted.")
         except Exception as e:
             logger.critical(logger_source, error_message(e))
 
-    def handle_client(self, client, addr):
+
+    def handle_client(self, client : socket.socket, addr : tuple):
         logger.log(logger_source, f"Established Communication with CLIENT {addr}")
         with self.mutex:
             self.clients.append(client)
-            crashed = False
+        crashed = False
+        connected = False
+        connection_attempt = 0
 
-            #firstly we need to determine the user.
+        while not crashed:
+            try:
+                received = client.recv(1024)
+                if not received:
+                    raise custom_errors.BuggedPythonReceiving
+                
+                decrypted = self.cryptos[client].decrypt_with_symmetric_key(received).decode()
+                logger.log(logger_source, f"Received message from CLIENT {addr}:  {decrypted}")
+                splitted = decrypted.decode().split("\n")
 
-            while not crashed:
-                try:
-                    received = client.recv(1024)
-                    if not received:
-                        raise custom_errors.BuggedPythonReceiving
-                    """
-                    some code to decrypt, for now we just decode :)  :
-                    """
-                    splitted = received.decode().split("\n")
-                    if splitted[0] != "LNP":
-                        raise custom_errors.InvalidProtocolError
+                if splitted[0] != Constants.BASE_PROTOCOL:
+                    raise custom_errors.InvalidProtocolError
 
-                except Exception as e:
-                    crashed = True
-                    logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
+                if not connected:
+                    if splitted[1] != "200" and splitted[1] != "210":
+                        message = Constants.ACTION_NOT_ALLOWED
+                        connection_attempt += 1
+                    else:
+                        handler = handlers.get(splitted[1])
+                        message = handler(splitted)
+                else:
+                    handler = handlers.get(splitted[1])
+                    if not handler:
+                        message = Constants.ACTION_NOT_ALLOWED
+                    else:
+                        message = handler(splitted)
 
+                logger.log(logger_source, f"Sending back to client {addr}: {message}")
+                encrypted = message.encode()
+                client.send(self.cryptos[client].decrypt(encrypted))
+
+            except Exception as e:
+                crashed = True
+                logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
             
 if __name__ == "__main__":
     server = Server()
