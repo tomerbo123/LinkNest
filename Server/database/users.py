@@ -4,8 +4,6 @@ import string
 import json
 import os
 
-#TODO: switch all prints to log outputs
-
 logger_source = "USERS-D"
 
 DB_DIR = os.getenv("databases_base_dir")

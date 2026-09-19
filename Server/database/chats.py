@@ -1,14 +1,11 @@
 import sqlite3
 import random
 import string
-import json
 import os
 from logs import logger
 
 logger_source = "CHATS-D"
 
-DB_DIR = os.getenv("databases_base_dir", "data")
-DB_FILE = os.path.join(DB_DIR, "groups.db")
 CHATS_DIR = os.getenv("chats_database", "data")
 
 def get_chat_db_connection(chat_id: str):
@@ -23,9 +20,9 @@ def get_chat_db_connection(chat_id: str):
 def setup_chat_db(chat_id: str):
     create_table_query = """
     CREATE TABLE IF NOT EXISTS messages (
-        message_id TEXT PRIMARY KEY,
-        sender_id TEXT NOT NULL,
-        content TEXT NOT NULL,
+        message_id TEXT PRIMARY KEY, 
+        sender_id TEXT NOT NULL, 
+        content TEXT NOT NULL, 
         timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     );
     """

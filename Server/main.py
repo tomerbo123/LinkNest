@@ -2,12 +2,12 @@ import socket
 from threading import Thread, Lock
 import traceback
 from dotenv import load_dotenv
-load_dotenv()
 
+load_dotenv()
 
 import logs.logger as logger
 from utils import client_utils, custom_errors
-from my_cryptography import cryptography
+from my_cryptography.cryptography import CryptoHandler
 
 handlers = {
             "310": client_utils.handle_disconnection,
