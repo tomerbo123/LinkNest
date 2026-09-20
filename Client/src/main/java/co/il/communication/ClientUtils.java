@@ -19,6 +19,9 @@ public class ClientUtils {
      * @return The status code, or -1 if the protocol is invalid
      */
     public static int parseLnpResponseCode(String rawMessage) {
+        if (rawMessage == null) {
+            return -1;
+        }
         try {
             String[] parts = rawMessage.split("\n", 3);
             if (parts.length >= 3 && parts[0].equals("LNP")) {

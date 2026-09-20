@@ -15,7 +15,6 @@ class Constants:
     ACTION_ALLOWED = BASE_PROTOCOL + "\n" + C_ALLOWED + "\n"
     ACTION_NOT_ALLOWED = BASE_PROTOCOL + "\n" + C_NOT_ALLOWED + "\n"
 
-
 class ServerUtils:
     def get_client_by_identifier(self, identifier : str, connected_users : dict, mutex : Lock) -> tuple:
         with mutex:

@@ -1,0 +1,17 @@
+2026-09-20 18:31:53,285 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 18:31:53,287 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 18:31:57,993 - INFO - SERVER - Connection Request from client ('127.0.0.1', 64092): Validating...
+2026-09-20 18:31:58,126 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 64092).
+2026-09-20 18:31:58,126 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 64092)
+2026-09-20 18:31:58,126 - INFO - SERVER - Client ('127.0.0.1', 64092) was accepted.
+2026-09-20 18:32:01,205 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64092):  LNP
+101
+["1","1"]
+2026-09-20 18:32:01,206 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 18:32:01,207 - INFO - SERVER - Sending back to client ('127.0.0.1', 64092): LNP
+400
+["TBiZ5dzz1P"]
+2026-09-20 18:32:03,127 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64092):  LNP
+900
+[]
+2026-09-20 18:32:03,127 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64092)

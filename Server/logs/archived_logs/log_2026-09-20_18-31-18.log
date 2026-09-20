@@ -1,0 +1,37 @@
+2026-09-20 18:31:18,461 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 18:31:18,462 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 18:31:19,678 - INFO - SERVER - Connection Request from client ('127.0.0.1', 64067): Validating...
+2026-09-20 18:31:19,803 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 64067).
+2026-09-20 18:31:19,804 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 64067)
+2026-09-20 18:31:19,804 - INFO - SERVER - Client ('127.0.0.1', 64067) was accepted.
+2026-09-20 18:31:22,046 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+101
+["1","1"]
+2026-09-20 18:31:22,047 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 18:31:22,050 - INFO - SERVER - Sending back to client ('127.0.0.1', 64067): LNP
+400
+["TBiZ5dzz1P"]
+2026-09-20 18:31:24,805 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:24,806 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)
+2026-09-20 18:31:29,808 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:29,808 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)
+2026-09-20 18:31:34,811 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:34,811 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)
+2026-09-20 18:31:39,815 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:39,815 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)
+2026-09-20 18:31:44,818 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:44,818 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)
+2026-09-20 18:31:49,824 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64067):  LNP
+900
+[]
+2026-09-20 18:31:49,824 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64067)

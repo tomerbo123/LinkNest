@@ -115,7 +115,6 @@ def login_user(email: str, password: str) -> tuple:
 def change_password(id: str, old_password: str, new_password: str) -> bool:
     fetch_query = "SELECT password FROM users WHERE identifier = ?"
     update_query = "UPDATE users SET password = ? WHERE identifier = ?"
-    
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
@@ -124,7 +123,7 @@ def change_password(id: str, old_password: str, new_password: str) -> bool:
             row = cur.fetchone()
 
             if row is None:
-                logger.log(logger_source, f"Password change failed: Username '{id}' not found.")
+                logger.log(logger_source, f"Password change failed: Id '{id}' not found.")
                 return False
 
             stored_password = row[0]
@@ -132,7 +131,6 @@ def change_password(id: str, old_password: str, new_password: str) -> bool:
             if old_password == stored_password:
                 cur.execute(update_query, (new_password, id))
                 conn.commit()
-                
                 logger.log(logger_source, f"Password for user '{id}' updated successfully.")
                 return True
             else:

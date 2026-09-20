@@ -50,7 +50,7 @@ class ClientHandlers:
         answer = users.login_user(email, password)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + "\n" + json.dumps([answer[1]])
+        return Constants.ACTION_ALLOWED + json.dumps([answer[1]])
 
     def handle_new_user(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -60,7 +60,7 @@ class ClientHandlers:
         answer = users.add_new_user(email, user, password)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + "\n" + json.dumps([answer[1]])
+        return Constants.ACTION_ALLOWED + json.dumps([answer[1]])
 
     def handle_get_user_data(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])

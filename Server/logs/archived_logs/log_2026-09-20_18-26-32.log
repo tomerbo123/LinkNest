@@ -1,0 +1,62 @@
+2026-09-20 18:26:32,106 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 18:26:32,107 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 18:26:33,885 - INFO - SERVER - Connection Request from client ('127.0.0.1', 62762): Validating...
+2026-09-20 18:26:34,056 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 62762).
+2026-09-20 18:26:34,064 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 62762)
+2026-09-20 18:26:34,064 - INFO - SERVER - Client ('127.0.0.1', 62762) was accepted.
+2026-09-20 18:26:36,706 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+101
+["1","2"]
+2026-09-20 18:26:36,716 - INFO - USERS-D - Login failed: Incorrect password for '1'.
+2026-09-20 18:26:36,717 - INFO - SERVER - Sending back to client ('127.0.0.1', 62762): LNP
+401
+[]
+2026-09-20 18:26:39,061 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:26:39,061 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:26:40,555 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+101
+["1","1"]
+2026-09-20 18:26:40,556 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 18:26:40,556 - INFO - SERVER - Sending back to client ('127.0.0.1', 62762): LNP
+400
+["TBiZ5dzz1P"]
+2026-09-20 18:26:44,062 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:26:44,063 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:26:48,039 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+104
+["1","2"]
+2026-09-20 18:26:48,040 - INFO - USERS-D - Password change failed: Username '"' not found.
+2026-09-20 18:26:48,040 - INFO - SERVER - Sending back to client ('127.0.0.1', 62762): LNP
+401
+[]
+2026-09-20 18:26:49,065 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:26:49,065 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:26:54,067 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:26:54,067 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:26:59,069 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:26:59,069 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:27:04,083 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:27:04,083 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:27:09,096 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62762):  LNP
+900
+[]
+2026-09-20 18:27:09,096 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62762)
+2026-09-20 18:27:09,692 - INFO - SERVER - Client ('127.0.0.1', 62762) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-20 18:27:09,692 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 62762)

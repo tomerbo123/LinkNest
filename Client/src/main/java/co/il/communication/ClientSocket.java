@@ -24,7 +24,6 @@ public class ClientSocket {
     public static String lastReceivedMessage;
     public static final Object lock = new Object();
 
-    //Define which codes are passive (passive messages pushed by the server)
     private static final Set<Integer> PASSIVE_CODES = new HashSet<>(Arrays.asList(0, 1));
 
     public static void connect(String serverAddress, int serverPort) {
@@ -44,8 +43,8 @@ public class ClientSocket {
         crypto = c;
     }
 
-    //communication before cryptography.
-    public static void sendMessage(byte[] message) throws Exception {
+    // Synchronized to prevent Watchdog and UI from writing at the exact same millisecond
+    public static synchronized void sendMessage(byte[] message) throws Exception {
         if (out != null) {
             out.write(message);
             out.flush();
@@ -60,13 +59,13 @@ public class ClientSocket {
         sendMessage(final_message);
     }
 
-    // Now returns a String because the listener thread decrypts it for us
     public static String sendReceive(byte[] message) throws Exception {
         synchronized (lock) {
-            lastReceivedMessage = null; // Clear previous responses
+            lastReceivedMessage = null;
         }
+        System.out.println("[CLIENT] Sending message to server...");
         send(message);
-        return waitForResponse(5000); // Wait up to 5 seconds for the listener thread to notify us
+        return waitForResponse(5000);
     }
 
     public static byte[] receiveMessage() throws Exception {
@@ -74,6 +73,7 @@ public class ClientSocket {
 
         ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
         byte[] buffer = new byte[1024];
+
         int bytesRead = in.read(buffer);
 
         if (bytesRead == -1) {
@@ -97,29 +97,31 @@ public class ClientSocket {
 
     private static void startListenerThread() {
         new Thread(() -> {
+            System.out.println("[LISTENER] Thread started successfully.");
             while (isConnected()) {
                 try {
-                    //Read and decrypt
                     byte[] raw = receiveMessage();
+                    System.out.println("[LISTENER] Received " + raw.length + " bytes from server. Decrypting...");
+
                     byte[] decrypted = crypto.decryptWithSymmetricKey(raw);
                     String message = decode(decrypted);
+                    System.out.println("[LISTENER] Decrypted message: \n" + message);
 
-                    //Parse Code
                     int code = parseLnpResponseCode(message);
 
-                    //Route Message
                     if (PASSIVE_CODES.contains(code)) {
-                        //Handling the passive messages.
+                        System.out.println("[LISTENER] Routing to Passive Handler.");
                         PassiveMessageHandler.handle(code, message);
                     } else {
-                        //Handling the normal messages (specific codes in the controllers).
+                        System.out.println("[LISTENER] Normal response. Waking up UI thread.");
                         synchronized (lock) {
                             lastReceivedMessage = message;
                             lock.notifyAll();
                         }
                     }
                 } catch (Exception e) {
-                    System.err.println("Listener thread stopped: " + e.getMessage());
+                    System.err.println("[LISTENER ERROR] Thread stopped: " + e.getMessage());
+                    e.printStackTrace();
                     close();
                     break;
                 }
@@ -141,24 +143,23 @@ public class ClientSocket {
         }).start();
     }
 
-    //Helpers
-
     public static String waitForResponse(long timeoutMillis) throws InterruptedException {
         synchronized (lock) {
             long startTime = System.currentTimeMillis();
             while (lastReceivedMessage == null) {
                 long elapsed = System.currentTimeMillis() - startTime;
                 long remaining = timeoutMillis - elapsed;
-                if (remaining <= 0) break;
+                if (remaining <= 0) {
+                    System.err.println("[CLIENT] waitForResponse timed out after " + timeoutMillis + "ms!");
+                    break;
+                }
                 lock.wait(remaining);
             }
             String result = lastReceivedMessage;
-            lastReceivedMessage = null; // Consume it so it isn't read twice
+            lastReceivedMessage = null;
             return result;
         }
     }
-
-    //Helpers:
 
     public static byte[] encode(String input) {
         return input.getBytes(java.nio.charset.StandardCharsets.UTF_8);

@@ -1,0 +1,33 @@
+2026-09-20 18:23:23,438 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 18:23:23,438 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 18:23:24,916 - INFO - SERVER - Connection Request from client ('127.0.0.1', 59931): Validating...
+2026-09-20 18:23:25,124 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 59931).
+2026-09-20 18:23:25,124 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 59931)
+2026-09-20 18:23:25,124 - INFO - SERVER - Client ('127.0.0.1', 59931) was accepted.
+2026-09-20 18:23:27,861 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59931):  LNP
+101
+["1","1"]
+2026-09-20 18:23:27,862 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 18:23:27,864 - INFO - SERVER - Sending back to client ('127.0.0.1', 59931): LNP
+400
+["TBiZ5dzz1P"]
+2026-09-20 18:23:30,124 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59931):  LNP
+900
+[]
+2026-09-20 18:23:30,124 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59931)
+2026-09-20 18:23:34,583 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59931):  LNP
+104
+["1","2"]
+2026-09-20 18:23:34,584 - INFO - SERVER - Client ('127.0.0.1', 59931) disconnected during communication: <socket.socket fd=384, family=2, type=1, proto=0, laddr=('127.0.0.1', 5555), raddr=('127.0.0.1', 59931)>, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 113, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 74, in handle_change_password
+    answer = users.change_password(self.connected_users.get(client), cur, new_pass)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\ConnectedUsers.py", line 22, in get
+    return self.connected_users[client]
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: <socket.socket fd=384, family=2, type=1, proto=0, laddr=('127.0.0.1', 5555), raddr=('127.0.0.1', 59931)>
+
+2026-09-20 18:23:34,584 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 59931)

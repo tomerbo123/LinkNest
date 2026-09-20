@@ -17,8 +17,8 @@ public class Main extends Application {
 
         SceneManager.setStage(stage);
         stage.setTitle("LinkedNest");
-        stage.setMinWidth(420);
-        stage.setMinHeight(620);
+        stage.setMinWidth(500);
+        stage.setMinHeight(720);
         SceneManager.switchTo("/com/linkednest/LoginView.fxml");
         stage.show();
     }
@@ -41,6 +41,7 @@ public class Main extends Application {
                 ClientSocket.sendMessage(encryptedAesKey);
 
                 System.out.println("Connected and secured via AES-GCM.");
+                ClientSocket.startBackgroundTasks();
 
             } catch (Exception e) {
                 System.err.println("Failed to connect to server: " + e.getMessage());

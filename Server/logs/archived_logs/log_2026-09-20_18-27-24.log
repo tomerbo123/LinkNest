@@ -1,0 +1,32 @@
+2026-09-20 18:27:24,990 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 18:27:24,992 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 18:27:26,506 - INFO - SERVER - Connection Request from client ('127.0.0.1', 65189): Validating...
+2026-09-20 18:27:26,671 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 65189).
+2026-09-20 18:27:26,675 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 65189)
+2026-09-20 18:27:26,675 - INFO - SERVER - Client ('127.0.0.1', 65189) was accepted.
+2026-09-20 18:27:29,491 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 65189):  LNP
+101
+["1","1"]
+2026-09-20 18:27:29,492 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 18:27:29,494 - INFO - SERVER - Sending back to client ('127.0.0.1', 65189): LNP
+400
+["TBiZ5dzz1P"]
+2026-09-20 18:27:31,675 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 65189):  LNP
+900
+[]
+2026-09-20 18:27:31,676 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 65189)
+2026-09-20 18:27:36,677 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 65189):  LNP
+900
+[]
+2026-09-20 18:27:36,677 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 65189)
+2026-09-20 18:27:37,425 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 65189):  LNP
+104
+["1","2"]
+2026-09-20 18:27:37,426 - INFO - USERS-D - Password change failed: Username '"' not found.
+2026-09-20 18:27:37,426 - INFO - SERVER - Sending back to client ('127.0.0.1', 65189): LNP
+401
+[]
+2026-09-20 18:27:41,680 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 65189):  LNP
+900
+[]
+2026-09-20 18:27:41,680 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 65189)
