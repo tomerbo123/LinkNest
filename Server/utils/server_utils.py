@@ -3,9 +3,17 @@ from threading import Lock
 import socket
 
 class Constants:
-    BASE_PROTOCOL = "LNP\n"
-    ACTION_ALLOWED = BASE_PROTOCOL + "400" + json.dumps(["action allowed"])
-    ACTION_NOT_ALLOWED = BASE_PROTOCOL + "401" + json.dumps(["action not allowed"])
+    BASE_PROTOCOL = "LNP"
+
+    C_ALLOWED = "400"
+    C_NOT_ALLOWED = "401"
+
+    C_CONNECTION = "101"
+    C_NEW_USER = "102"
+    C_WATCHDOG = "900"
+
+    ACTION_ALLOWED = BASE_PROTOCOL + "\n" + C_ALLOWED + "\n" + json.dumps(["action allowed"])
+    ACTION_NOT_ALLOWED = BASE_PROTOCOL + "\n" + C_NOT_ALLOWED + "\n" + json.dumps(["action not allowed"])
 
 class ServerUtils:
     def get_client_by_identifier(self, identifier : str, connected_users : dict, mutex : Lock) -> tuple:

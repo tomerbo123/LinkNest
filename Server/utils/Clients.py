@@ -3,7 +3,7 @@ from threading import Lock
 
 class Clients:
     def __init__(self):
-        self.clients : list[socket.socket]
+        self.clients : list[socket.socket] = []
         self.mutex = Lock()
 
     def add(self, client : socket.socket) -> None:
@@ -11,4 +11,8 @@ class Clients:
             self.clients.append(client)
     
     def delete(self, client : socket.socket):
-        self.clients.remove(client)
+        with self.mutex:
+            if client in self.clients:
+                self.clients.remove(client)
+            else:
+                return False

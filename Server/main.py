@@ -29,7 +29,7 @@ class Server:
         self.server.bind(self.address)
         self.server.listen()
 
-        # {identifier : (client, addr)} so a string to a tuple.
+        # {client : identifier}
         self.connected_users = ConnectedUsers()
 
         # [client sockets]
@@ -39,7 +39,7 @@ class Server:
         self.cryptos = Cryptos()
 
         #set the client handlers object
-        self.ch = ClientHandlers(self.connected_users, self.cryptos, self.mutex)
+        self.ch = ClientHandlers(self.connected_users, self.cryptos)
 
         logger.log(logger_source, "Finished setting up server - Server is listening")
     
@@ -64,7 +64,7 @@ class Server:
             self.cryptos.add(client, crypto)
             logger.log(logger_source, f"Finished cryptography exchange with client: {addr}.")
 
-            Thread(target = self.handle_client, args = (client, addr))
+            Thread(target = self.handle_client, args = (client, addr)).start()
             logger.log(logger_source, f"Client {addr} was accepted.")
         except Exception as e:
             logger.critical(logger_source, error_message(e))
@@ -77,7 +77,6 @@ class Server:
 
         crashed = False
         connected = False
-        connection_attempt = 0
 
         while not crashed:
             try:
@@ -88,15 +87,18 @@ class Server:
                 decrypted = self.cryptos.get(client).decrypt_with_symmetric_key(received).decode()
                 logger.log(logger_source, f"Received message from CLIENT {addr}:  {decrypted}")
 
-                splitted = decrypted.decode().split("\n")
+                splitted = decrypted.split("\n")
 
-                if splitted[0] != Constants.BASE_PROTOCOL:
+                if splitted[0] != Constants.BASE_PROTOCOL or len(splitted) != 3:
                     raise custom_errors.InvalidProtocolError
 
+                if splitted[1] == Constants.C_WATCHDOG:
+                    logger.log(logger_source, f"Received passive message from client: {addr}")
+                    continue
+
                 if not connected:
-                    if splitted[1] != "200" and splitted[1] != "210":
+                    if splitted[1] != Constants.C_CONNECTION and splitted[1] != Constants.C_NEW_USER:
                         message = Constants.ACTION_NOT_ALLOWED
-                        connection_attempt += 1
                     else:
                         handler = self.ch.get(splitted[1])
                         message = handler(splitted)
@@ -109,11 +111,19 @@ class Server:
 
                 logger.log(logger_source, f"Sending back to client {addr}: {message}")
                 encrypted = message.encode()
-                client.send(self.cryptos.get(client).decrypt(encrypted))
+                client.send(self.cryptos.get(client).encrypt_with_symmetric_key(encrypted))
 
             except Exception as e:
                 crashed = True
                 logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
+
+        self.ch.handle_disconnection()
+        self.clients.delete(client)
+        self.connected_users.delete(client)
+        self.cryptos.delete(client)
+        client.close()
+
+        logger.warning(logger_source, f"Cleaned up connected client: {addr}")
             
 if __name__ == "__main__":
     server = Server()

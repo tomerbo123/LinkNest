@@ -3,11 +3,6 @@ class InvalidProtocolError(Exception):
         self.message = message
         super().__init__(self.message)
 
-class InvalidStructureOfProtocolError(Exception):
-    def __init__(self, message="Invalid Data Structure"):
-        self.message = message
-        super().__init__(self.message)
-
 class BuggedPythonReceiving(Exception):
     def __init__(self, message = "Python Received No Data From Closed Client"):
         self.message = message
