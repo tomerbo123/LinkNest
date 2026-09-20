@@ -1,7 +1,6 @@
 package com.linkednest;
 
 import co.il.communication.ClientSocket;
-import co.il.communication.Cryptography;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -53,8 +52,7 @@ public class LoginController extends BaseController {
                 byte[] requestBytes = ClientSocket.encode(payload);
 
                 //send and receive back the response from the server (automatically decrypted in the func).
-                byte[] responseBytes = ClientSocket.sendReceive(requestBytes);
-                String responseString = ClientSocket.decode(responseBytes);
+                String responseString = ClientSocket.sendReceive(requestBytes);
 
                 //handle the message received.
                 int statusCode = parseLnpResponseCode(responseString);
@@ -98,8 +96,7 @@ public class LoginController extends BaseController {
                 String payload = buildLnpMessage(101, loginArgs);
                 byte[] requestBytes = ClientSocket.encode(payload);
 
-                byte[] responseBytes = ClientSocket.sendReceive(requestBytes);
-                String responseString = ClientSocket.decode(responseBytes);
+                String responseString = ClientSocket.sendReceive(requestBytes);
 
                 int statusCode = parseLnpResponseCode(responseString);
 
@@ -158,16 +155,5 @@ public class LoginController extends BaseController {
             fadeIn.play();
         });
         fadeOut.play();
-    }
-
-    /**
-     * Helper method to show JavaFX popup alerts.
-     */
-    private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 }

@@ -24,9 +24,8 @@ public class ClientSocket {
     public static String lastReceivedMessage;
     public static final Object lock = new Object();
 
-    // Define which codes are passive (asynchronous events pushed by the server)
-    // For example: 801 (Incoming Message), 802 (Friend Request)
-    private static final Set<Integer> PASSIVE_CODES = new HashSet<>(Arrays.asList(801, 802));
+    //Define which codes are passive (passive messages pushed by the server)
+    private static final Set<Integer> PASSIVE_CODES = new HashSet<>(Arrays.asList(0, 1));
 
     public static void connect(String serverAddress, int serverPort) {
         try {
@@ -45,8 +44,7 @@ public class ClientSocket {
         crypto = c;
     }
 
-    // --- Core Sending & Receiving ---
-
+    //communication before cryptography.
     public static void sendMessage(byte[] message) throws Exception {
         if (out != null) {
             out.write(message);
@@ -71,7 +69,7 @@ public class ClientSocket {
         return waitForResponse(5000); // Wait up to 5 seconds for the listener thread to notify us
     }
 
-    private static byte[] receiveMessage() throws Exception {
+    public static byte[] receiveMessage() throws Exception {
         if (in == null) throw new Exception("Connection not established.");
 
         ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
@@ -143,7 +141,7 @@ public class ClientSocket {
         }).start();
     }
 
-    // --- Helpers ---
+    //Helpers
 
     public static String waitForResponse(long timeoutMillis) throws InterruptedException {
         synchronized (lock) {
@@ -152,7 +150,7 @@ public class ClientSocket {
                 long elapsed = System.currentTimeMillis() - startTime;
                 long remaining = timeoutMillis - elapsed;
                 if (remaining <= 0) break;
-                lock.wait(remaining); // Sleeps here until listener thread calls notifyAll()
+                lock.wait(remaining);
             }
             String result = lastReceivedMessage;
             lastReceivedMessage = null; // Consume it so it isn't read twice

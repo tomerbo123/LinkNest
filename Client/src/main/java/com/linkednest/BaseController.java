@@ -1,5 +1,7 @@
 package com.linkednest;
 
+import javafx.scene.control.Alert;
+
 import java.io.IOException;
 
 /**
@@ -28,5 +30,16 @@ public abstract class BaseController {
         } catch (IOException e) {
             throw new RuntimeException("Failed to load page: " + fxmlPath, e);
         }
+    }
+
+    /**
+     * Helper method to show JavaFX popup alerts.
+     */
+    protected void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }
