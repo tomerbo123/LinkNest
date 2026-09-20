@@ -1,0 +1,14 @@
+2026-09-20 00:40:45,551 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 00:40:45,552 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 00:40:53,372 - INFO - SERVER - Connection Request from client ('127.0.0.1', 52751): Validating...
+2026-09-20 00:40:53,567 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 52751).
+2026-09-20 00:40:53,567 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 52751)
+2026-09-20 00:40:53,567 - INFO - SERVER - Client ('127.0.0.1', 52751) was accepted.
+2026-09-20 00:41:02,232 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 52751):  LNP
+102
+["t","t","123"]
+2026-09-20 00:41:02,232 - INFO - SERVER - Client ('127.0.0.1', 52751) disconnected during communication: Invalid Protocol Used, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 93, in handle_client
+    raise custom_errors.InvalidProtocolError
+utils.custom_errors.InvalidProtocolError: Invalid Protocol Used
+

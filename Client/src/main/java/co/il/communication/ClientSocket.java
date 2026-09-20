@@ -16,6 +16,9 @@ public class ClientSocket {
     private static Socket socket;
     private static DataOutputStream out;
     private static DataInputStream in;
+
+    private static Cryptography crypto;
+
     public static String lastReceivedMessage;
     public static final Object lock = new Object();
 
@@ -72,7 +75,8 @@ public class ClientSocket {
         }
     }
 
-    public static void send(byte[] message, Cryptography crypto) throws Exception {
+    public static void send(byte[] message) throws Exception {
+        if (crypto == null) throw new Exception("Cryptography not initialized");
         byte[] final_message = crypto.encryptWithSymmetricKey(message);
         sendMessage(final_message);
         synchronized (lock) {
@@ -80,12 +84,13 @@ public class ClientSocket {
         }
     }
 
-    public static byte[] receive(Cryptography crypto) throws Exception {
+    public static byte[] receive() throws Exception {
+        if (crypto == null) throw new Exception("Cryptography not initialized");
         byte[] msg = receiveMessage();
         return crypto.decryptWithSymmetricKey(msg);
     }
-    public static byte[] sendReceive(byte[] message, Cryptography crypto) throws Exception {
-        send(message, crypto);
+    public static byte[] sendReceive(byte[] message) throws Exception {
+        send(message);
         byte[] msg = receiveMessage();
         return crypto.decryptWithSymmetricKey(msg);
     }
@@ -122,6 +127,10 @@ public class ClientSocket {
         } catch (Exception e) {
             System.err.println("An error occurred while closing: " + e);
         }
+    }
+
+    public static void setCryptography(Cryptography c) {
+        crypto = c;
     }
     public static boolean isConnected() {
         return socket != null && socket.isConnected() && !socket.isClosed();

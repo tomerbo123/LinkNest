@@ -1,8 +1,5 @@
 package co.il.communication;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -63,13 +60,6 @@ public class ImageArranger {
     //called upon filling a full image to get the full image bytes.
     public byte[] getImage(String identifier) {
         return imageBytesCounting.get(identifier);
-    }
-
-    //a helper function to rotate the image(it was upside down before).
-    public static Bitmap rotateBitmap(Bitmap source, float angle) {
-        Matrix matrix = new Matrix();
-        matrix.postRotate(angle);
-        return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
     }
 
 }

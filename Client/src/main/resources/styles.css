@@ -98,3 +98,81 @@
     -fx-text-fill: #8fb3e0;
     -fx-underline: true;
 }
+
+/* ===== App frame (MainLayout) ===== */
+
+.top-bar {
+    -fx-background-color: transparent;
+}
+
+.icon-button {
+    -fx-background-color: linear-gradient(to bottom right, #1e5fbf, #123262);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-background-radius: 21;
+    -fx-border-radius: 21;
+    -fx-border-color: rgba(100, 181, 246, 0.4);
+    -fx-border-width: 1;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #2a6dd0, #1b3f73);
+    -fx-border-color: rgba(100, 181, 246, 0.7);
+}
+
+/* ===== Generic page content (Home, Friends, Groups, Settings) ===== */
+
+.page-title {
+    -fx-text-fill: #eaf1fb;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.page-subtitle {
+    -fx-text-fill: #8fa3c0;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+}
+
+.nav-button {
+    -fx-background-color: linear-gradient(to right, #1e5fbf, #3a7bd5);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 12;
+    -fx-padding: 14 0 14 0;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: linear-gradient(to right, #2a6dd0, #4c8fe6);
+}
+
+.nav-button:pressed {
+    -fx-background-color: linear-gradient(to right, #16509e, #2f6cc0);
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64b5f6;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-border-color: #1e3a5f;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 20 9 20;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-border-color: #3a7bd5;
+    -fx-text-fill: #90caf9;
+}

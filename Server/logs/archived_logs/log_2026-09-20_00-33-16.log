@@ -1,0 +1,4 @@
+2026-09-20 00:33:16,105 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 00:33:16,106 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 00:34:16,383 - INFO - SERVER - Connection Request from client ('127.0.0.1', 50376): Validating...
+2026-09-20 00:34:16,477 - INFO - SERVER - An error occured while handling client: 'Cryptos' object has no attribute 'cryptos'

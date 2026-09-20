@@ -1,0 +1,53 @@
+package com.linkednest;
+
+import co.il.communication.ClientSocket;
+import co.il.communication.Cryptography;
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    private static final String SERVER_IP = "127.0.0.1";
+    private static final int SERVER_PORT = 5555;
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        // Start the server connection in the background
+        connectToServer();
+
+        SceneManager.setStage(stage);
+        stage.setTitle("LinkedNest");
+        stage.setMinWidth(420);
+        stage.setMinHeight(620);
+        SceneManager.switchTo("/com/linkednest/LoginView.fxml");
+        stage.show();
+    }
+
+    private void connectToServer() {
+        new Thread(() -> {
+            try {
+                System.out.println("Connecting to server...");
+                ClientSocket.connect(SERVER_IP, SERVER_PORT);
+
+                byte[] publicKeyBytes = ClientSocket.receiveMessage();
+                String serverPublicKeyPem = new String(publicKeyBytes);
+
+                Cryptography crypto = new Cryptography(serverPublicKeyPem);
+                ClientSocket.setCryptography(crypto);
+
+                byte[] encodedAesKey = crypto.getSymmetricKey().getEncoded();
+                byte[] encryptedAesKey = crypto.encryptWithPublicKey(encodedAesKey);
+                ClientSocket.sendMessage(encryptedAesKey);
+
+                System.out.println("Connected and secured via AES-GCM.");
+
+            } catch (Exception e) {
+                System.err.println("Failed to connect to server: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}

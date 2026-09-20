@@ -1,14 +1,18 @@
 package com.linkednest;
 
+import co.il.communication.ClientSocket;
+import co.il.communication.Cryptography;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+import org.json.JSONArray;
 
-public class LoginController {
+import static co.il.communication.ClientUtils.*;
+
+public class LoginController extends BaseController {
 
     @FXML private Label headerTitle;
     @FXML private Label headerSubtitle;
@@ -29,13 +33,84 @@ public class LoginController {
     @FXML
     private void handleLogin() {
         System.out.println("Login attempt: " + emailField.getText());
-        // TODO: wire up real authentication logic here
+        String email = emailField.getText().trim();
+        String password = passwordField.getText();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Validation Error", "Please fill in all fields.");
+            return;
+        }
+
+        new Thread(() -> {
+            try {
+                JSONArray loginArgs = new JSONArray();
+                loginArgs.put(email);
+                loginArgs.put(password);
+
+                String payload = buildLnpMessage(101, loginArgs);
+                byte[] requestBytes = ClientSocket.encode(payload);
+
+                byte[] responseBytes = ClientSocket.sendReceive(requestBytes);
+                String responseString = ClientSocket.decode(responseBytes);
+
+                int statusCode = parseLnpResponseCode(responseString);
+                Platform.runLater(() -> {
+                    if (statusCode == 400) {
+                        switchScene("/com/linkednest/MainLayout.fxml");
+                    } else {
+                        showAlert(Alert.AlertType.ERROR, "Login Failed", "Failed to login.");
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to log in."));
+            }
+        }).start();
     }
 
     @FXML
     private void handleSignup() {
-        System.out.println("Sign up attempt: " + nameField.getText() + " / " + signupEmailField.getText());
-        // TODO: wire up real account-creation logic here
+        String name = nameField.getText().trim();
+        String email = signupEmailField.getText().trim();
+        String password = signupPasswordField.getText();
+        String confirmPassword = confirmPasswordField.getText();
+
+        if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Validation Error", "Please fill in all fields.");
+            return;
+        }
+
+        if (!password.equals(confirmPassword)) {
+            showAlert(Alert.AlertType.WARNING, "Validation Error", "Passwords do not match.");
+            return;
+        }
+
+        new Thread(() -> {
+            try {
+                JSONArray loginArgs = new JSONArray();
+                loginArgs.put(email);
+                loginArgs.put(password);
+
+                String payload = buildLnpMessage(101, loginArgs);
+                byte[] requestBytes = ClientSocket.encode(payload);
+
+                byte[] responseBytes = ClientSocket.sendReceive(requestBytes);
+                String responseString = ClientSocket.decode(responseBytes);
+
+                int statusCode = parseLnpResponseCode(responseString);
+
+                Platform.runLater(() -> {
+                    if (statusCode == 400) {
+                        switchScene("/com/linkednest/MainLayout.fxml");
+                    } else {
+                        showAlert(Alert.AlertType.ERROR, "Signup Failed", "Failed to signup.");
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to sign up."));
+            }
+        }).start();
     }
 
     @FXML
@@ -79,5 +154,16 @@ public class LoginController {
             fadeIn.play();
         });
         fadeOut.play();
+    }
+
+    /**
+     * Helper method to show JavaFX popup alerts.
+     */
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

@@ -62,7 +62,7 @@
             <VBox fx:id="signupForm" spacing="14" alignment="TOP_CENTER" visible="false" managed="false">
 
                 <VBox spacing="6">
-                    <Label text="Full Name" styleClass="field-label"/>
+                    <Label text="UserName" styleClass="field-label"/>
                     <TextField fx:id="nameField" promptText="Jane Doe" styleClass="input-field"/>
                 </VBox>
 

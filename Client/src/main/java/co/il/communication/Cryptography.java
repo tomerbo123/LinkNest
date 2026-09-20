@@ -1,8 +1,8 @@
 package co.il.communication;
 
-import android.os.Build;
-
 import javax.crypto.*;
+import javax.crypto.spec.OAEPParameterSpec;
+import javax.crypto.spec.PSource;
 import javax.crypto.spec.SecretKeySpec;
 import javax.crypto.spec.GCMParameterSpec;
 
@@ -29,9 +29,7 @@ public class Cryptography implements Serializable {
                     .replaceAll("\\s+", "");
 
             byte[] decodedKey = null;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                decodedKey = Base64.getDecoder().decode(cleanedPem);
-            }
+            decodedKey = Base64.getDecoder().decode(cleanedPem);
             assert decodedKey != null;
             // Note: 294 bytes is specific to 2048-bit keys in SubjectPublicKeyInfo format
             if (decodedKey.length != 294) {

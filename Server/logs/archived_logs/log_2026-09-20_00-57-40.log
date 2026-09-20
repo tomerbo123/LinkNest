@@ -1,0 +1,56 @@
+2026-09-20 00:57:40,213 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 00:57:40,214 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 00:57:46,769 - INFO - SERVER - Connection Request from client ('127.0.0.1', 57978): Validating...
+2026-09-20 00:57:46,861 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 57978).
+2026-09-20 00:57:46,861 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 57978)
+2026-09-20 00:57:46,861 - INFO - SERVER - Client ('127.0.0.1', 57978) was accepted.
+2026-09-20 00:57:51,875 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57978):  LNP
+102
+["1","1","1"]
+2026-09-20 00:57:51,881 - INFO - USERS-D - User '1' created successfully with identifier: TBiZ5dzz1P
+2026-09-20 00:57:51,881 - INFO - SERVER - Sending back to client ('127.0.0.1', 57978): LNP
+400
+["action allowed"]
+2026-09-20 00:58:10,545 - INFO - SERVER - Client ('127.0.0.1', 57978) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 83, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-20 00:58:10,546 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 57978)
+2026-09-20 00:58:28,181 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63779): Validating...
+2026-09-20 00:58:28,270 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63779).
+2026-09-20 00:58:28,270 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63779)
+2026-09-20 00:58:28,270 - INFO - SERVER - Client ('127.0.0.1', 63779) was accepted.
+2026-09-20 00:58:31,528 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63779):  LNP
+101
+["1","1"]
+2026-09-20 00:58:31,529 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 00:58:31,529 - INFO - SERVER - Sending back to client ('127.0.0.1', 63779): LNP
+400
+["action allowed"]
+2026-09-20 00:58:33,174 - INFO - SERVER - Client ('127.0.0.1', 63779) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 83, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-20 00:58:33,174 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63779)
+2026-09-20 00:59:07,982 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63789): Validating...
+2026-09-20 00:59:08,132 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63789).
+2026-09-20 00:59:08,133 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63789)
+2026-09-20 00:59:08,133 - INFO - SERVER - Client ('127.0.0.1', 63789) was accepted.
+2026-09-20 00:59:12,588 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63789):  LNP
+101
+["1","1"]
+2026-09-20 00:59:12,589 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-20 00:59:12,589 - INFO - SERVER - Sending back to client ('127.0.0.1', 63789): LNP
+400
+["action allowed"]
+2026-09-20 00:59:21,556 - INFO - SERVER - Client ('127.0.0.1', 63789) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 83, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-20 00:59:21,556 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63789)
