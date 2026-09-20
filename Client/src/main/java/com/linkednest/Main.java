@@ -23,6 +23,7 @@ public class Main extends Application {
         stage.show();
     }
 
+    //Connecting to the server is our first priority before staging actions.
     private void connectToServer() {
         new Thread(() -> {
             try {

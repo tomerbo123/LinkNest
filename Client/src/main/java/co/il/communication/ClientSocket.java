@@ -1,14 +1,16 @@
 package co.il.communication;
 
+import org.json.JSONArray;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
-
 import java.net.Socket;
-import java.net.SocketTimeoutException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
+import static co.il.communication.ClientUtils.*;
 
-//this is a class to handle every communication needed in TCP.
 public class ClientSocket {
 
     private static String serverAddress;
@@ -22,56 +24,35 @@ public class ClientSocket {
     public static String lastReceivedMessage;
     public static final Object lock = new Object();
 
-    //
-    public static void connect(String serverAddress, int serverPort){
-        try{
+    // Define which codes are passive (asynchronous events pushed by the server)
+    // For example: 801 (Incoming Message), 802 (Friend Request)
+    private static final Set<Integer> PASSIVE_CODES = new HashSet<>(Arrays.asList(801, 802));
+
+    public static void connect(String serverAddress, int serverPort) {
+        try {
             ClientSocket.serverAddress = serverAddress;
             ClientSocket.serverPort = serverPort;
             socket = new Socket(serverAddress, serverPort);
             out = new DataOutputStream(socket.getOutputStream());
             in = new DataInputStream(socket.getInputStream());
             lastReceivedMessage = null;
+        } catch (Exception e) {
+            System.err.println("An error occurred in connect: " + e.toString());
         }
-        catch (Exception e){
-            System.err.println("an error occurred in connect: " + e.toString());
-        }
-
     }
 
-    public static void sendMessage(byte[] message) throws Exception{
-        if (out!=null) {
+    public static void setCryptography(Cryptography c) {
+        crypto = c;
+    }
+
+    // --- Core Sending & Receiving ---
+
+    public static void sendMessage(byte[] message) throws Exception {
+        if (out != null) {
             out.write(message);
             out.flush();
-        }
-        else{
-            throw new Exception("Connection not established. Call connect() first.");
-        }
-    }
-
-    public static byte[] receiveMessage() throws Exception {
-        if (in != null) {
-            ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
-            byte[] buffer = new byte[1024];
-            int bytesRead;
-
-            try {
-                while ((bytesRead = in.read(buffer)) != -1) {
-                    byteStream.write(buffer, 0, bytesRead);
-                    if (bytesRead < buffer.length) {
-                        break;
-                    }
-                }
-                return byteStream.toByteArray();
-
-            } catch (SocketTimeoutException e) {
-                System.err.println("Socket timeout occurred: " + e.getMessage());
-            } catch (Exception e) {
-                System.err.println("Exception while receiving message: " + e.getMessage());
-            }
-
-            return new byte[0];
         } else {
-            throw new Exception("Connection not established. Call connect() first.");
+            throw new Exception("Connection not established.");
         }
     }
 
@@ -79,21 +60,107 @@ public class ClientSocket {
         if (crypto == null) throw new Exception("Cryptography not initialized");
         byte[] final_message = crypto.encryptWithSymmetricKey(message);
         sendMessage(final_message);
+    }
+
+    // Now returns a String because the listener thread decrypts it for us
+    public static String sendReceive(byte[] message) throws Exception {
         synchronized (lock) {
-            lastReceivedMessage = null;
+            lastReceivedMessage = null; // Clear previous responses
+        }
+        send(message);
+        return waitForResponse(5000); // Wait up to 5 seconds for the listener thread to notify us
+    }
+
+    private static byte[] receiveMessage() throws Exception {
+        if (in == null) throw new Exception("Connection not established.");
+
+        ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
+        byte[] buffer = new byte[1024];
+        int bytesRead = in.read(buffer);
+
+        if (bytesRead == -1) {
+            throw new Exception("Server disconnected unexpectedly.");
+        }
+
+        while (bytesRead != -1) {
+            byteStream.write(buffer, 0, bytesRead);
+            if (bytesRead < buffer.length) break;
+            bytesRead = in.read(buffer);
+        }
+        return byteStream.toByteArray();
+    }
+
+    // --- Background Threads ---
+
+    public static void startBackgroundTasks() {
+        startListenerThread();
+        startWatchdogThread();
+    }
+
+    private static void startListenerThread() {
+        new Thread(() -> {
+            while (isConnected()) {
+                try {
+                    //Read and decrypt
+                    byte[] raw = receiveMessage();
+                    byte[] decrypted = crypto.decryptWithSymmetricKey(raw);
+                    String message = decode(decrypted);
+
+                    //Parse Code
+                    int code = parseLnpResponseCode(message);
+
+                    //Route Message
+                    if (PASSIVE_CODES.contains(code)) {
+                        //Handling the passive messages.
+                        PassiveMessageHandler.handle(code, message);
+                    } else {
+                        //Handling the normal messages (specific codes in the controllers).
+                        synchronized (lock) {
+                            lastReceivedMessage = message;
+                            lock.notifyAll();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.err.println("Listener thread stopped: " + e.getMessage());
+                    close();
+                    break;
+                }
+            }
+        }).start();
+    }
+
+    private static void startWatchdogThread() {
+        new Thread(() -> {
+            try {
+                while (isConnected()) {
+                    Thread.sleep(5000);
+                    String payload = buildLnpMessage(900, new JSONArray());
+                    send(encode(payload));
+                }
+            } catch (Exception e) {
+                System.err.println("Watchdog thread stopped: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    // --- Helpers ---
+
+    public static String waitForResponse(long timeoutMillis) throws InterruptedException {
+        synchronized (lock) {
+            long startTime = System.currentTimeMillis();
+            while (lastReceivedMessage == null) {
+                long elapsed = System.currentTimeMillis() - startTime;
+                long remaining = timeoutMillis - elapsed;
+                if (remaining <= 0) break;
+                lock.wait(remaining); // Sleeps here until listener thread calls notifyAll()
+            }
+            String result = lastReceivedMessage;
+            lastReceivedMessage = null; // Consume it so it isn't read twice
+            return result;
         }
     }
 
-    public static byte[] receive() throws Exception {
-        if (crypto == null) throw new Exception("Cryptography not initialized");
-        byte[] msg = receiveMessage();
-        return crypto.decryptWithSymmetricKey(msg);
-    }
-    public static byte[] sendReceive(byte[] message) throws Exception {
-        send(message);
-        byte[] msg = receiveMessage();
-        return crypto.decryptWithSymmetricKey(msg);
-    }
+    //Helpers:
 
     public static byte[] encode(String input) {
         return input.getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -103,35 +170,14 @@ public class ClientSocket {
         return new String(byteArray, java.nio.charset.StandardCharsets.UTF_8);
     }
 
-    public static String waitForResponse() throws InterruptedException{
-        return waitForResponse(3000);
-    }
-    public static String waitForResponse(long timeoutMillis) throws InterruptedException {
-        synchronized (lock) {
-            long startTime = System.currentTimeMillis();
-            while (lastReceivedMessage == null) {
-                long elapsed = System.currentTimeMillis() - startTime;
-                long remaining = timeoutMillis - elapsed;
-                if (remaining <= 0) break;
-                lock.wait(remaining);
-            }
-
-            return lastReceivedMessage;
-        }
-    }
     public static void close() {
         try {
             if (socket != null) socket.close();
             if (out != null) out.close();
             if (in != null) in.close();
-        } catch (Exception e) {
-            System.err.println("An error occurred while closing: " + e);
-        }
+        } catch (Exception e) {}
     }
 
-    public static void setCryptography(Cryptography c) {
-        crypto = c;
-    }
     public static boolean isConnected() {
         return socket != null && socket.isConnected() && !socket.isClosed();
     }

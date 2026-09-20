@@ -43,16 +43,20 @@ public class LoginController extends BaseController {
 
         new Thread(() -> {
             try {
+                //making the login json data which will be sent to the server.
                 JSONArray loginArgs = new JSONArray();
                 loginArgs.put(email);
                 loginArgs.put(password);
 
+                //build the message.
                 String payload = buildLnpMessage(101, loginArgs);
                 byte[] requestBytes = ClientSocket.encode(payload);
 
+                //send and receive back the response from the server (automatically decrypted in the func).
                 byte[] responseBytes = ClientSocket.sendReceive(requestBytes);
                 String responseString = ClientSocket.decode(responseBytes);
 
+                //handle the message received.
                 int statusCode = parseLnpResponseCode(responseString);
                 Platform.runLater(() -> {
                     if (statusCode == 400) {
