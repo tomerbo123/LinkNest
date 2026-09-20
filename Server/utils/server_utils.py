@@ -12,8 +12,9 @@ class Constants:
     C_NEW_USER = "102"
     C_WATCHDOG = "900"
 
-    ACTION_ALLOWED = BASE_PROTOCOL + "\n" + C_ALLOWED + "\n" + json.dumps(["action allowed"])
-    ACTION_NOT_ALLOWED = BASE_PROTOCOL + "\n" + C_NOT_ALLOWED + "\n" + json.dumps(["action not allowed"])
+    ACTION_ALLOWED = BASE_PROTOCOL + "\n" + C_ALLOWED + "\n"
+    ACTION_NOT_ALLOWED = BASE_PROTOCOL + "\n" + C_NOT_ALLOWED + "\n"
+
 
 class ServerUtils:
     def get_client_by_identifier(self, identifier : str, connected_users : dict, mutex : Lock) -> tuple:

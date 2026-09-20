@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import logs.logger as logger
+import json
 
 from utils import custom_errors
 from utils.client_utils import ClientHandlers
@@ -98,16 +99,16 @@ class Server:
 
                 if not connected:
                     if splitted[1] != Constants.C_CONNECTION and splitted[1] != Constants.C_NEW_USER:
-                        message = Constants.ACTION_NOT_ALLOWED
+                        message = Constants.ACTION_NOT_ALLOWED + json.dumps([])
                     else:
                         handler = self.ch.get(splitted[1])
-                        message = handler(splitted)
+                        message = handler(splitted, client)
                 else:
                     handler = self.ch.get(splitted[1])
                     if not handler:
-                        message = Constants.ACTION_NOT_ALLOWED
+                        message = Constants.ACTION_NOT_ALLOWED + json.dumps([])
                     else:
-                        message = handler(splitted)
+                        message = handler(splitted, client)
 
                 logger.log(logger_source, f"Sending back to client {addr}: {message}")
                 encrypted = message.encode()

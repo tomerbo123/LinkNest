@@ -3,7 +3,7 @@ from threading import Lock
 
 class ConnectedUsers:
     def __init__(self):
-        # {identifier : (client, addr)} so a string to a tuple.
+        # {client : identifier}
         self.connected_users : dict[socket.socket, str] = {}
         self.mutex = Lock()
 
@@ -12,11 +12,11 @@ class ConnectedUsers:
             self.connected_users[client] = identifier
         return True
 
-    def delete(self, client : str) -> str:
+    def delete(self, client : socket.socket) -> str:
         with self.mutex:
             if client in self.connected_users:
                 return self.connected_users.pop(client)
 
-    def get(self, client : str) -> str:
+    def get(self, client : socket.socket) -> str:
         with self.mutex:
             return self.connected_users[client]

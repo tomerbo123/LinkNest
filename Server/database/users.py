@@ -112,6 +112,57 @@ def login_user(email: str, password: str) -> tuple:
         logger.log(logger_source, f"Database error during login: {e}")
         return False, None
 
+def change_password(id: str, old_password: str, new_password: str) -> bool:
+    fetch_query = "SELECT password FROM users WHERE identifier = ?"
+    update_query = "UPDATE users SET password = ? WHERE identifier = ?"
+    
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+
+            cur.execute(fetch_query, (id,))
+            row = cur.fetchone()
+
+            if row is None:
+                logger.log(logger_source, f"Password change failed: Username '{id}' not found.")
+                return False
+
+            stored_password = row[0]
+
+            if old_password == stored_password:
+                cur.execute(update_query, (new_password, id))
+                conn.commit()
+                
+                logger.log(logger_source, f"Password for user '{id}' updated successfully.")
+                return True
+            else:
+                logger.log(logger_source, f"Password change failed: Incorrect old password for '{id}'.")
+                return False
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error during password change: {e}")
+        return False
+
+def get_user_data(user_id: str) -> str:
+    fetch_query = "SELECT email, username FROM users WHERE identifier = ?"
+
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row:
+                user_data_list = [row[0], row[1]]
+                return json.dumps(user_data_list)
+            else:
+                logger.log(logger_source, f"User data fetch failed: ID '{user_id}' not found.")
+                return None
+
+    except Exception as e:
+        logger.log(logger_source, f"Database error during user data fetch: {e}")
+        return None
+
 def logout_user(user_id: str):
     update_query = "UPDATE users SET online = 'F' WHERE identifier = ?"
     try:

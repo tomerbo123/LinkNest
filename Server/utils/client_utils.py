@@ -6,16 +6,20 @@ import json
 import base64
 from datetime import datetime
 from utils.server_utils import Constants
+from utils.ConnectedUsers import ConnectedUsers
+from utils.Cryptos import Cryptos
 
 class ClientHandlers:
     def __init__(self, connected_users, cryptos):
-        self.connected_users = connected_users
-        self.cryptos = cryptos
+        self.connected_users : ConnectedUsers = connected_users
+        self.cryptos : Cryptos = cryptos
 
         #set the handlers
         self.handlers = {
             "101": self.handle_connection_request,
             "102": self.handle_new_user,
+            "103": self.handle_get_user_data,
+            "104": self.handle_change_password,
             "310": self.handle_disconnection,
             "500": self.handle_starting_call,
             "600": self.handle_adding_friend_request,
@@ -39,78 +43,92 @@ class ClientHandlers:
     def get(self, code : str):
         return self.handlers.get(code)
 
-    def handle_connection_request(self, splitted : list):
+    def handle_connection_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         email = message[0]
         password = message[1]
         answer = users.login_user(email, password)
         if not answer[0]:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + "\n" + json.dumps([answer[1]])
 
-    def handle_new_user(self, splitted : list):
+    def handle_new_user(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         email = message[0]
         user = message[1]
         password = message[2]
         answer = users.add_new_user(email, user, password)
         if not answer[0]:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + "\n" + json.dumps([answer[1]])
+
+    def handle_get_user_data(self, splitted : list, client : socket.socket):
+        message = json.loads(splitted[2])
+        answer = users.get_user_data(self.connected_users[client])
+        return Constants.ACTION_ALLOWED + answer
+
+    def handle_change_password(self, splitted : list, client : socket.socket):
+        message = json.loads(splitted[2])
+        cur = message[0]
+        new_pass = message[1]
+        answer = users.change_password(self.connected_users.get(client), cur, new_pass)
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
 
     def handle_disconnection(self):
         pass
 
-    def handle_adding_friend_request(self, splitted : list):
+    def handle_adding_friend_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_accepting_friend(self, splitted : list):
+    def handle_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_not_accepting_friend(self, splitted : list):
+    def handle_not_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_removing_friend(self, splitted : list):
+    def handle_removing_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_adding_message(self, splitted : list):
+    def handle_adding_message(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_entering_chat(self, splitted : list):
+    def handle_entering_chat(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_starting_call(self, splitted : list):
+    def handle_starting_call(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_entering_group(self, splitted : list):
+    def handle_entering_group(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_joining_group(self, splitted : list):
+    def handle_joining_group(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_creating_group(self, splitted : list):
+    def handle_creating_group(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_joining_group_call(self, splitted : list):
+    def handle_joining_group_call(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_leaving_group_call(self, splitted : list):
+    def handle_leaving_group_call(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_sending_group_message(self, splitted : list):
+    def handle_sending_group_message(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_fetch_chats(self, splitted : list):
+    def handle_fetch_chats(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_fetch_members(self, splitted : list):
+    def handle_fetch_members(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_remove_member(self, splitted : list):
+    def handle_remove_member(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_exit_group(self, splitted : list):
+    def handle_exit_group(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
 
-    def handle_remove_member(self, splitted : list):
+    def handle_remove_member(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])

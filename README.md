@@ -1,9 +1,13 @@
-The communication protocol:
+# LinkNest
 
-structure:
+## The communication protocol:
 
-    LNP\ncode\n{json of the rest of the data}
+### structure:
 
-sent by the server:
+LNP\ncode\n{json of the rest of the data}
 
-    validated client: 100
+  **codes sent by the server:**
+
+  * Authorized operation: 400
+
+  * Unauthorized operation: 401
