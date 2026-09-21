@@ -174,6 +174,12 @@ def get_user_data(user_id: str) -> str:
         logger.log(logger_source, f"Database error during user data fetch: {e}")
         return None
 
+
+"""
+ --------------- FRIENDS AND FRIEND REQUESTS ---------------
+"""
+
+
 def get_friends_list(user_id : str):
     fetch_query = "SELECT friends FROM users WHERE identifier = ?"
     try:
@@ -232,6 +238,7 @@ def add_friend_request(user_id : str, friend_id : str):
             
             requests = json.loads(row[0])
             requests.append(user_id)
+            requests = json.dumps(requests)
 
             cur.execute(update_query, (requests, friend_id))
             conn.commit()
@@ -242,5 +249,85 @@ def add_friend_request(user_id : str, friend_id : str):
         logger.log(logger_source, f"Database error during password change: {e}")
         return False
 
-def accepting_friend_request(user_id : str, friend_id : str):
-    pass
+def remove_friend_request(user_id : str, friend_id : str):
+    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
+    update_query = "UPDATE friendRequests SET friendRequests = ? WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row is None:
+                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
+                return False
+            
+            requests = json.loads(row[0])
+            requests.remove(friend_id)
+            requests = json.dumps(requests)
+
+            cur.execute(update_query, (requests, user_id))
+            conn.commit()
+            logger.log(logger_source, f"Added friend request successfully.")
+            return True
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error during password change: {e}")
+        return False
+
+def add_friend(user_id : str, friend_id : str):
+    remove_friend_request(user_id, friend_id)
+
+    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
+    update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row is None:
+                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
+                return False
+            
+            friends = json.loads(row[0])
+            friends.append(friend_id)
+            friends = json.dumps(friends)
+
+            cur.execute(update_query, (friends, user_id))
+            conn.commit()
+            logger.log(logger_source, f"Added friend successfully.")
+            return True
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error during password change: {e}")
+        return False
+
+def remove_friend(user_id : str, friend_id : str):
+    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
+    update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row is None:
+                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
+                return False
+            
+            friends = json.loads(row[0])
+            friends.append(friend_id)
+            friends = json.dumps(friends)
+
+            cur.execute(update_query, (friends, user_id))
+            conn.commit()
+            logger.log(logger_source, f"Added friend successfully.")
+            return True
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error during password change: {e}")
+        return False

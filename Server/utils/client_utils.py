@@ -47,6 +47,7 @@ class ClientHandlers:
     def handle_connection_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         email = message[0]
+
         password = message[1]
         answer = users.login_user(email, password)
         print(answer)
@@ -59,6 +60,7 @@ class ClientHandlers:
         email = message[0]
         user = message[1]
         password = message[2]
+
         answer = users.add_new_user(email, user, password)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
@@ -66,6 +68,7 @@ class ClientHandlers:
 
     def handle_get_user_data(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+
         answer = users.get_user_data(self.connected_users.get(client))
         return Constants.ACTION_ALLOWED + answer
 
@@ -73,6 +76,7 @@ class ClientHandlers:
         message = json.loads(splitted[2])
         cur = message[0]
         new_pass = message[1]
+
         answer = users.change_password(self.connected_users.get(client), cur, new_pass)
         if not answer:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
@@ -80,26 +84,47 @@ class ClientHandlers:
 
     def handle_fetch_friends(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+
         answer = users.get_friends_list(self.connected_users.get(client))
+        if answer == None:
+            return Constants.ACTION_NOT_ALLOWED
         return Constants.ACTION_ALLOWED + answer
 
     def handle_adding_friend_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         f_id = message[0]
+        answer = users.add_friend_request(user_id = self.connected_users.get(client), friend_id = f_id)
+
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED
+        return Constants.ACTION_ALLOWED
 
     def handle_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         f_id = message[0]
 
-        #sending back id, username.
+        answer = users.add_friend(user_id = self.connected_users.get(client), friend_id = f_id)
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED
+        return Constants.ACTION_ALLOWED + json.dumps([f_id, self.connected_users.get(client)])
 
-    def handle_not_accepting_friend(self, splitted : list, client : socket.socket):
+    def handle_removing_friend_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         f_id = message[0]
+        answer = users.remove_friend_request(user_id = self.connected_users.get(client), friend_id = f_id)
 
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED
+        return Constants.ACTION_ALLOWED
+    
     def handle_removing_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         f_id = message[0]
+
+        answer = users.remove_friend(user_id = self.connected_users.get(client), friend_id = f_id)
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED
+        return Constants.ACTION_ALLOWED + json.dumps([f_id])
 
     def handle_adding_message(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
