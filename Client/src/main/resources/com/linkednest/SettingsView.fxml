@@ -25,12 +25,17 @@
 
         <VBox spacing="6">
             <Label text="Email" styleClass="field-label"/>
-            <TextField fx:id="emailField" promptText="you@example.com" styleClass="input-field"/>
+            <TextField fx:id="emailField" text="you@example.com" editable="false" styleClass="input-field"/>
         </VBox>
 
         <VBox spacing="6">
             <Label text="Username" styleClass="field-label"/>
-            <TextField fx:id="usernameField" promptText="username" styleClass="input-field"/>
+            <TextField fx:id="usernameField" text="you" editable="false" styleClass="input-field"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="ID" styleClass="field-label"/>
+            <TextField fx:id="idField" text="you" editable="false" styleClass="input-field"/>
         </VBox>
     </VBox>
 

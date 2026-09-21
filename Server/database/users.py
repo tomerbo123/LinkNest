@@ -44,6 +44,7 @@ def generate_identifier() -> str:
 
 def add_new_user(email: str, username: str, password: str) -> tuple:
     user_id = generate_identifier()
+    print(1)
     
     insert_query = """
     INSERT INTO users (identifier, email, username, password, online, friends, groups)
@@ -74,9 +75,9 @@ def add_new_user(email: str, username: str, password: str) -> tuple:
         logger.log(logger_source, f"An error occurred: {e}")
     return False, None
 
-def login_user(email: str, password: str) -> tuple:
+def login_user(email: str, password: str):
     fetch_query = """
-    SELECT identifier, password 
+    SELECT identifier, username, password 
     FROM users 
     WHERE email = ?
     """
@@ -94,23 +95,23 @@ def login_user(email: str, password: str) -> tuple:
             row = cur.fetchone()
             if row is None:
                 logger.log(logger_source, f"Login failed: Email '{email}' not found.")
-                return False, None
+                return False, None, None
                 
-            user_id, stored_password = row
+            user_id, username, stored_password = row
             
             if password == stored_password:
                 cur.execute(update_status_query, (user_id,))
                 conn.commit()
                 
                 logger.log(logger_source, f"Email '{email}' logged in successfully.")
-                return True, user_id
+                return True, user_id, username
             else:
                 logger.log(logger_source, f"Login failed: Incorrect password for '{email}'.")
-                return False, None
+                return False, None, None
                 
     except Exception as e:
         logger.log(logger_source, f"Database error during login: {e}")
-        return False, None
+        return False, None, None
 
 def change_password(id: str, old_password: str, new_password: str) -> bool:
     fetch_query = "SELECT password FROM users WHERE identifier = ?"

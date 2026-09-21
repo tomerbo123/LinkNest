@@ -2,6 +2,8 @@ package com.linkednest;
 
 import co.il.communication.ClientSocket;
 import co.il.communication.ClientUtils;
+import co.il.communication.Hashing;
+import co.il.communication.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -10,6 +12,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import static co.il.communication.ClientUtils.buildLnpMessage;
 import static co.il.communication.ClientUtils.parseLnpResponseCode;
@@ -23,6 +26,7 @@ public class SettingsController extends BaseController {
     // Account Info
     @FXML private TextField emailField;
     @FXML private TextField usernameField;
+    @FXML private TextField idField;
 
     // Password & Security
     @FXML private Button changePasswordButton;
@@ -30,6 +34,13 @@ public class SettingsController extends BaseController {
     @FXML private PasswordField currentPasswordField;
     @FXML private PasswordField newPasswordField;
     @FXML private PasswordField confirmNewPasswordField;
+
+    @FXML
+    private void initialize() {
+        emailField.setText(User.email);
+        usernameField.setText(User.username);
+        idField.setText(User.id);
+    }
 
     @FXML
     private void handleBackClicked() {
@@ -53,9 +64,9 @@ public class SettingsController extends BaseController {
 
     @FXML
     private void handleUpdatePasswordClicked() {
-        String currentPassword = currentPasswordField.getText();
-        String newPassword = newPasswordField.getText();
-        String confirmPassword = confirmNewPasswordField.getText();
+        String currentPassword = Hashing.md5(currentPasswordField.getText());
+        String newPassword = Hashing.md5(newPasswordField.getText());
+        String confirmPassword = Hashing.md5(confirmNewPasswordField.getText());
 
         if (newPassword.isEmpty() || !newPassword.equals(confirmPassword)) {
             showAlert(Alert.AlertType.WARNING, "Validation Error", "Please fill in all fields.");

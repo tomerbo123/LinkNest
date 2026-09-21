@@ -1,0 +1,19 @@
+2026-09-20 23:19:39,550 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 23:19:39,550 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 23:19:41,753 - INFO - SERVER - Connection Request from client ('127.0.0.1', 62134): Validating...
+2026-09-20 23:19:41,957 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 62134).
+2026-09-20 23:19:41,958 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 62134)
+2026-09-20 23:19:41,958 - INFO - SERVER - Client ('127.0.0.1', 62134) was accepted.
+2026-09-20 23:19:45,603 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62134):  LNP
+102
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-20 23:19:45,604 - INFO - SERVER - Client ('127.0.0.1', 62134) disconnected during communication: list index out of range, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 105, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 61, in handle_new_user
+    password = message[2]
+               ~~~~~~~^^^
+IndexError: list index out of range
+
+2026-09-20 23:19:45,605 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 62134)

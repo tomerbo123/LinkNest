@@ -1,0 +1,40 @@
+2026-09-20 23:20:32,052 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-20 23:20:32,053 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-20 23:20:35,488 - INFO - SERVER - Connection Request from client ('127.0.0.1', 50459): Validating...
+2026-09-20 23:20:35,637 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 50459).
+2026-09-20 23:20:35,638 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 50459)
+2026-09-20 23:20:35,639 - INFO - SERVER - Client ('127.0.0.1', 50459) was accepted.
+2026-09-20 23:20:39,773 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+102
+["1","1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-20 23:20:39,775 - INFO - USERS-D - Error: A user with this email already exists.
+2026-09-20 23:20:39,776 - INFO - SERVER - Sending back to client ('127.0.0.1', 50459): LNP
+401
+[]
+2026-09-20 23:20:40,638 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+900
+[]
+2026-09-20 23:20:40,638 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50459)
+2026-09-20 23:20:45,640 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+900
+[]
+2026-09-20 23:20:45,640 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50459)
+2026-09-20 23:20:50,655 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+900
+[]
+2026-09-20 23:20:50,655 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50459)
+2026-09-20 23:20:55,669 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+900
+[]
+2026-09-20 23:20:55,669 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50459)
+2026-09-20 23:20:56,161 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+102
+["2","1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-20 23:20:56,167 - INFO - USERS-D - User '1' created successfully with identifier: &*t+Htju%T
+2026-09-20 23:20:56,167 - INFO - SERVER - Sending back to client ('127.0.0.1', 50459): LNP
+400
+["2", "1", "&*t+Htju%T"]
+2026-09-20 23:21:00,670 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50459):  LNP
+900
+[]
+2026-09-20 23:21:00,670 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50459)

@@ -1,6 +1,8 @@
 package com.linkednest;
 
 import co.il.communication.ClientSocket;
+import co.il.communication.Hashing;
+import co.il.communication.User;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -8,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import static co.il.communication.ClientUtils.*;
 
@@ -33,7 +36,7 @@ public class LoginController extends BaseController {
     private void handleLogin() {
         System.out.println("Login attempt: " + emailField.getText());
         String email = emailField.getText().trim();
-        String password = passwordField.getText();
+        String password = Hashing.md5(passwordField.getText());
 
         if (email.isEmpty() || password.isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "Validation Error", "Please fill in all fields.");
@@ -58,6 +61,10 @@ public class LoginController extends BaseController {
                 int statusCode = parseLnpResponseCode(responseString);
                 Platform.runLater(() -> {
                     if (statusCode == 400) {
+                        JSONArray data = new JSONArray(parseLnpResponseData(responseString));
+                        User.email = email;
+                        User.username = data.getString(0);
+                        User.id = data.getString(1);
                         switchScene("/com/linkednest/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Login Failed", "Failed to login.");
@@ -74,8 +81,8 @@ public class LoginController extends BaseController {
     private void handleSignup() {
         String name = nameField.getText().trim();
         String email = signupEmailField.getText().trim();
-        String password = signupPasswordField.getText();
-        String confirmPassword = confirmPasswordField.getText();
+        String password = Hashing.md5(signupPasswordField.getText());
+        String confirmPassword = Hashing.md5(confirmPasswordField.getText());
 
         if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "Validation Error", "Please fill in all fields.");
@@ -91,9 +98,10 @@ public class LoginController extends BaseController {
             try {
                 JSONArray loginArgs = new JSONArray();
                 loginArgs.put(email);
+                loginArgs.put(name);
                 loginArgs.put(password);
 
-                String payload = buildLnpMessage(101, loginArgs);
+                String payload = buildLnpMessage(102, loginArgs);
                 byte[] requestBytes = ClientSocket.encode(payload);
 
                 String responseString = ClientSocket.sendReceive(requestBytes);

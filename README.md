@@ -8,6 +8,11 @@ LNP\ncode\n{json of the rest of the data}
 
   **codes sent by the server:**
 
-  * Authorized operation: 400
+  * 400: Authorized operation
+  * 401: Unauthorized operation
 
-  * Unauthorized operation: 401
+  **codes sent by the client:**
+  * 101: Connection request
+  * 102: New User request
+  * 103: User Data request
+  * 104: User Password Change request

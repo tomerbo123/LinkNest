@@ -37,20 +37,21 @@ class ClientHandlers:
             "850": self.handle_fetch_chats,
             "860": self.handle_fetch_members,
             "870": self.handle_exit_group,
-            "880": self.handle_remove_member,
         }
 
     def get(self, code : str):
         return self.handlers.get(code)
 
+    #answer[1] is the id given from the server.
     def handle_connection_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         email = message[0]
         password = message[1]
         answer = users.login_user(email, password)
+        print(answer)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + json.dumps([answer[1]])
+        return Constants.ACTION_ALLOWED + json.dumps([email, answer[2], answer[1]])
 
     def handle_new_user(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -60,11 +61,11 @@ class ClientHandlers:
         answer = users.add_new_user(email, user, password)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + json.dumps([answer[1]])
+        return Constants.ACTION_ALLOWED + json.dumps([email, user, answer[1]])
 
     def handle_get_user_data(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
-        answer = users.get_user_data(self.connected_users[client])
+        answer = users.get_user_data(self.connected_users.get(client))
         return Constants.ACTION_ALLOWED + answer
 
     def handle_change_password(self, splitted : list, client : socket.socket):
@@ -81,15 +82,19 @@ class ClientHandlers:
 
     def handle_adding_friend_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        f_id = message[0]
 
     def handle_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        f_id = message[0]
 
     def handle_not_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        f_id = message[0]
 
     def handle_removing_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        f_id = message[0]
 
     def handle_adding_message(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -117,9 +122,11 @@ class ClientHandlers:
 
     def handle_sending_group_message(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        chat_id = message[0]
 
     def handle_fetch_chats(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+        chat_id = message[0]
 
     def handle_fetch_members(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -128,7 +135,4 @@ class ClientHandlers:
         message = json.loads(splitted[2])
 
     def handle_exit_group(self, splitted : list, client : socket.socket):
-        message = json.loads(splitted[2])
-
-    def handle_remove_member(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])

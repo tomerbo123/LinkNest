@@ -104,7 +104,7 @@ class Server:
                         handler = self.ch.get(splitted[1])
                         message = handler(splitted, client)
                         if message.startswith(Constants.ACTION_ALLOWED):
-                            self.connected_users.add(client, json.loads(message.split("\n")[2])[0])     #this complex json.loads is the identifier part of the message.
+                            self.connected_users.add(client, json.loads(message.split("\n")[2])[0])    #this complex json.loads is the identifier part of the message.
                             connected = True
                 else:
                     handler = self.ch.get(splitted[1])

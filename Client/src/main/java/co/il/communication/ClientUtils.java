@@ -1,6 +1,7 @@
 package co.il.communication;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class ClientUtils {
     /**
@@ -31,5 +32,25 @@ public class ClientUtils {
             System.err.println("Failed to parse LNP message: " + e.getMessage());
         }
         return -1; // Indicates a protocol error
+    }
+
+    /**
+     * Parses an incoming LNP message.
+     * @param rawMessage The decrypted string received from the server
+     * @return The JsonObject of the data
+     */
+    public static String parseLnpResponseData(String rawMessage) {
+        if (rawMessage == null) {
+            return "";
+        }
+        try {
+            String[] parts = rawMessage.split("\n", 3);
+            if (parts.length >= 3 && parts[0].equals("LNP")) {
+                return parts[2];
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to parse LNP message: " + e.getMessage());
+        }
+        return ""; // Indicates a protocol error
     }
 }
