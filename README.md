@@ -16,3 +16,4 @@ LNP\ncode\n{json of the rest of the data}
   * 102: New User request
   * 103: User Data request
   * 104: User Password Change request
+  * 200: User Fetch Friends List request

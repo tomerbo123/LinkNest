@@ -176,3 +176,48 @@
     -fx-border-color: #3a7bd5;
     -fx-text-fill: #90caf9;
 }
+
+/* ===== Friends list ===== */
+
+.transparent-scroll,
+.transparent-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.friend-row {
+    -fx-background-color: rgba(13, 31, 60, 0.7);
+    -fx-background-radius: 10;
+    -fx-border-color: #1e3a5f;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.friend-row:hover {
+    -fx-background-color: rgba(16, 37, 74, 0.9);
+    -fx-border-color: #3a7bd5;
+}
+
+.friend-name {
+    -fx-text-fill: #e8eef7;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.remove-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e57373;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-border-color: rgba(229, 115, 115, 0.5);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.remove-button:hover {
+    -fx-border-color: #e57373;
+    -fx-background-color: rgba(229, 115, 115, 0.12);
+}
