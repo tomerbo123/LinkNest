@@ -1,7 +1,5 @@
 package co.il.communication;
 
-import javafx.application.Platform;
-import javafx.scene.control.Alert;
 import org.json.JSONArray;
 
 import java.util.ArrayList;
@@ -9,7 +7,6 @@ import java.util.List;
 
 import static co.il.communication.ClientUtils.*;
 
-//TODO: everything
 public class FriendService {
 
     public JSONArray fetchFriends() throws Exception{

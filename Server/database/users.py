@@ -24,6 +24,7 @@ def setup_table():
         password TEXT NOT NULL,
         online TEXT CHECK (online IN ('F', 'T')) DEFAULT 'F',
         friends TEXT DEFAULT '[]',
+        friendRequests TEXT DEFAULT '[]', 
         groups TEXT DEFAULT '[]'
     );
     """
@@ -113,6 +114,17 @@ def login_user(email: str, password: str):
         logger.log(logger_source, f"Database error during login: {e}")
         return False, None, None
 
+def logout_user(user_id: str):
+    update_query = "UPDATE users SET online = 'F' WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(update_query, (user_id,))
+            conn.commit()
+            logger.log(logger_source, f"User {user_id} logged out (set to offline).")
+    except Exception as e:
+        logger.log(logger_source, f"Error logging out user {user_id}: {e}")
+
 def change_password(id: str, old_password: str, new_password: str) -> bool:
     fetch_query = "SELECT password FROM users WHERE identifier = ?"
     update_query = "UPDATE users SET password = ? WHERE identifier = ?"
@@ -162,13 +174,73 @@ def get_user_data(user_id: str) -> str:
         logger.log(logger_source, f"Database error during user data fetch: {e}")
         return None
 
-def logout_user(user_id: str):
-    update_query = "UPDATE users SET online = 'F' WHERE identifier = ?"
+def get_friends_list(user_id : str):
+    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(update_query, (user_id,))
-            conn.commit()
-            logger.log(logger_source, f"User {user_id} logged out (set to offline).")
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row:
+                friends_data = row[0]
+                if not friends_data:
+                    return "[]"
+                return friends_data
+            else:
+                logger.log(logger_source, f"Friends list fetch failed: ID '{user_id}' not found.")
+                return None
+
     except Exception as e:
-        logger.log(logger_source, f"Error logging out user {user_id}: {e}")
+        logger.log(logger_source, f"Database error during user data fetch: {e}")
+        return None
+
+def get_friend_requests(user_id : str):
+    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(fetch_query, (user_id,))
+            row = cur.fetchone()
+
+            if row:
+                friends_data = row[0]
+                if not friends_data:
+                    return "[]"
+                return friends_data
+            else:
+                logger.log(logger_source, f"Friend requests list fetch failed: ID '{user_id}' not found.")
+                return None
+
+    except Exception as e:
+        logger.log(logger_source, f"Database error during user data fetch: {e}")
+        return None
+
+def add_friend_request(user_id : str, friend_id : str):
+    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
+    update_query = "UPDATE friendRequests SET friendRequests = ? WHERE identifier = ?"
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+
+            cur.execute(fetch_query, (friend_id,))
+            row = cur.fetchone()
+
+            if row is None:
+                logger.log(logger_source, f"Failed: Id '{friend_id}' not found.")
+                return False
+            
+            requests = json.loads(row[0])
+            requests.append(user_id)
+
+            cur.execute(update_query, (requests, friend_id))
+            conn.commit()
+            logger.log(logger_source, f"Added friend request successfully.")
+            return True
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error during password change: {e}")
+        return False
+
+def accepting_friend_request(user_id : str, friend_id : str):
+    pass

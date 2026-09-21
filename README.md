@@ -12,6 +12,7 @@ LNP\ncode\n{json of the rest of the data}
   * 401: Unauthorized operation
 
   **codes sent by the client:**
+  
   * 101: Connection request
   * 102: New User request
   * 103: User Data request

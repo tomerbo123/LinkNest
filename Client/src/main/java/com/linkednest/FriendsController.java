@@ -34,7 +34,7 @@ public class FriendsController extends BaseController {
         try{
             JSONArray friendsJson = friendService.fetchFriends();
             if(friendsJson == null)
-                showAlert(Alert.AlertType.ERROR, "Server response", "Unable to load friends.");
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Server response", "Unable to load friends."));
             List<Friend> friends = FriendService.parseFriends(friendsJson);
             renderFriends(friends);
         } catch(Exception e){

@@ -20,6 +20,7 @@ class ClientHandlers:
             "102": self.handle_new_user,
             "103": self.handle_get_user_data,
             "104": self.handle_change_password,
+            "200": self.handle_fetch_friends,
             "310": self.handle_disconnection,
             "500": self.handle_starting_call,
             "600": self.handle_adding_friend_request,
@@ -77,8 +78,10 @@ class ClientHandlers:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([])
 
-    def handle_disconnection(self):
-        pass
+    def handle_fetch_friends(self, splitted : list, client : socket.socket):
+        message = json.loads(splitted[2])
+        answer = users.get_friends_list(self.connected_users.get(client))
+        return Constants.ACTION_ALLOWED + answer
 
     def handle_adding_friend_request(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -87,6 +90,8 @@ class ClientHandlers:
     def handle_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
         f_id = message[0]
+
+        #sending back id, username.
 
     def handle_not_accepting_friend(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -136,3 +141,6 @@ class ClientHandlers:
 
     def handle_exit_group(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
+
+    def handle_disconnection(self):
+        pass

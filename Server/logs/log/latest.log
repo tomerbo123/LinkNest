@@ -1,28 +1,24 @@
-2026-09-21 15:19:47,931 - INFO - LOGGER - Finished Setting Up Logger
-2026-09-21 15:19:47,932 - INFO - SERVER - Finished setting up server - Server is listening
-2026-09-21 15:19:49,981 - INFO - SERVER - Connection Request from client ('127.0.0.1', 57019): Validating...
-2026-09-21 15:19:50,115 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 57019).
-2026-09-21 15:19:50,116 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 57019)
-2026-09-21 15:19:50,116 - INFO - SERVER - Client ('127.0.0.1', 57019) was accepted.
-2026-09-21 15:19:52,596 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57019):  LNP
+2026-09-21 16:40:04,933 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-21 16:40:04,934 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-21 16:40:06,965 - INFO - SERVER - Connection Request from client ('127.0.0.1', 54933): Validating...
+2026-09-21 16:40:07,151 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 54933).
+2026-09-21 16:40:07,152 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 54933)
+2026-09-21 16:40:07,153 - INFO - SERVER - Client ('127.0.0.1', 54933) was accepted.
+2026-09-21 16:40:09,981 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 54933):  LNP
 101
 ["1","c4ca4238a0b923820dcc509a6f75849b"]
-2026-09-21 15:19:52,596 - INFO - USERS-D - Email '1' logged in successfully.
-2026-09-21 15:19:52,598 - INFO - SERVER - Sending back to client ('127.0.0.1', 57019): LNP
+2026-09-21 16:40:09,991 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-21 16:40:09,993 - INFO - SERVER - Sending back to client ('127.0.0.1', 54933): LNP
 400
 ["1", "1", "NDVzYu97*%"]
-2026-09-21 15:19:55,115 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57019):  LNP
+2026-09-21 16:40:12,154 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 54933):  LNP
 900
 []
-2026-09-21 15:19:55,115 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 57019)
-2026-09-21 15:20:00,116 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57019):  LNP
-900
-[]
-2026-09-21 15:20:00,116 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 57019)
-2026-09-21 15:20:04,758 - INFO - SERVER - Client ('127.0.0.1', 57019) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+2026-09-21 16:40:12,154 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 54933)
+2026-09-21 16:40:15,379 - INFO - SERVER - Client ('127.0.0.1', 54933) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
   File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
     received = client.recv(1024)
                ^^^^^^^^^^^^^^^^^
 ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
 
-2026-09-21 15:20:04,758 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 57019)
+2026-09-21 16:40:15,379 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 54933)
