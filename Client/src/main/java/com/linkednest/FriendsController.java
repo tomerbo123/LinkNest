@@ -1,7 +1,7 @@
 package com.linkednest;
 
-import co.il.communication.Friend;
-import co.il.communication.FriendService;
+import co.il.friendshandling.Friend;
+import co.il.friendshandling.FriendService;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -33,8 +33,6 @@ public class FriendsController extends BaseController {
     private void loadFriends() {
         try{
             JSONArray friendsJson = friendService.fetchFriends();
-            if(friendsJson == null)
-                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Server response", "Unable to load friends."));
             List<Friend> friends = FriendService.parseFriends(friendsJson);
             renderFriends(friends);
         } catch(Exception e){
@@ -96,8 +94,7 @@ public class FriendsController extends BaseController {
 
     @FXML
     private void handleAddFriendClicked() {
-        // TODO: open an "add friend" dialog/page once that's designed
-        System.out.println("Add Friend clicked");
+        navigateTo("/com/linkednest/AddFriendView.fxml");
     }
 
     @FXML

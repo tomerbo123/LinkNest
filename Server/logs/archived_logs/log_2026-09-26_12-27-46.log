@@ -1,0 +1,81 @@
+2026-09-26 12:27:46,667 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-26 12:27:46,668 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-26 12:27:50,433 - INFO - SERVER - Connection Request from client ('127.0.0.1', 59282): Validating...
+2026-09-26 12:27:50,581 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 59282).
+2026-09-26 12:27:50,582 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 59282)
+2026-09-26 12:27:50,582 - INFO - SERVER - Client ('127.0.0.1', 59282) was accepted.
+2026-09-26 12:27:54,077 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-26 12:27:54,079 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-26 12:27:54,081 - INFO - SERVER - Sending back to client ('127.0.0.1', 59282): LNP
+400
+["1", "1", "NDVzYu97*%"]
+2026-09-26 12:27:55,582 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:27:55,582 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:00,586 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:28:00,587 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:05,594 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:28:05,594 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:10,592 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:28:10,592 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:15,593 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:28:15,593 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:20,595 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59282):  LNP
+900
+[]
+2026-09-26 12:28:20,595 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 59282)
+2026-09-26 12:28:24,586 - INFO - SERVER - Client ('127.0.0.1', 59282) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-26 12:28:24,586 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 59282)
+2026-09-26 12:29:02,510 - INFO - SERVER - Connection Request from client ('127.0.0.1', 61212): Validating...
+2026-09-26 12:29:02,631 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 61212).
+2026-09-26 12:29:02,631 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 61212)
+2026-09-26 12:29:02,631 - INFO - SERVER - Client ('127.0.0.1', 61212) was accepted.
+2026-09-26 12:29:05,649 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-26 12:29:05,650 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-26 12:29:05,650 - INFO - SERVER - Sending back to client ('127.0.0.1', 61212): LNP
+400
+["1", "1", "NDVzYu97*%"]
+2026-09-26 12:29:06,602 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+200
+[]
+2026-09-26 12:29:06,606 - INFO - USERS-D - Friends list fetch failed: ID '1' not found.
+2026-09-26 12:29:06,606 - INFO - SERVER - Sending back to client ('127.0.0.1', 61212): LNP
+401
+
+2026-09-26 12:29:07,634 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+900
+[]
+2026-09-26 12:29:07,634 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 61212)
+2026-09-26 12:29:12,635 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+900
+[]
+2026-09-26 12:29:12,636 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 61212)
+2026-09-26 12:29:15,343 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+200
+[]
+2026-09-26 12:29:15,344 - INFO - USERS-D - Friends list fetch failed: ID '1' not found.
+2026-09-26 12:29:15,344 - INFO - SERVER - Sending back to client ('127.0.0.1', 61212): LNP
+401
+
+2026-09-26 12:29:17,636 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 61212):  LNP
+900
+[]
+2026-09-26 12:29:17,636 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 61212)

@@ -2,7 +2,7 @@ package com.linkednest;
 
 import co.il.communication.ClientSocket;
 import co.il.communication.Hashing;
-import co.il.communication.User;
+import co.il.friendshandling.User;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -10,7 +10,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 import static co.il.communication.ClientUtils.*;
 

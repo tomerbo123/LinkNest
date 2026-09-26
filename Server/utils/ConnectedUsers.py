@@ -20,3 +20,11 @@ class ConnectedUsers:
     def get(self, client : socket.socket) -> str:
         with self.mutex:
             return self.connected_users[client]
+
+    def get_all(self) -> list:
+        with self.mutex:
+            return self.connected_users.values()
+
+    def find(self, identifier) -> socket.socket:
+        with self.mutex:
+            return list(self.connected_users.keys())[list(self.connected_users.values()).index(identifier)]

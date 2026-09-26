@@ -133,7 +133,7 @@ public class ClientSocket {
         new Thread(() -> {
             try {
                 while (isConnected()) {
-                    Thread.sleep(5000);
+                    Thread.sleep(20000);
                     String payload = buildLnpMessage(900, new JSONArray());
                     send(encode(payload));
                 }

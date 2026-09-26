@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.linkednest.AddFriendController"
+      alignment="TOP_CENTER" spacing="24" maxWidth="340" maxHeight="-Infinity">
+
+    <HBox alignment="CENTER_LEFT" maxWidth="Infinity">
+        <Button text="←  Back to Friends" styleClass="secondary-button" onAction="#handleBackClicked"/>
+    </HBox>
+
+    <Label text="Add Friend" styleClass="page-title"/>
+
+    <!-- ===== Friend Requests ===== -->
+    <VBox spacing="12" maxWidth="Infinity">
+        <Label text="Friend Requests" style="-fx-text-fill: #cfe0f5; -fx-font-size: 16px; -fx-font-weight: 700;"/>
+
+        <ScrollPane fitToWidth="true" maxHeight="220">
+            <VBox fx:id="friendRequestsContainer" spacing="10" maxWidth="Infinity">
+                <padding>
+                    <Insets top="4" right="2" bottom="4" left="2"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- ===== New Friend ===== -->
+    <VBox spacing="12" maxWidth="Infinity">
+        <Label text="New Friend" style="-fx-text-fill: #cfe0f5; -fx-font-size: 16px; -fx-font-weight: 700;"/>
+
+        <VBox spacing="6">
+            <Label text="Friend ID" styleClass="field-label"/>
+            <TextField fx:id="friendIdField" promptText="Enter friend's ID" styleClass="input-field"/>
+        </VBox>
+
+        <Button text="Send Friend Request" styleClass="primary-button" maxWidth="Infinity"
+                onAction="#handleSendFriendRequestClicked"/>
+    </VBox>
+
+</VBox>

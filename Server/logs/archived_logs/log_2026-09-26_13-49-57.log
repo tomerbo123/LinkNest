@@ -1,0 +1,36 @@
+2026-09-26 13:49:57,890 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-26 13:49:57,892 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-26 13:50:00,174 - INFO - SERVER - Connection Request from client ('127.0.0.1', 56913): Validating...
+2026-09-26 13:50:00,493 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 56913).
+2026-09-26 13:50:00,493 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 56913)
+2026-09-26 13:50:00,493 - INFO - SERVER - Client ('127.0.0.1', 56913) was accepted.
+2026-09-26 13:50:01,185 - INFO - SERVER - Client ('127.0.0.1', 56913) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-26 13:50:01,187 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 56913)
+2026-09-26 13:50:16,535 - INFO - SERVER - Connection Request from client ('127.0.0.1', 56921): Validating...
+2026-09-26 13:50:16,714 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 56921).
+2026-09-26 13:50:16,714 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 56921)
+2026-09-26 13:50:16,714 - INFO - SERVER - Client ('127.0.0.1', 56921) was accepted.
+2026-09-26 13:50:19,263 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56921):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-26 13:50:19,264 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-26 13:50:19,264 - INFO - SERVER - Sending back to client ('127.0.0.1', 56921): LNP
+400
+["1", "1", "*l6H!^NXWB"]
+2026-09-26 13:50:19,851 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56921):  LNP
+200
+[]
+2026-09-26 13:50:19,852 - INFO - SERVER - Sending back to client ('127.0.0.1', 56921): LNP
+400
+[]
+2026-09-26 13:50:20,553 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56921):  LNP
+201
+[]
+2026-09-26 13:50:20,553 - INFO - SERVER - Sending back to client ('127.0.0.1', 56921): LNP
+400
+["2   oYXN3osSbJ"]

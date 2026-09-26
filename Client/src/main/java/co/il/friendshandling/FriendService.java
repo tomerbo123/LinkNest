@@ -1,6 +1,6 @@
-package co.il.communication;
+package co.il.friendshandling;
 
-import javafx.application.Platform;
+import co.il.communication.ClientSocket;
 import org.json.JSONArray;
 
 import java.util.ArrayList;

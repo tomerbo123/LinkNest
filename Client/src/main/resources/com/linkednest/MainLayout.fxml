@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
@@ -21,7 +22,9 @@
     </top>
 
     <center>
-        <StackPane fx:id="contentArea"/>
+        <ScrollPane fx:id="contentScroll" fitToWidth="true" pannable="true">
+            <StackPane fx:id="contentArea"/>
+        </ScrollPane>
     </center>
 
 </BorderPane>

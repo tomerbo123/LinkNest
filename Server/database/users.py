@@ -39,13 +39,33 @@ def setup_table():
         logger.log(logger_source, f"An exception occured: {e}")
 
 def generate_identifier() -> str:
-    """Generates a random 10-character string (letters, numbers, signs)."""
     characters = string.ascii_letters + string.digits + "!@#$%^&*-_=+"
     return ''.join(random.choices(characters, k=10))
 
+def get_username_by_id(identifier):
+    fetch_query = """
+        SELECT username 
+        FROM users 
+        WHERE identifier = ?
+        """
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(fetch_query, (identifier,))
+            row = cur.fetchone()
+            if row is None:
+                logger.log(logger_source, f"Failed: user not found")
+                return ""
+            return row[0]
+                
+    except Exception as e:
+        logger.log(logger_source, f"Database error: {e}")
+        return ""
+    
+
+
 def add_new_user(email: str, username: str, password: str) -> tuple:
     user_id = generate_identifier()
-    print(1)
     
     insert_query = """
     INSERT INTO users (identifier, email, username, password, online, friends, groups)
@@ -222,9 +242,9 @@ def get_friend_requests(user_id : str):
         logger.log(logger_source, f"Database error during user data fetch: {e}")
         return None
 
-def add_friend_request(user_id : str, friend_id : str):
+def add_friend_request(user_constructed : str, friend_id : str):
     fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
-    update_query = "UPDATE friendRequests SET friendRequests = ? WHERE identifier = ?"
+    update_query = "UPDATE users SET friendRequests = ? WHERE identifier = ?"
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
@@ -237,7 +257,7 @@ def add_friend_request(user_id : str, friend_id : str):
                 return False
             
             requests = json.loads(row[0])
-            requests.append(user_id)
+            requests.append(user_constructed)
             requests = json.dumps(requests)
 
             cur.execute(update_query, (requests, friend_id))
@@ -249,7 +269,7 @@ def add_friend_request(user_id : str, friend_id : str):
         logger.log(logger_source, f"Database error during password change: {e}")
         return False
 
-def remove_friend_request(user_id : str, friend_id : str):
+def remove_friend_request(user_id : str, friend_constructed : str):
     fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
     update_query = "UPDATE friendRequests SET friendRequests = ? WHERE identifier = ?"
     try:
@@ -264,7 +284,7 @@ def remove_friend_request(user_id : str, friend_id : str):
                 return False
             
             requests = json.loads(row[0])
-            requests.remove(friend_id)
+            requests.remove(friend_constructed)
             requests = json.dumps(requests)
 
             cur.execute(update_query, (requests, user_id))
@@ -276,8 +296,8 @@ def remove_friend_request(user_id : str, friend_id : str):
         logger.log(logger_source, f"Database error during password change: {e}")
         return False
 
-def add_friend(user_id : str, friend_id : str):
-    remove_friend_request(user_id, friend_id)
+def add_friend(user_id : str, friend_constructed : str):
+    remove_friend_request(user_id, friend_constructed)
 
     fetch_query = "SELECT friends FROM users WHERE identifier = ?"
     update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
@@ -293,7 +313,7 @@ def add_friend(user_id : str, friend_id : str):
                 return False
             
             friends = json.loads(row[0])
-            friends.append(friend_id)
+            friends.append(friend_constructed)
             friends = json.dumps(friends)
 
             cur.execute(update_query, (friends, user_id))
@@ -305,7 +325,7 @@ def add_friend(user_id : str, friend_id : str):
         logger.log(logger_source, f"Database error during password change: {e}")
         return False
 
-def remove_friend(user_id : str, friend_id : str):
+def remove_friend(user_id : str, friend_constructed : str):
     fetch_query = "SELECT friends FROM users WHERE identifier = ?"
     update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
     try:
@@ -320,7 +340,7 @@ def remove_friend(user_id : str, friend_id : str):
                 return False
             
             friends = json.loads(row[0])
-            friends.append(friend_id)
+            friends.remove(friend_constructed)
             friends = json.dumps(friends)
 
             cur.execute(update_query, (friends, user_id))
@@ -331,3 +351,6 @@ def remove_friend(user_id : str, friend_id : str):
     except Exception as e:
         logger.log(logger_source, f"Database error during password change: {e}")
         return False
+
+def construct_friend(f_id : str, f_name : str):
+    return f_name + "   " + f_id

@@ -1,4 +1,4 @@
-package co.il.communication;
+package co.il.friendshandling;
 
 /**
  * A single friend, as shown in the Friends list.

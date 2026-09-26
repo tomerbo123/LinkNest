@@ -1,0 +1,109 @@
+2026-09-26 12:33:06,689 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-26 12:33:06,690 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-26 12:33:09,354 - INFO - SERVER - Connection Request from client ('127.0.0.1', 50152): Validating...
+2026-09-26 12:33:09,506 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 50152).
+2026-09-26 12:33:09,506 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 50152)
+2026-09-26 12:33:09,506 - INFO - SERVER - Client ('127.0.0.1', 50152) was accepted.
+2026-09-26 12:33:14,512 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50152):  LNP
+900
+[]
+2026-09-26 12:33:14,512 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 50152)
+2026-09-26 12:33:16,222 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 50152):  LNP
+102
+["1","1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-26 12:33:16,227 - INFO - USERS-D - User '1' created successfully with identifier: *l6H!^NXWB
+2026-09-26 12:33:16,228 - INFO - SERVER - Sending back to client ('127.0.0.1', 50152): LNP
+400
+["1", "1", "*l6H!^NXWB"]
+2026-09-26 12:33:19,050 - INFO - SERVER - Client ('127.0.0.1', 50152) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-26 12:33:19,051 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 50152)
+2026-09-26 12:33:21,246 - INFO - SERVER - Connection Request from client ('127.0.0.1', 64296): Validating...
+2026-09-26 12:33:21,376 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 64296).
+2026-09-26 12:33:21,376 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 64296)
+2026-09-26 12:33:21,376 - INFO - SERVER - Client ('127.0.0.1', 64296) was accepted.
+2026-09-26 12:33:26,381 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:26,381 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:29,929 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+102
+["2","2","c81e728d9d4c2f636f067f89cc14862c"]
+2026-09-26 12:33:29,935 - INFO - USERS-D - User '2' created successfully with identifier: oYXN3osSbJ
+2026-09-26 12:33:29,935 - INFO - SERVER - Sending back to client ('127.0.0.1', 64296): LNP
+400
+["2", "2", "oYXN3osSbJ"]
+2026-09-26 12:33:31,384 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:31,385 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:33,783 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+200
+[]
+2026-09-26 12:33:33,785 - INFO - USERS-D - Friends list fetch failed: ID '2' not found.
+2026-09-26 12:33:33,785 - INFO - SERVER - Sending back to client ('127.0.0.1', 64296): LNP
+401
+
+2026-09-26 12:33:36,388 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:36,389 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:41,392 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:41,392 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:46,406 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:46,406 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:51,407 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:51,407 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:33:56,408 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:33:56,408 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:01,410 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:01,411 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:06,412 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:06,413 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:11,413 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:11,413 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:16,419 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:16,420 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:21,419 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:21,419 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:26,420 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:26,420 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:31,421 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:31,421 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:36,422 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 64296):  LNP
+900
+[]
+2026-09-26 12:34:36,422 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 64296)
+2026-09-26 12:34:37,397 - INFO - SERVER - Client ('127.0.0.1', 64296) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-26 12:34:37,397 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 64296)

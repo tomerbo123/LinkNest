@@ -1,9 +1,8 @@
 package com.linkednest;
 
 import co.il.communication.ClientSocket;
-import co.il.communication.ClientUtils;
 import co.il.communication.Hashing;
-import co.il.communication.User;
+import co.il.friendshandling.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -12,7 +11,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 import static co.il.communication.ClientUtils.buildLnpMessage;
 import static co.il.communication.ClientUtils.parseLnpResponseCode;

@@ -1,6 +1,7 @@
 package com.linkednest;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -13,10 +14,17 @@ import javafx.scene.layout.StackPane;
 public class MainLayoutController extends BaseController {
 
     @FXML
+    private ScrollPane contentScroll;
+
+    @FXML
     private StackPane contentArea;
 
     @FXML
     private void initialize() {
+        // Keeps short pages filling (and centered in) the visible area, while
+        // still letting taller pages grow past it and trigger the scrollbar.
+        contentArea.minHeightProperty().bind(contentScroll.heightProperty());
+
         ContentNavigator.setContentArea(contentArea);
         navigateTo("/com/linkednest/HomeView.fxml");
     }
