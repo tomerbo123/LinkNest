@@ -20,4 +20,9 @@ public class Friend {
     public String getUsername() {
         return username;
     }
+
+    @Override
+    public String toString() {
+        return username + "   " + id;
+    }
 }
