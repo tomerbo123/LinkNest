@@ -18,7 +18,7 @@ def archive_and_get_new():
     name = santize_name(date.split(",")[0])
     return name
 
-def log(source : str, message : str, urgency : int = logging.INFO) -> None:
+def log(source : str, message : str, urgency = logging.INFO) -> None:
     logger = logging.getLogger(source)
     logger.log(level = logging.INFO, msg = message)
 

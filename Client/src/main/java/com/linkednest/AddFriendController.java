@@ -86,15 +86,21 @@ public class AddFriendController extends BaseController {
     }
 
     private void handleAcceptRequest(Friend requester) {
-        friendService.acceptFriendRequest(requester.getId());
-        // TODO: once this hits the backend, refresh from its response instead
-        loadFriendRequests();
+        try{
+            friendService.acceptFriendRequest(requester.getId());
+            loadFriendRequests();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
     private void handleDeclineRequest(Friend requester) {
-        friendService.declineFriendRequest(requester.getId());
-        // TODO: once this hits the backend, refresh from its response instead
-        loadFriendRequests();
+        try{
+            friendService.declineFriendRequest(requester.getId());
+            loadFriendRequests();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
     @FXML

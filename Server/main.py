@@ -43,7 +43,7 @@ class Server:
         self.ch = ClientHandlers(self.connected_users, self.cryptos)
 
         logger.log(logger_source, "Finished setting up server - Server is listening")
-    
+
     def start_server(self):
         while True:
             try:
@@ -128,7 +128,7 @@ class Server:
         client.close()
 
         logger.warning(logger_source, f"Cleaned up connected client: {addr}")
-            
+
 if __name__ == "__main__":
     server = Server()
     server.start_server()

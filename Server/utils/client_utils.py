@@ -21,7 +21,10 @@ class ClientHandlers:
             "104": self.handle_change_password,
             "200": self.handle_fetch_friends,
             "201": self.handle_fetch_friend_requests,
-            "202": self.handle_adding_friend_request
+            "202": self.handle_adding_friend_request,
+            "203": self.handle_accepting_friend,
+            "204": self.handle_removing_friend_request
+
         }
 
     def get(self, code : str):
@@ -101,7 +104,7 @@ class ClientHandlers:
         message = json.loads(splitted[2])
 
         f_id = message[0]
-        answer = users.add_friend_request(users.construct_friend(my_id, users.get_username_by_id(my_id)), f_id)
+        answer = users.add_friend_request(my_id, f_id)
 
         if not answer:
             return Constants.ACTION_NOT_ALLOWED
@@ -111,17 +114,17 @@ class ClientHandlers:
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
-        f_constructed = message[0]
-        answer = users.add_friend(my_id, f_constructed)
+        f_id = message[0]
+        answer = users.accept_friend_request(my_id, f_id)
         if not answer:
             return Constants.ACTION_NOT_ALLOWED
-        return Constants.ACTION_ALLOWED + json.dumps([f_constructed, my_id])
+        return Constants.ACTION_ALLOWED + json.dumps([f_id, my_id])
 
     def handle_removing_friend_request(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
-        f_constructed = message[0]
-        answer = users.remove_friend_request(my_id, f_constructed)
+        f_id = message[0]
+        answer = users.decline_friend_request(my_id, f_id)
 
         if not answer:
             return Constants.ACTION_NOT_ALLOWED
@@ -130,13 +133,12 @@ class ClientHandlers:
     def handle_removing_friend(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
-        f_constructed = message[0]
+        f_id = message[0]
 
-        answer = users.remove_friend(my_id, f_constructed)
+        answer = users.remove_friend(my_id, f_id)
         if not answer:
             return Constants.ACTION_NOT_ALLOWED
-        return Constants.ACTION_ALLOWED + json.dumps([f_constructed])
-
+        return Constants.ACTION_ALLOWED + json.dumps([f_id])
 
 
     """

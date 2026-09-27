@@ -2,6 +2,7 @@ package co.il.friendshandling;
 
 import co.il.communication.ClientSocket;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,23 +59,36 @@ public class FriendService {
         return parseLnpResponseCode(responseString);
     }
 
-    public void acceptFriendRequest(String requesterId) {
-        // TODO: replace with a real call, e.g. POST /api/friend-requests/{requesterId}/accept
-        System.out.println("Accepting friend request from: " + requesterId);
+    public void acceptFriendRequest(String requesterId) throws Exception{
+        JSONArray args = new JSONArray();
+        args.put(requesterId);
+
+        String payload = buildLnpMessage(203, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
-    public void declineFriendRequest(String requesterId) {
-        // TODO: replace with a real call, e.g. POST /api/friend-requests/{requesterId}/decline
-        System.out.println("Declining friend request from: " + requesterId);
+    public void declineFriendRequest(String requesterId) throws Exception{
+        JSONArray args = new JSONArray();
+        args.put(requesterId);
+
+        String payload = buildLnpMessage(204, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
     public static List<Friend> parseFriends(JSONArray json) {
         List<Friend> friends = new ArrayList<>();
 
         for (int i = 0; i < json.length(); i++) {
-            String data = json.get(i).toString();
-            String[] dataArray = data.split(" ");
-            friends.add(new Friend(dataArray[1], dataArray[0]));
+            JSONObject jFriend = json.getJSONObject(i);
+            String id = jFriend.getString("id");
+            String name = jFriend.getString("name");
+
+            Friend friend = new Friend(id, name);
+            friends.add(friend);
         }
         return friends;
     }
