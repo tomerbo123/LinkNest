@@ -13,28 +13,57 @@ DB_FILE = os.path.join(DB_DIR, "users.db")
 def get_db_connection():
     if not os.path.exists(DB_DIR):
         os.makedirs(DB_DIR)
-    return sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(DB_FILE)
+    # Needed every time a connection is opened -- SQLite does not persist this setting,
+    # and it's required for the ON DELETE CASCADE clauses below to actually fire.
+    conn.execute("PRAGMA foreign_keys = ON;")
+    return conn
 
 def setup_table():
-    create_table_query = """
+    create_users_query = """
     CREATE TABLE IF NOT EXISTS users (
         identifier TEXT PRIMARY KEY,
         email TEXT UNIQUE NOT NULL,
         username TEXT NOT NULL,
         password TEXT NOT NULL,
         online TEXT CHECK (online IN ('F', 'T')) DEFAULT 'F',
-        friends TEXT DEFAULT '[]',
-        friendRequests TEXT DEFAULT '[]', 
         groups TEXT DEFAULT '[]'
     );
     """
-    
+
+    # One row per direction of a friendship (user_id -> friend_id).
+    # Storing both directions keeps every query a plain "WHERE user_id = ?" lookup.
+    create_friends_query = """
+    CREATE TABLE IF NOT EXISTS friends (
+        user_id TEXT NOT NULL,
+        friend_id TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (user_id, friend_id),
+        FOREIGN KEY (user_id) REFERENCES users (identifier) ON DELETE CASCADE,
+        FOREIGN KEY (friend_id) REFERENCES users (identifier) ON DELETE CASCADE
+    );
+    """
+
+    # A pending request from sender_id to receiver_id.
+    create_friend_requests_query = """
+    CREATE TABLE IF NOT EXISTS friend_requests (
+        sender_id TEXT NOT NULL,
+        receiver_id TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (sender_id, receiver_id),
+        FOREIGN KEY (sender_id) REFERENCES users (identifier) ON DELETE CASCADE,
+        FOREIGN KEY (receiver_id) REFERENCES users (identifier) ON DELETE CASCADE
+    );
+    """
+
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(create_table_query)
+            cur.execute(create_users_query)
+            cur.execute(create_friends_query)
+            cur.execute(create_friend_requests_query)
             conn.commit()
-            print(f"Table 'users' successfully created in {DB_FILE}")
+            print(f"Tables 'users', 'friends' and 'friend_requests' successfully created in {DB_FILE}")
     except Exception as e:
         logger.log(logger_source, f"An exception occured: {e}")
 
@@ -68,11 +97,10 @@ def add_new_user(email: str, username: str, password: str) -> tuple:
     user_id = generate_identifier()
     
     insert_query = """
-    INSERT INTO users (identifier, email, username, password, online, friends, groups)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO users (identifier, email, username, password, online, groups)
+    VALUES (?, ?, ?, ?, ?, ?)
     """
     
-    friends_json = json.dumps([])
     groups_json = json.dumps([])
 
     try:
@@ -84,7 +112,6 @@ def add_new_user(email: str, username: str, password: str) -> tuple:
                 username, 
                 password, 
                 'T', 
-                friends_json, 
                 groups_json
             ))
             conn.commit()
@@ -200,157 +227,161 @@ def get_user_data(user_id: str) -> str:
 """
 
 
-def get_friends_list(user_id : str):
-    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
+def get_friends_list(user_id: str):
+    #Returns a JSON string: a list of {"identifier": ..., "username": ...}
+    
+    check_query = "SELECT 1 FROM users WHERE identifier = ?"
+    fetch_query = """
+        SELECT u.identifier, u.username
+        FROM friends f
+        JOIN users u ON u.identifier = f.friend_id
+        WHERE f.user_id = ?
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(fetch_query, (user_id,))
-            row = cur.fetchone()
 
-            if row:
-                friends_data = row[0]
-                if not friends_data:
-                    return "[]"
-                return friends_data
-            else:
+            cur.execute(check_query, (user_id,))
+            if cur.fetchone() is None:
                 logger.log(logger_source, f"Friends list fetch failed: ID '{user_id}' not found.")
                 return None
 
+            cur.execute(fetch_query, (user_id,))
+            rows = cur.fetchall()
+            friends = [{"id": r[0], "name": r[1]} for r in rows]
+            return json.dumps(friends)
+
     except Exception as e:
-        logger.log(logger_source, f"Database error during user data fetch: {e}")
+        logger.log(logger_source, f"Database error during friends list fetch: {e}")
         return None
 
-def get_friend_requests(user_id : str):
-    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
+def get_friend_requests(user_id: str):
+    """
+    Returns a JSON string: a list of {"identifier": ..., "username": ...}
+    objects, one per pending incoming request (i.e. sent TO user_id).
+    Returns None if user_id doesn't exist, "[]" if there are none pending.
+    """
+    check_query = "SELECT 1 FROM users WHERE identifier = ?"
+    fetch_query = """
+        SELECT u.identifier, u.username
+        FROM friend_requests fr
+        JOIN users u ON u.identifier = fr.sender_id
+        WHERE fr.receiver_id = ?
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(fetch_query, (user_id,))
-            row = cur.fetchone()
 
-            if row:
-                friends_data = row[0]
-                if not friends_data:
-                    return "[]"
-                return friends_data
-            else:
+            cur.execute(check_query, (user_id,))
+            if cur.fetchone() is None:
                 logger.log(logger_source, f"Friend requests list fetch failed: ID '{user_id}' not found.")
                 return None
 
+            cur.execute(fetch_query, (user_id,))
+            rows = cur.fetchall()
+            requests = [{"id": r[0], "name": r[1]} for r in rows]
+            return json.dumps(requests)
+
     except Exception as e:
-        logger.log(logger_source, f"Database error during user data fetch: {e}")
+        logger.log(logger_source, f"Database error during friend requests fetch: {e}")
         return None
 
-def add_friend_request(user_constructed : str, friend_id : str):
-    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
-    update_query = "UPDATE users SET friendRequests = ? WHERE identifier = ?"
+def add_friend_request(sender_id: str, receiver_id: str) -> bool:
+    if sender_id == receiver_id:
+        logger.log(logger_source, "Failed: cannot send a friend request to yourself.")
+        return False
+
+    check_query = "SELECT 1 FROM users WHERE identifier = ?"
+    insert_query = """
+        INSERT OR IGNORE INTO friend_requests (sender_id, receiver_id)
+        VALUES (?, ?)
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
 
-            cur.execute(fetch_query, (friend_id,))
-            row = cur.fetchone()
-
-            if row is None:
-                logger.log(logger_source, f"Failed: Id '{friend_id}' not found.")
+            cur.execute(check_query, (receiver_id,))
+            if cur.fetchone() is None:
+                logger.log(logger_source, f"Failed: Id '{receiver_id}' not found.")
                 return False
-            
-            requests = json.loads(row[0])
-            requests.append(user_constructed)
-            requests = json.dumps(requests)
 
-            cur.execute(update_query, (requests, friend_id))
+            cur.execute(insert_query, (sender_id, receiver_id))
             conn.commit()
-            logger.log(logger_source, f"Added friend request successfully.")
+            logger.log(logger_source, "Added friend request successfully.")
             return True
-                
+
     except Exception as e:
-        logger.log(logger_source, f"Database error during password change: {e}")
+        logger.log(logger_source, f"Database error during friend request insert: {e}")
         return False
 
-def remove_friend_request(user_id : str, friend_constructed : str):
-    fetch_query = "SELECT friendRequests FROM users WHERE identifier = ?"
-    update_query = "UPDATE friendRequests SET friendRequests = ? WHERE identifier = ?"
+def accept_friend_request(user_id: str, sender_id: str) -> bool:
+    delete_request_query = """
+        DELETE FROM friend_requests
+        WHERE sender_id = ? AND receiver_id = ?
+    """
+    insert_friend_query = """
+        INSERT OR IGNORE INTO friends (user_id, friend_id)
+        VALUES (?, ?)
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
 
-            cur.execute(fetch_query, (user_id,))
-            row = cur.fetchone()
+            cur.execute(delete_request_query, (sender_id, user_id))
 
-            if row is None:
-                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
-                return False
-            
-            requests = json.loads(row[0])
-            requests.remove(friend_constructed)
-            requests = json.dumps(requests)
+            # Friendship goes both ways, so a row is written for each direction.
+            cur.execute(insert_friend_query, (user_id, sender_id))
+            cur.execute(insert_friend_query, (sender_id, user_id))
 
-            cur.execute(update_query, (requests, user_id))
             conn.commit()
-            logger.log(logger_source, f"Added friend request successfully.")
+            logger.log(logger_source, "Accepted friend request successfully.")
             return True
-                
+
     except Exception as e:
-        logger.log(logger_source, f"Database error during password change: {e}")
+        logger.log(logger_source, f"Database error during friend request accept: {e}")
         return False
 
-def add_friend(user_id : str, friend_constructed : str):
-    remove_friend_request(user_id, friend_constructed)
-
-    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
-    update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
+def decline_friend_request(user_id: str, sender_id: str) -> bool:
+    delete_query = """
+        DELETE FROM friend_requests
+        WHERE sender_id = ? AND receiver_id = ?
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-
-            cur.execute(fetch_query, (user_id,))
-            row = cur.fetchone()
-
-            if row is None:
-                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
-                return False
-            
-            friends = json.loads(row[0])
-            friends.append(friend_constructed)
-            friends = json.dumps(friends)
-
-            cur.execute(update_query, (friends, user_id))
+            cur.execute(delete_query, (sender_id, user_id))
             conn.commit()
-            logger.log(logger_source, f"Added friend successfully.")
+
+            if cur.rowcount == 0:
+                logger.log(logger_source, f"No pending friend request from '{sender_id}' to '{user_id}'.")
+                return False
+
+            logger.log(logger_source, "Removed friend request successfully.")
             return True
-                
+
     except Exception as e:
-        logger.log(logger_source, f"Database error during password change: {e}")
+        logger.log(logger_source, f"Database error during friend request decline: {e}")
         return False
 
-def remove_friend(user_id : str, friend_constructed : str):
-    fetch_query = "SELECT friends FROM users WHERE identifier = ?"
-    update_query = "UPDATE friends SET friends = ? WHERE identifier = ?"
+def remove_friend(user_id: str, friend_id: str) -> bool:
+    delete_query = """
+        DELETE FROM friends
+        WHERE (user_id = ? AND friend_id = ?)
+           OR (user_id = ? AND friend_id = ?)
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-
-            cur.execute(fetch_query, (user_id,))
-            row = cur.fetchone()
-
-            if row is None:
-                logger.log(logger_source, f"Failed: Id '{user_id}' not found.")
-                return False
-            
-            friends = json.loads(row[0])
-            friends.remove(friend_constructed)
-            friends = json.dumps(friends)
-
-            cur.execute(update_query, (friends, user_id))
+            cur.execute(delete_query, (user_id, friend_id, friend_id, user_id))
             conn.commit()
-            logger.log(logger_source, f"Added friend successfully.")
-            return True
-                
-    except Exception as e:
-        logger.log(logger_source, f"Database error during password change: {e}")
-        return False
 
-def construct_friend(f_id : str, f_name : str):
-    return f_name + "   " + f_id
+            if cur.rowcount == 0:
+                logger.log(logger_source, f"'{friend_id}' was not a friend of '{user_id}'.")
+                return False
+
+            logger.log(logger_source, "Removed friend successfully.")
+            return True
+
+    except Exception as e:
+        logger.log(logger_source, f"Database error during friend removal: {e}")
+        return False
