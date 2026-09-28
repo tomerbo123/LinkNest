@@ -1,0 +1,32 @@
+2026-09-28 12:05:00,652 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-28 12:05:00,653 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-28 12:05:26,354 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63538): Validating...
+2026-09-28 12:05:26,536 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63538).
+2026-09-28 12:05:26,538 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63538)
+2026-09-28 12:05:26,538 - INFO - SERVER - Client ('127.0.0.1', 63538) was accepted.
+2026-09-28 12:05:32,777 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63538):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-28 12:05:32,778 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-28 12:05:32,779 - INFO - SERVER - Sending back to client ('127.0.0.1', 63538): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-09-28 12:05:33,743 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63538):  LNP
+200
+[]
+2026-09-28 12:05:33,744 - INFO - SERVER - Sending back to client ('127.0.0.1', 63538): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-09-28 12:05:35,189 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63538):  LNP
+205
+[]
+2026-09-28 12:05:35,190 - INFO - SERVER - Client ('127.0.0.1', 63538) disconnected during communication: list index out of range, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 114, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 136, in handle_removing_friend
+    f_id = message[0]
+           ~~~~~~~^^^
+IndexError: list index out of range
+
+2026-09-28 12:05:35,190 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63538)

@@ -1,5 +1,6 @@
 package com.linkednest;
 
+import co.il.communication.CommunicationConstants;
 import co.il.friendshandling.Friend;
 import co.il.friendshandling.FriendService;
 import javafx.application.Platform;
@@ -87,7 +88,10 @@ public class AddFriendController extends BaseController {
 
     private void handleAcceptRequest(Friend requester) {
         try{
-            friendService.acceptFriendRequest(requester.getId());
+            int ans = friendService.acceptFriendRequest(requester.getId());
+            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+                System.out.println("Failed to accept friend request");
+            }
             loadFriendRequests();
         } catch (Exception e){
             e.printStackTrace();
@@ -96,7 +100,10 @@ public class AddFriendController extends BaseController {
 
     private void handleDeclineRequest(Friend requester) {
         try{
-            friendService.declineFriendRequest(requester.getId());
+            int ans = friendService.declineFriendRequest(requester.getId());
+            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+                System.out.println("Failed to decline friend request");
+            }
             loadFriendRequests();
         } catch (Exception e){
             e.printStackTrace();
@@ -111,7 +118,7 @@ public class AddFriendController extends BaseController {
         }
 
         int status = friendService.sendFriendRequest(friendId);
-        if (status == 400) {
+        if (status == CommunicationConstants.ACTION_ALLOWED.code) {
             Platform.runLater(() -> {showAlert(Alert.AlertType.CONFIRMATION, "Status", "Sent request successfully");});
         } else {
             Platform.runLater(() -> {showAlert(Alert.AlertType.ERROR, "Status", "ID is invalid");});

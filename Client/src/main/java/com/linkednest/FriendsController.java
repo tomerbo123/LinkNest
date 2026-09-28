@@ -1,7 +1,9 @@
 package com.linkednest;
 
+import co.il.communication.CommunicationConstants;
 import co.il.friendshandling.Friend;
 import co.il.friendshandling.FriendService;
+import co.il.messagehandling.ChatSession;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -37,7 +39,7 @@ public class FriendsController extends BaseController {
             renderFriends(friends);
         } catch(Exception e){
             e.printStackTrace();
-            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to log in."));
+            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load friends!"));
         }
     }
 
@@ -79,17 +81,21 @@ public class FriendsController extends BaseController {
     }
 
     private void handleFriendClicked(Friend friend) {
-        System.out.println("Opening DM with: " + friend.getUsername());
-        // TODO: once DMView exists, pass which friend was selected (e.g. via a
-        // small shared session/state class) and then:
-        //   navigateTo("/com/linkednest/DMView.fxml");
+        ChatSession.setCurrentFriend(friend);
+        navigateTo("/com/linkednest/DMView.fxml");
     }
 
     private void handleRemoveFriend(Friend friend) {
-        friendService.removeFriend(friend.getId());
-        // TODO: once removeFriend() actually calls the backend, refresh from
-        // its response instead of just re-fetching the whole list here.
-        loadFriends();
+        try{
+            int ans = friendService.removeFriend(friend.getId());
+            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+                System.out.println("Failed to remove friend");
+            }
+            loadFriends();
+        } catch(Exception e){
+            e.printStackTrace();
+            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to remove friend."));
+        }
     }
 
     @FXML

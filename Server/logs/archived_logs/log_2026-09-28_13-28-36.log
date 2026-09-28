@@ -1,0 +1,101 @@
+2026-09-28 13:28:36,703 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-28 13:28:36,704 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-28 13:28:45,353 - INFO - SERVER - Connection Request from client ('127.0.0.1', 62307): Validating...
+2026-09-28 13:28:45,557 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 62307).
+2026-09-28 13:28:45,558 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 62307)
+2026-09-28 13:28:45,558 - INFO - SERVER - Client ('127.0.0.1', 62307) was accepted.
+2026-09-28 13:28:49,383 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62307):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-28 13:28:49,384 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-28 13:28:49,384 - INFO - SERVER - Sending back to client ('127.0.0.1', 62307): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-09-28 13:28:50,247 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62307):  LNP
+200
+[]
+2026-09-28 13:28:50,248 - INFO - SERVER - Sending back to client ('127.0.0.1', 62307): LNP
+400
+[]
+2026-09-28 13:28:51,292 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62307):  LNP
+201
+[]
+2026-09-28 13:28:51,292 - INFO - SERVER - Sending back to client ('127.0.0.1', 62307): LNP
+400
+[]
+2026-09-28 13:29:04,424 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62307):  LNP
+202
+["gIfQ#ogaee"]
+2026-09-28 13:29:04,428 - INFO - USERS-D - Added friend request successfully.
+2026-09-28 13:29:04,428 - INFO - SERVER - Sending back to client ('127.0.0.1', 62307): LNP
+400
+
+2026-09-28 13:29:05,559 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62307):  LNP
+900
+[]
+2026-09-28 13:29:05,559 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62307)
+2026-09-28 13:29:08,874 - INFO - SERVER - Client ('127.0.0.1', 62307) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-28 13:29:08,874 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 62307)
+2026-09-28 13:29:14,633 - INFO - SERVER - Connection Request from client ('127.0.0.1', 59263): Validating...
+2026-09-28 13:29:14,736 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 59263).
+2026-09-28 13:29:14,738 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 59263)
+2026-09-28 13:29:14,739 - INFO - SERVER - Client ('127.0.0.1', 59263) was accepted.
+2026-09-28 13:29:18,220 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+101
+["2","c81e728d9d4c2f636f067f89cc14862c"]
+2026-09-28 13:29:18,222 - INFO - USERS-D - Email '2' logged in successfully.
+2026-09-28 13:29:18,222 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+["2", "2", "gIfQ#ogaee"]
+2026-09-28 13:29:19,045 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+200
+[]
+2026-09-28 13:29:19,047 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+[]
+2026-09-28 13:29:19,820 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+201
+[]
+2026-09-28 13:29:19,821 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "1"}]
+2026-09-28 13:29:21,749 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+203
+["A@T!DpuwDR"]
+2026-09-28 13:29:21,753 - INFO - USERS-D - Accepted friend request successfully.
+2026-09-28 13:29:21,754 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+["A@T!DpuwDR", "gIfQ#ogaee"]
+2026-09-28 13:29:21,755 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+201
+[]
+2026-09-28 13:29:21,757 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+[]
+2026-09-28 13:29:23,462 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+200
+[]
+2026-09-28 13:29:23,463 - INFO - SERVER - Sending back to client ('127.0.0.1', 59263): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "1"}]
+2026-09-28 13:29:25,444 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 59263):  LNP
+300
+["A@T!DpuwDR",-1]
+2026-09-28 13:29:25,447 - INFO - SERVER - Client ('127.0.0.1', 59263) disconnected during communication: no such table: messages, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 114, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 157, in handle_fetch_chats
+    messages = chats.get_messages(my_id, f_id, before_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\database\chats.py", line 62, in get_messages
+    rows = cur.execute(query, args).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: messages
+
+2026-09-28 13:29:25,447 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 59263)

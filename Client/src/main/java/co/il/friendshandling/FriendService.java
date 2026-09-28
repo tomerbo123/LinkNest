@@ -27,8 +27,16 @@ public class FriendService {
         return null;
     }
 
-    public void removeFriend(String friendId) {
-        System.out.println("Removing friend: " + friendId);
+    public int removeFriend(String friendId) throws Exception{
+        JSONArray args = new JSONArray();
+        args.put(friendId);
+
+        String payload = buildLnpMessage(205, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return parseLnpResponseCode(responseString);
     }
 
     public JSONArray fetchFriendRequests() throws Exception{
@@ -59,7 +67,7 @@ public class FriendService {
         return parseLnpResponseCode(responseString);
     }
 
-    public void acceptFriendRequest(String requesterId) throws Exception{
+    public int acceptFriendRequest(String requesterId) throws Exception{
         JSONArray args = new JSONArray();
         args.put(requesterId);
 
@@ -67,9 +75,11 @@ public class FriendService {
         byte[] requestBytes = ClientSocket.encode(payload);
 
         String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return  parseLnpResponseCode(responseString);
     }
 
-    public void declineFriendRequest(String requesterId) throws Exception{
+    public int declineFriendRequest(String requesterId) throws Exception{
         JSONArray args = new JSONArray();
         args.put(requesterId);
 
@@ -77,6 +87,8 @@ public class FriendService {
         byte[] requestBytes = ClientSocket.encode(payload);
 
         String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return parseLnpResponseCode(responseString);
     }
 
     public static List<Friend> parseFriends(JSONArray json) {
