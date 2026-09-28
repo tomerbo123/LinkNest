@@ -1,89 +1,72 @@
 import sqlite3
-import random
-import string
+from datetime import datetime, timezone
 import os
-from logs import logger
 
-logger_source = "CHATS-D"
+DB_DIR = os.getenv("databases_base_dir")
+DB_FILE = os.path.join(DB_DIR, "chats.db")
 
-CHATS_DIR = os.getenv("chats_database", "data")
 
-def get_chat_db_connection(chat_id: str):
-    if not os.path.exists(CHATS_DIR):
-        os.makedirs(CHATS_DIR)
-        
-    safe_chat_id = "".join(c for c in chat_id if c.isalnum() or c in "-_")
-    db_file = os.path.join(CHATS_DIR, f"{safe_chat_id}.db")
-    
-    return sqlite3.connect(db_file)
+def get_db_connection():
+    if not os.path.exists(DB_DIR):
+        os.makedirs(DB_DIR)
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row 
 
-def setup_chat_db(chat_id: str):
-    create_table_query = """
-    CREATE TABLE IF NOT EXISTS messages (
-        message_id TEXT PRIMARY KEY, 
-        sender_id TEXT NOT NULL, 
-        content TEXT NOT NULL, 
-        timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-    );
-    """
-    
-    create_index_query = """
-    CREATE INDEX IF NOT EXISTS idx_time ON messages (timestamp DESC);
-    """
-    
-    try:
-        with get_chat_db_connection(chat_id) as conn:
-            cur = conn.cursor()
-            cur.execute(create_table_query)
-            cur.execute(create_index_query)
-            conn.commit()
-    except Exception as e:
-        logger.error(logger_source, f"Database setup error for {chat_id}: {e}")
+    conn.execute("PRAGMA foreign_keys = ON;")
+    return conn
 
-def generate_msg_id() -> str:
-    characters = string.ascii_letters + string.digits
-    return "m-" + ''.join(random.choices(characters, k=15))
+def setup_table():
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                conversation_id TEXT NOT NULL,
+                sender_id       TEXT NOT NULL,
+                text            TEXT NOT NULL,
+                sent_at         TEXT NOT NULL
+            )
+        """)
+        cur.execute("CREATE INDEX IF NOT EXISTS idx_messages_conv ON messages(conversation_id, id)")
+        conn.commit()
 
-def send_message(chat_id: str, sender_id: str, content: str):
-    setup_chat_db(chat_id) 
-    
-    message_id = generate_msg_id()
-    insert_query = """
-    INSERT INTO messages (message_id, sender_id, content)
-    VALUES (?, ?, ?)
-    """
-    
-    try:
-        with get_chat_db_connection(chat_id) as conn:
-            cur = conn.cursor()
-            cur.execute(insert_query, (message_id, sender_id, content))
-            conn.commit()
-            logger.log(logger_source, f"Message sent to chat {chat_id} by {sender_id}")
-    except Exception as e:
-        logger.error(logger_source, f"Failed to send message to {chat_id}: {e}")
 
-def get_recent_messages(chat_id: str, limit: int = 50):
-    if not os.path.exists(os.path.join(CHATS_DIR, f"{chat_id}.db")):
-        return []
+def _conversation_id(a, b):
+    return "_".join(sorted([str(a), str(b)]))
 
-    fetch_query = """
-    SELECT message_id, sender_id, content, timestamp 
-    FROM messages 
-    ORDER BY timestamp DESC 
-    LIMIT ?
-    """
-    
-    try:
-        with get_chat_db_connection(chat_id) as conn:
-            conn.row_factory = sqlite3.Row 
-            cur = conn.cursor()
-            cur.execute(fetch_query, (limit,))
-            
-            rows = cur.fetchall()
-            messages = [dict(row) for row in rows][::-1] 
-            
-            logger.log(logger_source, f"Fetched {len(messages)} messages for chat {chat_id}")
-            return messages
-    except Exception as e:
-        logger.error(logger_source, f"Failed to fetch messages for {chat_id}: {e}")
-        return []
+
+def save_message(sender_id, receiver_id, text):
+    sent_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO messages (conversation_id, sender_id, text, sent_at) VALUES (?, ?, ?, ?)",
+            (_conversation_id(sender_id, receiver_id), str(sender_id), text, sent_at),
+        )
+        conn.commit()
+        message_id = cur.lastrowid
+    return {"id": message_id, "text": text, "sentAt": sent_at, "sentByMe": True}
+
+
+def get_messages(my_id, f_id, before_id, limit=50):
+    query = "SELECT * FROM messages WHERE conversation_id = ?"
+    args = [_conversation_id(my_id, f_id)]
+    if before_id != -1:
+        query += " AND id < ?"
+        args.append(before_id)
+    query += " ORDER BY id DESC LIMIT ?"
+    args.append(limit)
+
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        rows = cur.execute(query, args).fetchall()
+
+    return [
+        {
+            "id": r["id"],
+            "text": r["text"],
+            "sentAt": r["sent_at"],
+            "sentByMe": r["sender_id"] == str(my_id),
+        }
+        for r in reversed(rows)
+    ]

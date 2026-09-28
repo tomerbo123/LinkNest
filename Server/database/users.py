@@ -14,8 +14,6 @@ def get_db_connection():
     if not os.path.exists(DB_DIR):
         os.makedirs(DB_DIR)
     conn = sqlite3.connect(DB_FILE)
-    # Needed every time a connection is opened -- SQLite does not persist this setting,
-    # and it's required for the ON DELETE CASCADE clauses below to actually fire.
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
@@ -256,11 +254,6 @@ def get_friends_list(user_id: str):
         return None
 
 def get_friend_requests(user_id: str):
-    """
-    Returns a JSON string: a list of {"identifier": ..., "username": ...}
-    objects, one per pending incoming request (i.e. sent TO user_id).
-    Returns None if user_id doesn't exist, "[]" if there are none pending.
-    """
     check_query = "SELECT 1 FROM users WHERE identifier = ?"
     fetch_query = """
         SELECT u.identifier, u.username

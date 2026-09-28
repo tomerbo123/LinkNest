@@ -23,8 +23,10 @@ class ClientHandlers:
             "201": self.handle_fetch_friend_requests,
             "202": self.handle_adding_friend_request,
             "203": self.handle_accepting_friend,
-            "204": self.handle_removing_friend_request
-
+            "204": self.handle_removing_friend_request,
+            "205": self.handle_removing_friend,
+            "300": self.handle_fetch_chats,
+            "301": self.handle_sending_message
         }
 
     def get(self, code : str):
@@ -146,13 +148,28 @@ class ClientHandlers:
     """
 
 
-    def handle_adding_message(self, splitted : list, client : socket.socket):
+    def handle_fetch_chats(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
+        f_id = message[0]
+        before_id = message[1]    #for loading older chats and newer ones.
 
-    def handle_entering_chat(self, splitted : list, client : socket.socket):
+        messages = chats.get_messages(my_id, f_id, before_id)
+        return Constants.ACTION_ALLOWED + json.dumps(messages)
+        
+
+    def handle_sending_message(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
+        f_id, text = message[0], message[1].strip()
+
+        if not text or len(text) > 2000:
+            return Constants.ACTION_NOT_ALLOWED
+        saved = chats.save_message(my_id, f_id, text)
+
+        ############################# handling sending a passive message if the second friend is online ####################
+
+        return Constants.ACTION_ALLOWED + json.dumps([saved])
 
     def handle_starting_call(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
@@ -177,16 +194,6 @@ class ClientHandlers:
     def handle_leaving_group_call(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
-
-    def handle_sending_group_message(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-        chat_id = message[0]
-
-    def handle_fetch_chats(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-        chat_id = message[0]
 
     def handle_fetch_members(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
