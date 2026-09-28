@@ -68,7 +68,6 @@ public class FriendsController extends BaseController {
         Button removeButton = new Button("Remove");
         removeButton.getStyleClass().add("remove-button");
         removeButton.setOnAction(e -> handleRemoveFriend(friend));
-        // Stop the click from also bubbling up and opening the DM with this friend.
         removeButton.addEventHandler(MouseEvent.MOUSE_CLICKED, MouseEvent::consume);
 
         HBox row = new HBox(10, nameLabel, spacer, removeButton);
@@ -81,7 +80,7 @@ public class FriendsController extends BaseController {
     }
 
     private void handleFriendClicked(Friend friend) {
-        ChatSession.setCurrentFriend(friend);
+        ChatSession.setFriend(friend);
         navigateTo("/com/linkednest/DMView.fxml");
     }
 

@@ -13,19 +13,24 @@ import java.util.List;
 
 import static co.il.communication.ClientUtils.*;
 
-/**
- * Everything DM-related that talks to the backend. Network calls are TODO
- * stubs, same pattern as FriendService.
- *
- * Expected JSON shape for each message in the array (adjust parseMessages
- * if your server differs):
- *   { "text": "hello", "sentAt": "2026-09-28T14:05:00Z", "sentByMe": true }
- */
 public class MessageService {
 
-    public JSONArray fetchMessages(String friendId, int beforeID) throws Exception {
+    public String fetchConversationId(String friendId) throws Exception {
         JSONArray args = new JSONArray();
         args.put(friendId);
+
+        String payload = buildLnpMessage(299, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+        System.out.println(responseString);
+
+        return new JSONArray(parseLnpResponseData(responseString)).getString(0);
+    }
+
+    public JSONArray fetchMessages(String conv_id, int beforeID) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(conv_id);
         args.put(beforeID);
 
         String payload = buildLnpMessage(300, args);
@@ -36,9 +41,9 @@ public class MessageService {
         return new JSONArray(parseLnpResponseData(responseString));
     }
 
-    public int sendMessage(String friendId, String text) throws Exception {
+    public int sendMessage(String conv_id, String text) throws Exception {
         JSONArray args = new JSONArray();
-        args.put(friendId);
+        args.put(conv_id);
         args.put(text);
 
         String payload = buildLnpMessage(301, args);

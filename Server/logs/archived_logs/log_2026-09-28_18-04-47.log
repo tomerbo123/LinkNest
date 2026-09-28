@@ -1,0 +1,98 @@
+2026-09-28 18:04:47,720 - INFO - LOGGER - Finished Setting Up Logger
+2026-09-28 18:04:47,721 - INFO - SERVER - Finished setting up server - Server is listening
+2026-09-28 18:04:50,955 - INFO - SERVER - Connection Request from client ('127.0.0.1', 56827): Validating...
+2026-09-28 18:04:51,058 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 56827).
+2026-09-28 18:04:51,058 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 56827)
+2026-09-28 18:04:51,058 - INFO - SERVER - Client ('127.0.0.1', 56827) was accepted.
+2026-09-28 18:04:53,393 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-09-28 18:04:53,395 - INFO - USERS-D - Email '1' logged in successfully.
+2026-09-28 18:04:53,397 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-09-28 18:04:54,178 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+200
+[]
+2026-09-28 18:04:54,179 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-09-28 18:04:55,666 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+299
+["gIfQ#ogaee"]
+2026-09-28 18:04:55,670 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+["@TfnCNRlgn"]
+2026-09-28 18:04:55,672 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+300
+["@TfnCNRlgn",-1]
+2026-09-28 18:04:55,673 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+[]
+2026-09-28 18:04:55,675 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+300
+["@TfnCNRlgn",-1]
+2026-09-28 18:04:55,675 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+[]
+2026-09-28 18:04:57,205 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56827):  LNP
+301
+["@TfnCNRlgn","123"]
+2026-09-28 18:04:57,209 - INFO - SERVER - Sending back to client ('127.0.0.1', 56827): LNP
+400
+[{"id": 1, "text": "123", "sentAt": "2026-09-28T15:04:57Z", "sentByMe": true}]
+2026-09-28 18:04:59,977 - INFO - SERVER - Client ('127.0.0.1', 56827) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-28 18:04:59,977 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 56827)
+2026-09-28 18:05:02,520 - INFO - SERVER - Connection Request from client ('127.0.0.1', 56833): Validating...
+2026-09-28 18:05:02,603 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 56833).
+2026-09-28 18:05:02,603 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 56833)
+2026-09-28 18:05:02,603 - INFO - SERVER - Client ('127.0.0.1', 56833) was accepted.
+2026-09-28 18:05:05,921 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+101
+["2","c81e728d9d4c2f636f067f89cc14862c"]
+2026-09-28 18:05:05,922 - INFO - USERS-D - Email '2' logged in successfully.
+2026-09-28 18:05:05,922 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+["2", "2", "gIfQ#ogaee"]
+2026-09-28 18:05:06,557 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+200
+[]
+2026-09-28 18:05:06,558 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "1"}]
+2026-09-28 18:05:07,162 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+299
+["A@T!DpuwDR"]
+2026-09-28 18:05:07,164 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+["@TfnCNRlgn"]
+2026-09-28 18:05:07,165 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+300
+["@TfnCNRlgn",-1]
+2026-09-28 18:05:07,165 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+[{"id": 1, "text": "123", "sentAt": "2026-09-28T15:04:57Z", "sentByMe": false}]
+2026-09-28 18:05:07,179 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+300
+["@TfnCNRlgn",1]
+2026-09-28 18:05:07,179 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+[]
+2026-09-28 18:05:11,022 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 56833):  LNP
+301
+["@TfnCNRlgn","123"]
+2026-09-28 18:05:11,026 - INFO - SERVER - Sending back to client ('127.0.0.1', 56833): LNP
+400
+[{"id": 2, "text": "123", "sentAt": "2026-09-28T15:05:11Z", "sentByMe": true}]
+2026-09-28 18:05:13,609 - INFO - SERVER - Client ('127.0.0.1', 56833) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-09-28 18:05:13,609 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 56833)

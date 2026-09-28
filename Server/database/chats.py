@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import datetime, timezone
 import os
+import string, random
 
 DB_DIR = os.getenv("databases_base_dir")
 DB_FILE = os.path.join(DB_DIR, "chats.db")
@@ -28,29 +29,48 @@ def setup_table():
             )
         """)
         cur.execute("CREATE INDEX IF NOT EXISTS idx_messages_conv ON messages(conversation_id, id)")
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS conversation_participants (
+                conversation_id TEXT NOT NULL,
+                user_id         TEXT NOT NULL,
+                PRIMARY KEY (conversation_id, user_id)
+            )
+        """)
         conn.commit()
 
+def generate_identifier() -> str:
+    characters = string.ascii_letters + string.digits + "!@#$%^&*-_=+"
+    return ''.join(random.choices(characters, k=10))
 
-def _conversation_id(a, b):
-    return "_".join(sorted([str(a), str(b)]))
+def get_chat_participants(conversation_id):
+    with get_db_connection() as conn:
+        conn.row_factory = sqlite3.Row 
+        cur = conn.cursor()
+        rows = cur.execute(
+            "SELECT user_id FROM conversation_participants WHERE conversation_id = ?", 
+            (conversation_id,)
+        ).fetchall()
+        
+        # Returns a list of strings: ["1", "5", "12"]
+        return [str(r["user_id"]) for r in rows]
 
-
-def save_message(sender_id, receiver_id, text):
+def save_message(sender_id, conversation_id, text):
     sent_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
             "INSERT INTO messages (conversation_id, sender_id, text, sent_at) VALUES (?, ?, ?, ?)",
-            (_conversation_id(sender_id, receiver_id), str(sender_id), text, sent_at),
+            (conversation_id, str(sender_id), text, sent_at),
         )
         conn.commit()
         message_id = cur.lastrowid
     return {"id": message_id, "text": text, "sentAt": sent_at, "sentByMe": True}
 
 
-def get_messages(my_id, f_id, before_id, limit=50):
+def get_messages(my_id, chat_identifier, before_id, limit=50):
     query = "SELECT * FROM messages WHERE conversation_id = ?"
-    args = [_conversation_id(my_id, f_id)]
+    args = [chat_identifier]
     if before_id != -1:
         query += " AND id < ?"
         args.append(before_id)
@@ -70,3 +90,30 @@ def get_messages(my_id, f_id, before_id, limit=50):
         }
         for r in reversed(rows)
     ]
+
+def get_or_create_dm(my_id, f_id):
+    my_id, f_id = str(my_id), str(f_id)
+    
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        
+        cur.execute("""
+            SELECT cp1.conversation_id 
+            FROM conversation_participants cp1
+            JOIN conversation_participants cp2 ON cp1.conversation_id = cp2.conversation_id
+            WHERE cp1.user_id = ? AND cp2.user_id = ?
+            GROUP BY cp1.conversation_id
+            HAVING (SELECT COUNT(*) FROM conversation_participants WHERE conversation_id = cp1.conversation_id) = 2
+        """, (my_id, f_id))
+        
+        row = cur.fetchone()
+        
+        if row:
+            return row["conversation_id"]
+            
+        new_conv_id = generate_identifier()
+        cur.execute("INSERT INTO conversation_participants (conversation_id, user_id) VALUES (?, ?)", (new_conv_id, my_id))
+        cur.execute("INSERT INTO conversation_participants (conversation_id, user_id) VALUES (?, ?)", (new_conv_id, f_id))
+        conn.commit()
+        
+        return new_conv_id

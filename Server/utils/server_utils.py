@@ -13,12 +13,6 @@ class Constants:
     C_ALLOWED = "400"
     C_NOT_ALLOWED = "401"
 
-    C_P_RECEIVED_FRIEND_REQUEST = "402"
-    C_P_GOT_REMOVED_AS_FRIEND = "403"
-
-    C_P_RECIEVED_MESSAGE = "500"
-
-
     #client sends(server receives):
     C_CONNECTION = "101"
     C_NEW_USER = "102"

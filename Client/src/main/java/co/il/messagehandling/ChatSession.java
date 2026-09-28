@@ -9,16 +9,25 @@ import co.il.friendshandling.Friend;
  */
 public final class ChatSession {
 
-    private static Friend currentFriend;
+    private static String chatID;
+    private static Friend friend;
 
     private ChatSession() {
     }
 
-    public static void setCurrentFriend(Friend friend) {
-        currentFriend = friend;
+    public static Friend getFriend() {
+        return friend;
     }
 
-    public static Friend getCurrentFriend() {
-        return currentFriend;
+    public static void setFriend(Friend friend) {
+        ChatSession.friend = friend;
+    }
+
+    public static String getChatID() {
+        return chatID;
+    }
+
+    public static void setChatID(String chatID) {
+        ChatSession.chatID = chatID;
     }
 }

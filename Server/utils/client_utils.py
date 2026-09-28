@@ -25,6 +25,7 @@ class ClientHandlers:
             "203": self.handle_accepting_friend,
             "204": self.handle_removing_friend_request,
             "205": self.handle_removing_friend,
+            "299": self.handle_get_conversation_id,
             "300": self.handle_fetch_chats,
             "301": self.handle_sending_message
         }
@@ -147,25 +148,32 @@ class ClientHandlers:
     -------------- handling the chats --------------
     """
 
+    def handle_get_conversation_id(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        f_id = message[0]
+
+        conv_id = chats.get_or_create_dm(my_id, f_id)
+        
+        return Constants.ACTION_ALLOWED + json.dumps([conv_id])
 
     def handle_fetch_chats(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
-        f_id = message[0]
+        chat_identifier = message[0]
         before_id = message[1]    #for loading older chats and newer ones.
 
-        messages = chats.get_messages(my_id, f_id, before_id)
+        messages = chats.get_messages(my_id, chat_identifier, before_id)
         return Constants.ACTION_ALLOWED + json.dumps(messages)
-        
 
     def handle_sending_message(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
-        f_id, text = message[0], message[1].strip()
+        chat_identifier, text = message[0], message[1].strip()
 
         if not text or len(text) > 2000:
             return Constants.ACTION_NOT_ALLOWED
-        saved = chats.save_message(my_id, f_id, text)
+        saved = chats.save_message(my_id, chat_identifier, text)
 
         ############################# handling sending a passive message if the second friend is online ####################
 

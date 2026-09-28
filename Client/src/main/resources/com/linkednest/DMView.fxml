@@ -17,7 +17,7 @@
         <Button text="←  Back to Friends" styleClass="secondary-button" onAction="#handleBackClicked"/>
     </HBox>
 
-    <Label fx:id="friendNameLabel" text="Chat" styleClass="page-title"/>
+    <Label fx:id="chatNameLabel" text="Chat" styleClass="page-title"/>
 
     <!-- Message list -->
     <ScrollPane fx:id="messagesScroll" fitToWidth="true" prefHeight="380" maxHeight="380">

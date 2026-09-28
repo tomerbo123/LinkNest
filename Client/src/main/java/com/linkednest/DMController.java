@@ -21,32 +21,35 @@ import java.util.List;
 
 public class DMController extends BaseController {
 
-    @FXML private Label friendNameLabel;
+    @FXML private Label chatNameLabel;
     @FXML private ScrollPane messagesScroll;
     @FXML private VBox messagesContainer;
     @FXML private TextField messageField;
 
     private final MessageService messageService = new MessageService();
-    private Friend friend;
     private int currentBeforeID = -1;
 
     @FXML
     private void initialize() {
-        friend = ChatSession.getCurrentFriend();
-        friendNameLabel.setText(friend != null ? friend.getUsername() : "Chat");
+        chatNameLabel.setText(ChatSession.getFriend().getUsername());
 
         messagesContainer.heightProperty().addListener((obs, oldH, newH) -> messagesScroll.setVvalue(1.0));
 
+        try {
+            ChatSession.setChatID(messageService.fetchConversationId(ChatSession.getFriend().getId()));
+        } catch (Exception e) {
+            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to initialize chat."));
+        }
         loadMessages();
     }
 
     private void loadMessages() {
-        if (friend == null) {
+        if (ChatSession.getChatID() == null) {
             renderMessages(List.of());
             return;
         }
         try{
-            JSONArray messagesJson = messageService.fetchMessages(friend.getId(), currentBeforeID);
+            JSONArray messagesJson = messageService.fetchMessages(ChatSession.getChatID(), currentBeforeID);
             List<Message> newMessages = MessageService.parseMessages(messagesJson);
 
             if (!newMessages.isEmpty()) {
@@ -89,12 +92,12 @@ public class DMController extends BaseController {
     @FXML
     private void handleSendClicked() {
         String text = messageField.getText().trim();
-        if (text.isEmpty() || friend == null) {
+        if (text.isEmpty() || ChatSession.getChatID() == null) {
             return;
         }
 
         try{
-            messageService.sendMessage(friend.getId(), text);
+            messageService.sendMessage(ChatSession.getChatID(), text);
             messageField.clear();
             if (messagesContainer.getChildren().size() == 1
                     && messagesContainer.getChildren().get(0) instanceof Label) {
