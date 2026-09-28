@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Reusable message template. Loaded once per message by DMController;
+     MessageBubbleController styles it as sent or received. -->
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="messageRow"
+      fx:controller="com.linkednest.MessageBubbleController"
+      maxWidth="Infinity">
+
+    <VBox fx:id="bubble" styleClass="message-bubble" spacing="4">
+        <Label fx:id="messageText" styleClass="message-text" wrapText="true" maxWidth="240"/>
+        <Label fx:id="dateLabel" styleClass="message-date" maxWidth="Infinity" alignment="CENTER_RIGHT"/>
+    </VBox>
+
+</HBox>

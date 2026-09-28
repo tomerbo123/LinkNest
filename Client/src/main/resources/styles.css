@@ -295,3 +295,31 @@
 .scroll-bar .decrement-arrow {
     -fx-background-color: #64b5f6;
 }
+
+/* ===== Chat messages (MessageBubble.fxml) ===== */
+
+.message-bubble {
+    -fx-padding: 8 12 6 12;
+}
+
+/* Received: light gray, black date */
+.message-received {
+    -fx-background-color: #d9dde3;
+    -fx-background-radius: 14 14 14 4;
+}
+
+/* Sent: blue, lighter than the app background, black date */
+.message-sent {
+    -fx-background-color: #64b5f6;
+    -fx-background-radius: 14 14 4 14;
+}
+
+.message-text {
+    -fx-text-fill: #0b1220;
+    -fx-font-size: 13px;
+}
+
+.message-date {
+    -fx-text-fill: black;
+    -fx-font-size: 10px;
+}
