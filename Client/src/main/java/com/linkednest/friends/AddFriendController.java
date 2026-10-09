@@ -1,8 +1,9 @@
-package com.linkednest;
+package com.linkednest.friends;
 
 import co.il.communication.CommunicationConstants;
 import co.il.friendshandling.Friend;
 import co.il.friendshandling.FriendService;
+import com.linkednest.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -128,6 +129,6 @@ public class AddFriendController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/FriendsView.fxml");
+        navigateTo("/com/linkednest/friends/FriendsView.fxml");
     }
 }

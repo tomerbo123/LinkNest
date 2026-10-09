@@ -1,8 +1,9 @@
-package com.linkednest;
+package com.linkednest.groups;
 
 import co.il.groupshandling.Group;
 import co.il.groupshandling.GroupService;
 import co.il.messagehandling.ChatSession;
+import com.linkednest.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -78,7 +79,7 @@ public class GroupsController extends BaseController {
 
     private void handleGroupClicked(Group group) {
         ChatSession.setCurrentGroup(group);
-        navigateTo("/com/linkednest/GroupView.fxml");
+        navigateTo("/com/linkednest/groups/GroupView.fxml");
     }
 
     private void handleExitGroup(Group group) {
@@ -92,12 +93,12 @@ public class GroupsController extends BaseController {
 
     @FXML
     private void handleCreateGroupClicked() {
-        navigateTo("/com/linkednest/CreateGroupView.fxml");
+        navigateTo("/com/linkednest/groups/CreateGroupView.fxml");
     }
 
     @FXML
     private void handleJoinGroupClicked() {
-        navigateTo("/com/linkednest/JoinGroupView.fxml");
+        navigateTo("/com/linkednest/groups/JoinGroupView.fxml");
     }
 
     @FXML

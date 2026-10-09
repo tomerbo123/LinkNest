@@ -97,6 +97,6 @@ public class BaseChatController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/FriendsView.fxml");
+        navigateTo("/com/linkednest/friends/FriendsView.fxml");
     }
 }

@@ -1,6 +1,7 @@
-package com.linkednest;
+package com.linkednest.groups;
 
 import co.il.groupshandling.GroupService;
+import com.linkednest.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -32,7 +33,7 @@ public class CreateGroupController extends BaseController {
         try {
             groupService.createGroup(name);
             // Back to the list, which reloads and shows the new group.
-            navigateTo("/com/linkednest/GroupsView.fxml");
+            navigateTo("/com/linkednest/groups/GroupsView.fxml");
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to create the group."));
         }
@@ -40,6 +41,6 @@ public class CreateGroupController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/GroupsView.fxml");
+        navigateTo("/com/linkednest/groups/GroupsView.fxml");
     }
 }

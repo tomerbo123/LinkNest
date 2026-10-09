@@ -1,6 +1,7 @@
-package com.linkednest;
+package com.linkednest.groups;
 
 import co.il.groupshandling.GroupService;
+import com.linkednest.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -32,6 +33,6 @@ public class JoinGroupController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/GroupsView.fxml");
+        navigateTo("/com/linkednest/groups/GroupsView.fxml");
     }
 }

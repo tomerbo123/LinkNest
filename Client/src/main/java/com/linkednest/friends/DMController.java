@@ -1,6 +1,7 @@
-package com.linkednest;
+package com.linkednest.friends;
 
 import co.il.messagehandling.ChatSession;
+import com.linkednest.BaseChatController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 

@@ -1,9 +1,10 @@
-package com.linkednest;
+package com.linkednest.friends;
 
 import co.il.communication.CommunicationConstants;
 import co.il.friendshandling.Friend;
 import co.il.friendshandling.FriendService;
 import co.il.messagehandling.ChatSession;
+import com.linkednest.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -81,7 +82,7 @@ public class FriendsController extends BaseController {
 
     private void handleFriendClicked(Friend friend) {
         ChatSession.setFriend(friend);
-        navigateTo("/com/linkednest/DMView.fxml");
+        navigateTo("/com/linkednest/friends/DMView.fxml");
     }
 
     private void handleRemoveFriend(Friend friend) {
@@ -99,7 +100,7 @@ public class FriendsController extends BaseController {
 
     @FXML
     private void handleAddFriendClicked() {
-        navigateTo("/com/linkednest/AddFriendView.fxml");
+        navigateTo("/com/linkednest/friends/AddFriendView.fxml");
     }
 
     @FXML

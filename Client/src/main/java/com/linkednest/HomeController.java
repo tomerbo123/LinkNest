@@ -6,11 +6,11 @@ public class HomeController extends BaseController {
 
     @FXML
     private void handleFriendsClicked() {
-        navigateTo("/com/linkednest/FriendsView.fxml");
+        navigateTo("/com/linkednest/friends/FriendsView.fxml");
     }
 
     @FXML
     private void handleGroupsClicked() {
-        navigateTo("/com/linkednest/GroupsView.fxml");
+        navigateTo("/com/linkednest/groups/GroupsView.fxml");
     }
 }
