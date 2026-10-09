@@ -1,5 +1,6 @@
 package co.il.groupshandling;
 
+import co.il.communication.ClientSocket;
 import co.il.friendshandling.Friend;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -7,26 +8,54 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import static co.il.communication.ClientUtils.*;
+
 public class GroupService {
 
     public JSONArray fetchGroups() throws Exception {
-        // TODO: real call, e.g. GET groups for the logged-in user
-        return new JSONArray();
+        JSONArray args = new JSONArray();
+
+        String payload = buildLnpMessage(500, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+
+        int statusCode = parseLnpResponseCode(responseString);
+
+        if (statusCode == 400) {
+            return new JSONArray(parseLnpResponseData(responseString));
+        }
+        return null;
     }
 
     public void createGroup(String name) throws Exception {
-        // TODO: real call (the server should make the caller the owner)
-        System.out.println("Creating group: " + name);
+        JSONArray args = new JSONArray();
+        args.put(name);
+
+        String payload = buildLnpMessage(501, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+    }
+
+    public void joinGroup(String groupId) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(groupId);
+
+        String payload = buildLnpMessage(502, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
     public void leaveGroup(String groupId) throws Exception {
-        // TODO: real call
-        System.out.println("Leaving group: " + groupId);
-    }
+        JSONArray args = new JSONArray();
+        args.put(groupId);
 
-    public void sendJoinRequest(String groupId) throws Exception {
-        // TODO: real call
-        System.out.println("Sending join request to group: " + groupId);
+        String payload = buildLnpMessage(0000, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
     public JSONArray fetchParticipants(String groupId) throws Exception {

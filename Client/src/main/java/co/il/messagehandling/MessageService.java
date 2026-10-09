@@ -2,7 +2,6 @@ package co.il.messagehandling;
 
 import co.il.communication.ClientSocket;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.time.Instant;

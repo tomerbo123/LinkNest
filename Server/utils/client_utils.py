@@ -27,7 +27,10 @@ class ClientHandlers:
             "205": self.handle_removing_friend,
             "299": self.handle_get_conversation_id,
             "300": self.handle_fetch_chats,
-            "301": self.handle_sending_message
+            "301": self.handle_sending_message,
+            "500": self.handle_fetch_groups,
+            "501": self.handle_creating_group,
+            "502": self.handle_joining_group
         }
 
     def get(self, code : str):
@@ -90,7 +93,7 @@ class ClientHandlers:
 
         answer = users.get_friends_list(my_id)
         if answer == None:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + answer
 
     def handle_fetch_friend_requests(self, splitted : list, client : socket.socket):
@@ -99,7 +102,7 @@ class ClientHandlers:
 
         answer = users.get_friend_requests(my_id)
         if answer == None:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + answer
 
     def handle_adding_friend_request(self, splitted : list, client : socket.socket):
@@ -110,8 +113,8 @@ class ClientHandlers:
         answer = users.add_friend_request(my_id, f_id)
 
         if not answer:
-            return Constants.ACTION_NOT_ALLOWED
-        return Constants.ACTION_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
 
     def handle_accepting_friend(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
@@ -120,7 +123,7 @@ class ClientHandlers:
         f_id = message[0]
         answer = users.accept_friend_request(my_id, f_id)
         if not answer:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([f_id, my_id])
 
     def handle_removing_friend_request(self, splitted : list, client : socket.socket):
@@ -130,8 +133,8 @@ class ClientHandlers:
         answer = users.decline_friend_request(my_id, f_id)
 
         if not answer:
-            return Constants.ACTION_NOT_ALLOWED
-        return Constants.ACTION_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
     
     def handle_removing_friend(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
@@ -140,7 +143,7 @@ class ClientHandlers:
 
         answer = users.remove_friend(my_id, f_id)
         if not answer:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([f_id])
 
 
@@ -172,14 +175,47 @@ class ClientHandlers:
         chat_identifier, text = message[0], message[1].strip()
 
         if not text or len(text) > 2000:
-            return Constants.ACTION_NOT_ALLOWED
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         saved = chats.save_message(my_id, chat_identifier, text)
 
         ############################# handling sending a passive message if the second friend is online ####################
 
         return Constants.ACTION_ALLOWED + json.dumps([saved])
 
-    def handle_starting_call(self, splitted : list, client : socket.socket):
+    """
+    -------------- handling the groups part of the project --------------
+    """
+
+    def handle_fetch_groups(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+
+        answer = groups.get_user_groups(my_id)
+        if answer == None:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + answer
+
+    def handle_joining_group(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        g_id = message[0]
+
+        answer = groups.add_member_to_group(g_id, my_id)
+        if answer:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + answer
+
+    def handle_creating_group(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        name = message[0]
+
+        answer = groups.create_group(my_id, name)
+        if answer == None:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
+
+    def handle_exit_group(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
@@ -187,11 +223,7 @@ class ClientHandlers:
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
-    def handle_joining_group(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_creating_group(self, splitted : list, client : socket.socket):
+    def handle_starting_call(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
@@ -208,10 +240,6 @@ class ClientHandlers:
         message = json.loads(splitted[2])
 
     def handle_remove_member(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_exit_group(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 

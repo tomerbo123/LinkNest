@@ -18,6 +18,7 @@ public class CreateGroupController extends BaseController {
 
     @FXML
     private void handleCreateClicked() {
+        System.out.println("Create Clicked------------------------------------------");
         String name = groupNameField.getText().trim();
 
         if (name.isEmpty()) {

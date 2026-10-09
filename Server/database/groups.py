@@ -95,6 +95,7 @@ def add_member_to_group(group_id, user_id):
         cur.execute("INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?, ?, ?)", 
                     (group_id, str(user_id), now))
         conn.commit()
+    return True
 
 def get_user_groups(user_id):
     with get_db_connection() as conn:

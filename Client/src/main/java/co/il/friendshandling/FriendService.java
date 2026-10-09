@@ -76,7 +76,7 @@ public class FriendService {
 
         String responseString = ClientSocket.sendReceive(requestBytes);
 
-        return  parseLnpResponseCode(responseString);
+        return parseLnpResponseCode(responseString);
     }
 
     public int declineFriendRequest(String requesterId) throws Exception{
