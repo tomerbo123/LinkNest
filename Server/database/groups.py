@@ -4,6 +4,7 @@ import string
 import json
 import os
 from logs import logger
+from datetime import timezone, datetime
 
 logger_source = "GROUPS-D"
 
@@ -13,63 +14,113 @@ DB_FILE = os.path.join(DB_DIR, "groups.db")
 def get_db_connection():
     if not os.path.exists(DB_DIR):
         os.makedirs(DB_DIR)
-    return sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row 
+    conn.execute("PRAGMA foreign_keys = ON;")
+    return conn
 
 def setup_table():
-    create_table_query = """
-    CREATE TABLE IF NOT EXISTS groups (
-        identifier TEXT PRIMARY KEY,
-        groupname TEXT NOT NULL,
-        owner TEXT NOT NULL,
-        members TEXT DEFAULT '[]',
-        text_chats TEXT DEFAULT '[]',
-        voice_chats TEXT DEFAULT '[]'
-    );
-    """
-    
-    try:
-        with get_db_connection() as conn:
-            cur = conn.cursor()
-            cur.execute(create_table_query)
-            conn.commit()
-            print(f"Table 'groups' successfully created in {DB_FILE}")
-            logger.log(f"Table 'groups' successfully created in {DB_FILE}")
-    except Exception as e:
-        logger.error(logger_source, f"Database error during setup: {e}")
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        
+        # 1. The main groups table (IDs match user ID format, integer here but you can change to TEXT if your user IDs are strings)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS groups (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                name        TEXT NOT NULL,
+                owner_id    TEXT NOT NULL,
+                created_at  TEXT NOT NULL
+            )
+        """)
 
-def generate_identifier(prefix: str = "g-") -> str:
+        # 2. Tracks who is in what group
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS group_members (
+                group_id    INTEGER NOT NULL,
+                user_id     TEXT NOT NULL,
+                joined_at   TEXT NOT NULL,
+                PRIMARY KEY (group_id, user_id),
+                FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE
+            )
+        """)
+
+        # 3. Channels (Text and Voice)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS group_channels (
+                channel_id  TEXT PRIMARY KEY,
+                group_id    INTEGER NOT NULL,
+                name        TEXT NOT NULL,
+                type        TEXT NOT NULL,     -- 'TEXT' or 'VOICE'
+                FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE
+            )
+        """)
+        conn.commit()
+
+def generate_identifier() -> str:
     characters = string.ascii_letters + string.digits + "!@#$%^&*-_=+"
-    return prefix + ''.join(random.choices(characters, k=10))
+    return ''.join(random.choices(characters, k=10))
 
-def add_new_group(owner: str, groupname: str):
-    group_id = generate_identifier("g-")
+def create_group(owner_id, group_name):
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     
-    default_text_channel = {"id": generate_identifier("tc-"), "name": "general"}
-    default_voice_channel = {"id": generate_identifier("vc-"), "name": "general"}
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("INSERT INTO groups (name, owner_id, created_at) VALUES (?, ?, ?)", 
+                    (group_name, str(owner_id), now))
+        group_id = cur.lastrowid
+        
+        cur.execute("INSERT INTO group_members (group_id, user_id, joined_at) VALUES (?, ?, ?)", 
+                    (group_id, str(owner_id), now))
+        
+        text_channel_id = generate_identifier()
+        voice_channel_id = generate_identifier()
+        
+        cur.execute("INSERT INTO group_channels (channel_id, group_id, name, type) VALUES (?, ?, ?, ?)", 
+                    (text_channel_id, group_id, "general", "TEXT"))
+        cur.execute("INSERT INTO group_channels (channel_id, group_id, name, type) VALUES (?, ?, ?, ?)", 
+                    (voice_channel_id, group_id, "General Voice", "VOICE"))
+        conn.commit()
+        
+    return json.dumps([{
+        "groupId": group_id,
+        "name": group_name,
+        "textChannelId": text_channel_id,
+        "voiceChannelId": voice_channel_id
+    }])
 
-    members_json = json.dumps([owner])
-    text_chats_json = json.dumps([default_text_channel])
-    voice_chats_json = json.dumps([default_voice_channel])
+def add_member_to_group(group_id, user_id):
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?, ?, ?)", 
+                    (group_id, str(user_id), now))
+        conn.commit()
 
-    insert_query = """
-    INSERT INTO groups (identifier, groupname, owner, members, text_chats, voice_chats)
-    VALUES (?, ?, ?, ?, ?, ?)
-    """
-    
-    try:
-        with get_db_connection() as conn:
-            cur = conn.cursor()
-            cur.execute(insert_query, (
-                group_id, 
-                groupname, 
-                owner, 
-                members_json,
-                text_chats_json,
-                voice_chats_json
-            ))
-            conn.commit()
-            logger.log(logger_source, f"Group '{groupname}' created successfully with identifier: {group_id}")
-    except sqlite3.IntegrityError:
-        logger.error(logger_source, f"Integrity Error: A group with this identifier already exists (Collision).")
-    except Exception as e:
-        logger.error(logger_source, f"An error occurred while creating group: {e}")
+def get_user_groups(user_id):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        # Gets all groups a specific user belongs to
+        rows = cur.execute("""
+            SELECT g.id, g.name, g.owner_id 
+            FROM groups g
+            JOIN group_members gm ON g.id = gm.group_id
+            WHERE gm.user_id = ?
+        """, (str(user_id),)).fetchall()
+        
+        return json.dumps([{"id": r["id"], "name": r["name"], "ownerId": r["owner_id"]} for r in rows])
+
+def get_group_details(group_id):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        
+        members = cur.execute("SELECT user_id FROM group_members WHERE group_id = ?", (group_id,)).fetchall()
+        member_ids = [str(m["user_id"]) for m in members]
+        
+        channels = cur.execute("SELECT channel_id, name, type FROM group_channels WHERE group_id = ?", (group_id,)).fetchall()
+        channel_list = [{"id": c["channel_id"], "name": c["name"], "type": c["type"]} for c in channels]
+        
+        return json.dumps([{
+            "groupId": group_id,
+            "members": member_ids,
+            "channels": channel_list
+        }])

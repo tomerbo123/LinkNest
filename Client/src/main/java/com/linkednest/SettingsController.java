@@ -2,7 +2,7 @@ package com.linkednest;
 
 import co.il.communication.ClientSocket;
 import co.il.communication.Hashing;
-import co.il.friendshandling.User;
+import co.il.communication.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;

@@ -1,4 +1,4 @@
-package co.il.friendshandling;
+package co.il.communication;
 
 public class User {
     public static String username;

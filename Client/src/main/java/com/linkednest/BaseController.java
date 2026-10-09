@@ -4,14 +4,6 @@ import javafx.scene.control.Alert;
 
 import java.io.IOException;
 
-/**
- * Base class for every screen's controller.
- *
- * Anything that should be available on *every* page belongs here.
- * Right now that's the two navigation helpers; later this is also a
- * natural place for things like a shared reference to the logged-in
- * user, common alert/dialog helpers, etc.
- */
 public abstract class BaseController {
 
     /** Replaces the whole window (e.g. leaving the Login screen for the app, or logging out). */
