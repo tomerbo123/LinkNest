@@ -8,25 +8,25 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.linkednest.CreateGroupController"
+      fx:controller="com.linkednest.groups.JoinGroupController"
       alignment="TOP_CENTER" spacing="24" maxWidth="340" maxHeight="-Infinity">
 
     <HBox alignment="CENTER_LEFT" maxWidth="Infinity">
         <Button text="←  Back to Groups" styleClass="secondary-button" onAction="#handleBackClicked"/>
     </HBox>
 
-    <Label text="Create Group" styleClass="page-title"/>
+    <Label text="Join Group" styleClass="page-title"/>
 
     <VBox spacing="12" maxWidth="Infinity">
-        <Label text="New Group" style="-fx-text-fill: #cfe0f5; -fx-font-size: 16px; -fx-font-weight: 700;"/>
+        <Label text="Group" style="-fx-text-fill: #cfe0f5; -fx-font-size: 16px; -fx-font-weight: 700;"/>
 
         <VBox spacing="6">
-            <Label text="Group Name" styleClass="field-label"/>
-            <TextField fx:id="groupNameField" promptText="Enter a name for your group" styleClass="input-field"
-                       onAction="#handleCreateClicked"/>
+            <Label text="Group ID" styleClass="field-label"/>
+            <TextField fx:id="groupIdField" promptText="Enter the group's ID" styleClass="input-field"/>
         </VBox>
 
-        <Button text="Create Group" styleClass="primary-button" maxWidth="Infinity" onAction="#handleCreateClicked"/>
+        <Button text="Send Join Request" styleClass="primary-button" maxWidth="Infinity"
+                onAction="#handleSendJoinRequestClicked"/>
     </VBox>
 
 </VBox>
