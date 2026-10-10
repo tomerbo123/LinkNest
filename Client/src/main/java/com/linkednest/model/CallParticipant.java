@@ -1,5 +1,8 @@
 package com.linkednest.model;
 
+/*
+   A call participant object, a simple one to save the participant and his values.
+*/
 public class CallParticipant {
 
     private final String id;

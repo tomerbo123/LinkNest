@@ -1,5 +1,8 @@
 package com.linkednest.model;
 
+/*
+    A simple Channel object to save needed data.
+ */
 public class Channel {
 
     private final String id;

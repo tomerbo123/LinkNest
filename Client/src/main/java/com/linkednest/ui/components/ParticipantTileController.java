@@ -6,16 +6,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-/**
- * Controller for the reusable ParticipantTile.fxml template — one tile per
- * person in a voice/video call's participant grid. Shows their name and,
- * once real video is wired up, their camera feed.
- *
- * This only displays frames it's given; it doesn't capture or decode any
- * video itself. setVideoFrame(...) is the hook for your real video
- * pipeline (WebRTC, your own decoder, whatever you use) — call it with
- * each new decoded frame for this participant as it arrives.
- */
 public class ParticipantTileController {
 
     @FXML private ImageView videoView;

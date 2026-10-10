@@ -1,11 +1,13 @@
 package com.linkednest.model;
 
+/*
+    a channelSession for every time a user is entering a channel.
+ */
 public final class ChannelSession {
 
     private static Channel currentChannel;
 
-    private ChannelSession() {
-    }
+    private ChannelSession() {}
 
     public static void setCurrentChannel(Channel channel) {
         currentChannel = channel;

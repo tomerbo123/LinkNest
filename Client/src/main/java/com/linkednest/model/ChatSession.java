@@ -1,9 +1,7 @@
 package com.linkednest.model;
 
 /**
- * Tiny shared holder for "which friend's DM are we looking at".
- * FriendsController sets it right before navigating to DMView;
- * DMController reads it when it loads.
+ * Chat session for saving the chat data, which group it is or which dm it is.
  */
 public final class ChatSession {
 

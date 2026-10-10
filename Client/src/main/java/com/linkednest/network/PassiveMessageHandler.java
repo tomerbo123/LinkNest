@@ -3,6 +3,9 @@ package com.linkednest.network;
 import javafx.application.Platform;
 import org.json.JSONArray;
 
+/**
+ * A passive ,essage handler to have handling for passive messages.
+ */
 public class PassiveMessageHandler {
 
     public static void handle(int code, String rawMessage) {

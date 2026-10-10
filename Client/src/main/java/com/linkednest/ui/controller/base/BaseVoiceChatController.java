@@ -18,32 +18,6 @@ import org.json.JSONArray;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Base for a voice/video-channel screen: shows who is currently connected
- * (as a grid of video tiles), a Join/Leave control, a Mute toggle, and a
- * camera toggle for your own feed. Mirrors BaseChatController's shape so a
- * call screen for friends (1:1 calls) and for group channels can both
- * extend this the same way BaseChatController is shared between DMs and
- * group text channels.
- *
- * This manages connection/mute/camera STATE and the participant grid
- * only — see VoiceService for where the actual audio/video engine plugs
- * in, and ParticipantTileController.setVideoFrame(...) for where decoded
- * remote frames get displayed once that engine exists.
- *
- * Subclasses must provide their own @FXML initialize() (set chatNameLabel,
- * call updateJoinLeaveButton()/updateMuteButton()/updateCameraButton()/
- * loadParticipants()) and their own handleBackClicked(), since each screen
- * goes back somewhere different.
- *
- * Subclass FXML must declare:
- *   - chatNameLabel, participantCountLabel (Label)
- *   - participantsContainer (FlowPane) — holds one ParticipantTile per
- *     remote participant
- *   - localVideoView (ImageView) + localCameraOffLabel (Label) — your own
- *     self-preview tile, fixed in the layout (not part of the grid)
- *   - joinLeaveButton, muteButton, cameraButton (Button)
- */
 public class BaseVoiceChatController extends BaseController {
 
     @FXML protected Label chatNameLabel;
