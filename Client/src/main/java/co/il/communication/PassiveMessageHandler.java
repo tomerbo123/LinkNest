@@ -7,10 +7,13 @@ public class PassiveMessageHandler {
 
     public static void handle(int code, String rawMessage) {
         try {
-            String[] parts = rawMessage.split("\n", 3);
-            JSONArray data = new JSONArray(parts[2]);
+            String[] parts = rawMessage.split("\n", 4);
+            String type = parts[2];
+            JSONArray data = new JSONArray(parts[3]);
 
-            switch (code) {
+            switch (type) {
+                case "410":
+                    handleIncomingMessage(data);
                 default:
                     System.out.println("Unhandled passive code: " + code);
             }
@@ -20,10 +23,6 @@ public class PassiveMessageHandler {
     }
 
     private static void handleIncomingMessage(JSONArray data) {
-        String sender = data.getString(0);
-        String text = data.getString(1);
-
-        System.out.println("New message from " + sender + ": " + text);
 
         Platform.runLater(() -> {
             // TODO: Append to chat UI, show notification badge, etc.

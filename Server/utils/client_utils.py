@@ -4,7 +4,7 @@ from my_cryptography.cryptography import CryptoHandler
 import json
 import base64
 from datetime import datetime
-from utils.server_utils import Constants
+from utils.server_utils import Constants, ServerUtils
 from utils.ConnectedUsers import ConnectedUsers
 from utils.Cryptos import Cryptos
 
@@ -32,7 +32,8 @@ class ClientHandlers:
             "501": self.handle_creating_group,
             "502": self.handle_joining_group,
             "510": self.handle_group_data_request,
-            "551": self.handle_create_channel
+            "551": self.handle_create_channel,
+            "552": self.handle_kick_member
         }
 
     def get(self, code : str):
@@ -180,7 +181,10 @@ class ClientHandlers:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         saved = chats.save_message(my_id, chat_identifier, text)
 
-        ############################# handling sending a passive message if the second friend is online ####################
+        to_who = chats.get_chat_participants(chat_identifier)
+        sending = ServerUtils.construct_passive_message(Constants.C_P_TEXT, saved)
+
+        ServerUtils.send_passive_message_to_all(client, self.cryptos, self.connected_users, sending, to_who)
 
         return Constants.ACTION_ALLOWED + json.dumps([saved])
 
@@ -203,7 +207,7 @@ class ClientHandlers:
         g_id = message[0]
 
         answer = groups.add_member_to_group(g_id, my_id)
-        if answer:
+        if not answer:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + answer
 
@@ -243,8 +247,6 @@ class ClientHandlers:
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
         group_id, u_name = message[0], message[1]
-        if not groups.is_owner(group_id, my_id):
-            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
 
         answer = groups.remove_member(group_id, u_name)
         if not answer:

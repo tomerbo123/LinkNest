@@ -12,6 +12,8 @@ class Constants:
 
     C_ALLOWED = "400"
     C_NOT_ALLOWED = "401"
+    C_PASSIVE = "402"
+    C_P_TEXT = "410"
 
     #client sends(server receives):
     C_CONNECTION = "101"
@@ -22,13 +24,20 @@ class Constants:
     ACTION_ALLOWED = BASE_PROTOCOL + "\n" + C_ALLOWED + "\n"
     ACTION_NOT_ALLOWED = BASE_PROTOCOL + "\n" + C_NOT_ALLOWED + "\n"
 
+    PASSIVE_MESSAGE = BASE_PROTOCOL + "\n" + C_PASSIVE + "\n"
+
 class ServerUtils:
-    def send_passive_message_to_all(self, client : socket.socket, cryptos : Cryptos, connected_users : ConnectedUsers, message : str, to_who):
-        lst : list= json.loads(to_who)
-        for constructed in lst:
+
+    @staticmethod
+    def send_passive_message_to_all(client : socket.socket, cryptos : Cryptos, connected_users : ConnectedUsers, message : str, to_who : list) -> None:
+        for constructed in to_who:
             identifier = constructed.split()[0]
             if identifier in connected_users.get_all():
                 soc = connected_users.find(identifier)
                 crypto = cryptos.get(soc)
                 soc.send(crypto.encrypt(message.encode()))
+
+    @staticmethod
+    def construct_passive_message(code : int, data):
+        message = Constants.PASSIVE_MESSAGE + code + "\n" + data
 
