@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Pane;
 import org.json.JSONArray;
 
 import java.io.IOException;
@@ -22,7 +23,7 @@ public class BaseVoiceChatController extends BaseController {
 
     @FXML protected Label chatNameLabel;
     @FXML protected Label participantCountLabel;
-    @FXML protected FlowPane participantsContainer;
+    @FXML protected Pane participantsContainer;
     @FXML protected ImageView localVideoView;
     @FXML protected Label localCameraOffLabel;
     @FXML protected Button joinLeaveButton;

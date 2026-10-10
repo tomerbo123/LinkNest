@@ -1,0 +1,128 @@
+2026-10-10 21:19:45,259 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-10 21:19:45,260 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-10 21:19:47,877 - INFO - SERVER - Connection Request from client ('127.0.0.1', 62051): Validating...
+2026-10-10 21:19:48,064 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 62051).
+2026-10-10 21:19:48,072 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 62051)
+2026-10-10 21:19:48,072 - INFO - SERVER - Client ('127.0.0.1', 62051) was accepted.
+2026-10-10 21:19:50,067 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62051):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 21:19:50,068 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 21:19:50,070 - INFO - SERVER - Sending back to client ('127.0.0.1', 62051): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-10 21:19:50,647 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62051):  LNP
+500
+[]
+2026-10-10 21:19:50,647 - INFO - SERVER - Sending back to client ('127.0.0.1', 62051): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 21:19:51,187 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62051):  LNP
+510
+["1"]
+2026-10-10 21:19:51,190 - INFO - SERVER - Sending back to client ('127.0.0.1', 62051): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-10 21:20:08,070 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62051):  LNP
+900
+[]
+2026-10-10 21:20:08,070 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62051)
+2026-10-10 21:20:28,073 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62051):  LNP
+900
+[]
+2026-10-10 21:20:28,073 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62051)
+2026-10-10 21:20:30,825 - INFO - SERVER - Client ('127.0.0.1', 62051) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 21:20:30,825 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 62051)
+2026-10-10 21:21:59,840 - INFO - SERVER - Connection Request from client ('127.0.0.1', 62071): Validating...
+2026-10-10 21:21:59,982 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 62071).
+2026-10-10 21:21:59,982 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 62071)
+2026-10-10 21:21:59,982 - INFO - SERVER - Client ('127.0.0.1', 62071) was accepted.
+2026-10-10 21:22:02,085 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 21:22:02,086 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 21:22:02,086 - INFO - SERVER - Sending back to client ('127.0.0.1', 62071): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-10 21:22:02,890 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+500
+[]
+2026-10-10 21:22:02,891 - INFO - SERVER - Sending back to client ('127.0.0.1', 62071): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 21:22:03,404 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+510
+["1"]
+2026-10-10 21:22:03,406 - INFO - SERVER - Sending back to client ('127.0.0.1', 62071): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-10 21:22:04,199 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+300
+["814O-dVOO6",-1]
+2026-10-10 21:22:04,201 - INFO - SERVER - Sending back to client ('127.0.0.1', 62071): LNP
+400
+[{"id": 4, "text": "hi", "sentAt": "2026-10-10T17:31:42Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-10 21:22:04,893 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+510
+["1"]
+2026-10-10 21:22:04,896 - INFO - SERVER - Sending back to client ('127.0.0.1', 62071): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-10 21:22:19,992 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+900
+[]
+2026-10-10 21:22:19,992 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62071)
+2026-10-10 21:22:40,006 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+900
+[]
+2026-10-10 21:22:40,006 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62071)
+2026-10-10 21:23:00,018 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+900
+[]
+2026-10-10 21:23:00,018 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62071)
+2026-10-10 21:23:20,021 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 62071):  LNP
+900
+[]
+2026-10-10 21:23:20,021 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 62071)
+2026-10-10 21:23:37,682 - INFO - SERVER - Client ('127.0.0.1', 62071) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 21:23:37,682 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 62071)
+2026-10-10 21:23:39,948 - INFO - SERVER - Connection Request from client ('127.0.0.1', 60421): Validating...
+2026-10-10 21:23:40,063 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 60421).
+2026-10-10 21:23:40,064 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 60421)
+2026-10-10 21:23:40,064 - INFO - SERVER - Client ('127.0.0.1', 60421) was accepted.
+2026-10-10 21:23:42,030 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60421):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 21:23:42,031 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 21:23:42,031 - INFO - SERVER - Sending back to client ('127.0.0.1', 60421): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-10 21:23:42,612 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60421):  LNP
+500
+[]
+2026-10-10 21:23:42,613 - INFO - SERVER - Sending back to client ('127.0.0.1', 60421): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 21:23:43,207 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60421):  LNP
+510
+["1"]
+2026-10-10 21:23:43,209 - INFO - SERVER - Sending back to client ('127.0.0.1', 60421): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-10 21:23:49,900 - INFO - SERVER - Client ('127.0.0.1', 60421) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 21:23:49,900 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 60421)
