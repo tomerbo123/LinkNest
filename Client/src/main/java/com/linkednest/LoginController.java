@@ -62,8 +62,8 @@ public class LoginController extends BaseController {
                     if (statusCode == 400) {
                         JSONArray data = new JSONArray(parseLnpResponseData(responseString));
                         User.email = email;
-                        User.username = data.getString(0);
                         User.id = data.getString(1);
+                        User.username = data.getString(2);
                         switchScene("/com/linkednest/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Login Failed", "Failed to login.");

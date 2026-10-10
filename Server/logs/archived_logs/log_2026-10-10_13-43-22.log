@@ -1,0 +1,53 @@
+2026-10-10 13:43:22,151 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-10 13:43:22,152 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-10 13:43:23,970 - INFO - SERVER - Connection Request from client ('127.0.0.1', 53156): Validating...
+2026-10-10 13:43:24,200 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 53156).
+2026-10-10 13:43:24,203 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 53156)
+2026-10-10 13:43:24,203 - INFO - SERVER - Client ('127.0.0.1', 53156) was accepted.
+2026-10-10 13:43:26,107 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 13:43:26,109 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 13:43:26,111 - INFO - SERVER - Sending back to client ('127.0.0.1', 53156): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-10 13:43:26,718 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+500
+[]
+2026-10-10 13:43:26,720 - INFO - SERVER - Sending back to client ('127.0.0.1', 53156): LNP
+400
+[]
+2026-10-10 13:43:29,241 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+501
+["12"]
+2026-10-10 13:43:29,247 - INFO - SERVER - Sending back to client ('127.0.0.1', 53156): LNP
+400
+[]
+2026-10-10 13:43:29,255 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+500
+[]
+2026-10-10 13:43:29,257 - INFO - SERVER - Sending back to client ('127.0.0.1', 53156): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 13:43:30,179 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+510
+["1"]
+2026-10-10 13:43:30,181 - INFO - SERVER - Sending back to client ('127.0.0.1', 53156): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}]}]
+2026-10-10 13:43:36,193 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53156):  LNP
+551
+["1","aaaa","VOICE"]
+2026-10-10 13:43:36,194 - INFO - SERVER - Client ('127.0.0.1', 53156) disconnected during communication: list indices must be integers or slices, not str, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 114, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 234, in handle_create_channel
+    if not groups.is_owner(group_id, my_id):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\database\groups.py", line 178, in is_owner
+    return row is not None and row["owner_id"] == user_id
+                               ~~~^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+
+2026-10-10 13:43:36,194 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 53156)

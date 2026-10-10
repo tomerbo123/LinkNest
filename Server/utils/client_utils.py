@@ -30,7 +30,9 @@ class ClientHandlers:
             "301": self.handle_sending_message,
             "500": self.handle_fetch_groups,
             "501": self.handle_creating_group,
-            "502": self.handle_joining_group
+            "502": self.handle_joining_group,
+            "510": self.handle_group_data_request,
+            "551": self.handle_create_channel
         }
 
     def get(self, code : str):
@@ -49,7 +51,7 @@ class ClientHandlers:
         answer = users.login_user(email, password)
         if not answer[0]:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + json.dumps([email, answer[2], answer[1]])
+        return Constants.ACTION_ALLOWED + json.dumps([email, answer[1], answer[2]])
 
     def handle_new_user(self, splitted : list, client : socket.socket):
         message = json.loads(splitted[2])
@@ -215,33 +217,44 @@ class ClientHandlers:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([])
 
+    def handle_group_data_request(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        group_id = message[0]
+
+        answer = groups.get_group_details(group_id)
+        if answer == None:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + answer
+
+    def handle_create_channel(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        group_id, c_name, c_type = message[0], message[1], message[2]
+        if not groups.is_owner(group_id, my_id):
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+
+        answer = groups.add_channel(group_id, c_name, c_type)
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
+
+    def handle_kick_member(self, splitted : list, client : socket.socket):
+        my_id = self.connected_users.get(client)
+        message = json.loads(splitted[2])
+        group_id, u_name = message[0], message[1]
+        if not groups.is_owner(group_id, my_id):
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+
+        answer = groups.remove_member(group_id, u_name)
+        if not answer:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
+
     def handle_exit_group(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
-    def handle_entering_group(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_starting_call(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_joining_group_call(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_leaving_group_call(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_fetch_members(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
-
-    def handle_remove_member(self, splitted : list, client : socket.socket):
-        my_id = self.connected_users.get(client)
-        message = json.loads(splitted[2])
 
     def handle_disconnection(self):
         pass

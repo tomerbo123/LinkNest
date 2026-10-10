@@ -12,6 +12,8 @@ import static co.il.communication.ClientUtils.*;
 
 public class GroupService {
 
+    private JSONArray data;
+
     public JSONArray fetchGroups() throws Exception {
         JSONArray args = new JSONArray();
 
@@ -28,7 +30,7 @@ public class GroupService {
         return null;
     }
 
-    public void createGroup(String name) throws Exception {
+    public int createGroup(String name) throws Exception {
         JSONArray args = new JSONArray();
         args.put(name);
 
@@ -36,9 +38,11 @@ public class GroupService {
         byte[] requestBytes = ClientSocket.encode(payload);
 
         String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return parseLnpResponseCode(responseString);
     }
 
-    public void joinGroup(String groupId) throws Exception {
+    public int joinGroup(String groupId) throws Exception {
         JSONArray args = new JSONArray();
         args.put(groupId);
 
@@ -46,6 +50,8 @@ public class GroupService {
         byte[] requestBytes = ClientSocket.encode(payload);
 
         String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return parseLnpResponseCode(responseString);
     }
 
     public void leaveGroup(String groupId) throws Exception {
@@ -58,18 +64,59 @@ public class GroupService {
         String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
+    private JSONObject firstGroupObject() {
+        if (data == null || data.length() == 0) {
+            return new JSONObject();
+        }
+        return data.getJSONObject(0);
+    }
+
+    public void fetchGroupData(String groupId) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(groupId);
+
+        String payload = buildLnpMessage(510, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+
+        this.data =  new JSONArray(parseLnpResponseData(responseString));
+    }
+
     public JSONArray fetchParticipants(String groupId) throws Exception {
-        // TODO: real call
-        return new JSONArray();
+        JSONArray members = firstGroupObject().optJSONArray("members");
+        return members != null ? members : new JSONArray();
     }
 
     public JSONArray fetchChannels(String groupId) throws Exception {
-        // TODO: real call
-        return new JSONArray();
+        JSONArray channels = firstGroupObject().optJSONArray("channels");
+        return channels != null ? channels : new JSONArray();
+    }
+
+    //2 functions which will only apply if you are the owner of the group.
+
+    public void createChannel(String groupId, String name, boolean voice) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(groupId);
+        args.put(name);
+        args.put(voice ? "VOICE" : "TEXT");
+
+        String payload = buildLnpMessage(551, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+        System.out.println("Creating " + (voice ? "voice" : "text") + " channel '" + name + "' in group " + groupId);
     }
 
     public void kickParticipant(String groupId, String userId) throws Exception {
-        // TODO: real call (server should verify the caller is the owner)
+        JSONArray args = new JSONArray();
+        args.put(groupId);
+        args.put(userId);
+
+        String payload = buildLnpMessage(552, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
         System.out.println("Kicking " + userId + " from group " + groupId);
     }
 
@@ -86,7 +133,7 @@ public class GroupService {
         List<Friend> participants = new ArrayList<>();
         for (int i = 0; i < json.length(); i++) {
             JSONObject o = json.getJSONObject(i);
-            participants.add(new Friend(o.optString("id"), o.optString("username", "Unknown")));
+            participants.add(new Friend(o.optString("id"), o.optString("name", "Unknown")));
         }
         return participants;
     }

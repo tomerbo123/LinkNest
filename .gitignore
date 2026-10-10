@@ -1,2 +1,6 @@
 Server\\.env
 Server\\logs\\archived_logs
+Server\\database\\data\\calls.db
+Server\\database\\data\\chats.db
+Server\\database\\data\\groups.db
+Server\\database\\data\\users.db

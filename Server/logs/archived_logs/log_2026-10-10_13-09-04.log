@@ -1,0 +1,80 @@
+2026-10-10 13:09:04,183 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-10 13:09:04,185 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-10 13:09:06,858 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63893): Validating...
+2026-10-10 13:09:07,047 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63893).
+2026-10-10 13:09:07,055 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63893)
+2026-10-10 13:09:07,055 - INFO - SERVER - Client ('127.0.0.1', 63893) was accepted.
+2026-10-10 13:09:09,028 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63893):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 13:09:09,029 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 13:09:09,030 - INFO - SERVER - Sending back to client ('127.0.0.1', 63893): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-10-10 13:09:09,654 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63893):  LNP
+500
+[]
+2026-10-10 13:09:09,655 - INFO - SERVER - Sending back to client ('127.0.0.1', 63893): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 13:09:12,555 - INFO - SERVER - Client ('127.0.0.1', 63893) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 13:09:12,555 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63893)
+2026-10-10 13:09:20,140 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63906): Validating...
+2026-10-10 13:09:20,256 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63906).
+2026-10-10 13:09:20,256 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63906)
+2026-10-10 13:09:20,256 - INFO - SERVER - Client ('127.0.0.1', 63906) was accepted.
+2026-10-10 13:09:22,150 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63906):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 13:09:22,151 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 13:09:22,151 - INFO - SERVER - Sending back to client ('127.0.0.1', 63906): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-10-10 13:09:22,740 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63906):  LNP
+500
+[]
+2026-10-10 13:09:22,740 - INFO - SERVER - Sending back to client ('127.0.0.1', 63906): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 13:09:30,311 - INFO - SERVER - Client ('127.0.0.1', 63906) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 13:09:30,311 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63906)
+2026-10-10 13:10:10,800 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63919): Validating...
+2026-10-10 13:10:10,913 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63919).
+2026-10-10 13:10:10,913 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63919)
+2026-10-10 13:10:10,913 - INFO - SERVER - Client ('127.0.0.1', 63919) was accepted.
+2026-10-10 13:10:13,344 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63919):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-10 13:10:13,344 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-10 13:10:13,344 - INFO - SERVER - Sending back to client ('127.0.0.1', 63919): LNP
+400
+["1", "1", "A@T!DpuwDR"]
+2026-10-10 13:10:13,951 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63919):  LNP
+500
+[]
+2026-10-10 13:10:13,951 - INFO - SERVER - Sending back to client ('127.0.0.1', 63919): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-10 13:10:14,481 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63919):  LNP
+510
+["1"]
+2026-10-10 13:10:14,484 - INFO - SERVER - Sending back to client ('127.0.0.1', 63919): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}], "channels": [{"id": "xAxL+uz%1*", "name": "general", "type": "TEXT"}, {"id": "yM_rTP7YgH", "name": "General Voice", "type": "VOICE"}]}]
+2026-10-10 13:10:27,177 - INFO - SERVER - Client ('127.0.0.1', 63919) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 84, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-10 13:10:27,178 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63919)
