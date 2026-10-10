@@ -52,7 +52,6 @@ def get_chat_participants(conversation_id):
             (conversation_id,)
         ).fetchall()
         
-        # Returns a list of strings: ["1", "5", "12"]
         return [str(r["user_id"]) for r in rows]
 
 def save_message(sender_id, conversation_id, text):
