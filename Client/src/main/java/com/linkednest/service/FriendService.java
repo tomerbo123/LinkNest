@@ -1,13 +1,14 @@
-package co.il.friendshandling;
+package com.linkednest.service;
 
-import co.il.communication.ClientSocket;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.model.Friend;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static co.il.communication.ClientUtils.*;
+import static com.linkednest.network.ClientUtils.*;
 
 public class FriendService {
 

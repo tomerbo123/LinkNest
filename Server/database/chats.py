@@ -2,6 +2,7 @@ import sqlite3
 from datetime import datetime, timezone
 import os
 import string, random
+import database.users as users
 
 DB_DIR = os.getenv("databases_base_dir")
 DB_FILE = os.path.join(DB_DIR, "chats.db")
@@ -64,7 +65,7 @@ def save_message(sender_id, conversation_id, text):
         )
         conn.commit()
         message_id = cur.lastrowid
-    return {"id": message_id, "text": text, "sentAt": sent_at, "sentBy": sender_id}
+    return {"id": message_id, "text": text, "sentAt": sent_at, "sentBy": sender_id, "senderName" : users.get_username_by_id(sender_id)}
 
 
 def get_messages(my_id, chat_identifier, before_id, limit=50):
@@ -86,6 +87,7 @@ def get_messages(my_id, chat_identifier, before_id, limit=50):
             "text": r["text"],
             "sentAt": r["sent_at"],
             "sentBy": r["sender_id"],
+            "senderName" : users.get_username_by_id(r["sender_id"])
         }
         for r in reversed(rows)
     ]

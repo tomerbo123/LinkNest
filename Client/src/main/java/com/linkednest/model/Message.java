@@ -1,6 +1,4 @@
-package co.il.messagehandling;
-
-import co.il.communication.User;
+package com.linkednest.model;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

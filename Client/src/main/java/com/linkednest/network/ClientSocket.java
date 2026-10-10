@@ -1,5 +1,6 @@
-package co.il.communication;
+package com.linkednest.network;
 
+import com.linkednest.utils.security.Cryptography;
 import org.json.JSONArray;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -9,7 +10,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import static co.il.communication.ClientUtils.*;
+import static com.linkednest.network.ClientUtils.*;
 
 public class ClientSocket {
 

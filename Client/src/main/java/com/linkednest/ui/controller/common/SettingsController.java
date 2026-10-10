@@ -1,8 +1,8 @@
-package com.linkednest;
+package com.linkednest.ui.controller.common;
 
-import co.il.communication.ClientSocket;
-import co.il.communication.Hashing;
-import co.il.communication.User;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.utils.security.Hashing;
+import com.linkednest.model.User;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -13,8 +13,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import org.json.JSONArray;
 
-import static co.il.communication.ClientUtils.buildLnpMessage;
-import static co.il.communication.ClientUtils.parseLnpResponseCode;
+import static com.linkednest.network.ClientUtils.buildLnpMessage;
+import static com.linkednest.network.ClientUtils.parseLnpResponseCode;
 
 /**
  * Placeholder — the real Settings page will be built later.
@@ -43,7 +43,7 @@ public class SettingsController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/HomeView.fxml");
+        navigateTo("/com/linkednest/ui/controller/common/HomeView.fxml");
     }
 
     @FXML

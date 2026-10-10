@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.utils.security;
 
 import javax.crypto.*;
 import javax.crypto.spec.OAEPParameterSpec;

@@ -1,9 +1,10 @@
-package com.linkednest;
+package com.linkednest.ui.controller.base;
 
-import co.il.communication.User;
-import co.il.messagehandling.ChatSession;
-import co.il.messagehandling.Message;
-import co.il.messagehandling.MessageService;
+import com.linkednest.model.User;
+import com.linkednest.model.ChatSession;
+import com.linkednest.model.Message;
+import com.linkednest.service.MessageService;
+import com.linkednest.ui.components.MessageBubbleController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -64,7 +65,7 @@ public class BaseChatController extends BaseController {
 
     protected Node buildBubble(Message message) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/linkednest/MessageBubble.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/linkednest/components/MessageBubble.fxml"));
             Node bubble = loader.load();
             MessageBubbleController controller = loader.getController();
             controller.setMessage(message);

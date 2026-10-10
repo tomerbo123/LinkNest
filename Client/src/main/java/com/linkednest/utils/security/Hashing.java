@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.utils.security;
 
 import java.security.MessageDigest;
 

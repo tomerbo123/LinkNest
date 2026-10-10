@@ -1,14 +1,11 @@
-package com.linkednest;
+package com.linkednest.ui.components;
 
-import co.il.communication.User;
-import co.il.messagehandling.Message;
+import com.linkednest.model.Message;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
-import java.util.Objects;
 
 public class MessageBubbleController {
 

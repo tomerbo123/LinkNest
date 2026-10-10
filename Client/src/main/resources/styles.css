@@ -314,6 +314,14 @@
     -fx-background-radius: 14 14 4 14;
 }
 
+/* Sender's name, small type at the top of the bubble — readable on both
+   the light-gray received bubble and the blue sent bubble. */
+.message-sender {
+    -fx-text-fill: #1b2a41;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
 .message-text {
     -fx-text-fill: #0b1220;
     -fx-font-size: 13px;
@@ -333,4 +341,30 @@
     -fx-border-width: 1;
     -fx-border-radius: 12;
     -fx-padding: 12;
+}
+
+/* ===== Voice/video call tiles (ParticipantTile.fxml + self-preview) ===== */
+
+.video-tile {
+    -fx-background-color: #0d1f3c;
+    -fx-background-radius: 10;
+    -fx-border-color: #1e3a5f;
+    -fx-border-width: 1;
+}
+
+.video-placeholder-label {
+    -fx-text-fill: #5c7395;
+    -fx-font-size: 12px;
+}
+
+.video-name-overlay {
+    -fx-background-color: rgba(3, 7, 18, 0.65);
+    -fx-background-radius: 0 0 9 9;
+    -fx-padding: 4 8 4 8;
+}
+
+.video-name-label {
+    -fx-text-fill: #e8eef7;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
 }

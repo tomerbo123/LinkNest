@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<!-- Reusable video-call participant tile. Loaded once per participant by
+     BaseVoiceChatController; ParticipantTileController fills in the name
+     and toggles the video/placeholder. -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.linkednest.ui.components.ParticipantTileController"
+           styleClass="video-tile"
+           prefWidth="160" prefHeight="120" minWidth="160" minHeight="120" maxWidth="160" maxHeight="120">
+
+    <ImageView fx:id="videoView" fitWidth="160" fitHeight="120" preserveRatio="false" visible="false"/>
+    <Label fx:id="cameraOffLabel" text="📷  Camera off" styleClass="video-placeholder-label"/>
+
+    <HBox alignment="BOTTOM_LEFT" styleClass="video-name-overlay" StackPane.alignment="BOTTOM_LEFT">
+        <Label fx:id="nameLabel" text="Name" styleClass="video-name-label"/>
+    </HBox>
+
+</StackPane>

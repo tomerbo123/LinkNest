@@ -1,12 +1,12 @@
-package com.linkednest.groups;
+package com.linkednest.ui.groups;
 
-import co.il.channels.ChannelSession;
-import co.il.communication.User;
-import co.il.friendshandling.Friend;
-import co.il.channels.Channel;
-import co.il.groupshandling.Group;
-import co.il.groupshandling.GroupService;
-import co.il.messagehandling.ChatSession;
+import com.linkednest.model.ChannelSession;
+import com.linkednest.model.User;
+import com.linkednest.model.Friend;
+import com.linkednest.model.Channel;
+import com.linkednest.model.Group;
+import com.linkednest.service.GroupService;
+import com.linkednest.model.ChatSession;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;

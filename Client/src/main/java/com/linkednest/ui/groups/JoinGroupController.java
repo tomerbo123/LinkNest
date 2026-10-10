@@ -1,6 +1,6 @@
-package com.linkednest.groups;
+package com.linkednest.ui.groups;
 
-import co.il.groupshandling.GroupService;
+import com.linkednest.service.GroupService;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;

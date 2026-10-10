@@ -1,6 +1,7 @@
-package co.il.messagehandling;
+package com.linkednest.service;
 
-import co.il.communication.ClientSocket;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.model.Message;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -10,7 +11,7 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
-import static co.il.communication.ClientUtils.*;
+import static com.linkednest.network.ClientUtils.*;
 
 public class MessageService {
 

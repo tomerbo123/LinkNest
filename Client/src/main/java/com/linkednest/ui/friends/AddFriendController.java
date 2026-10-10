@@ -1,8 +1,8 @@
-package com.linkednest.friends;
+package com.linkednest.ui.friends;
 
-import co.il.communication.CommunicationConstants;
-import co.il.friendshandling.Friend;
-import co.il.friendshandling.FriendService;
+import com.linkednest.network.CommunicationConstants;
+import com.linkednest.model.Friend;
+import com.linkednest.service.FriendService;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;

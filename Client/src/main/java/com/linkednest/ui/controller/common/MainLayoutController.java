@@ -1,4 +1,4 @@
-package com.linkednest;
+package com.linkednest.ui.controller.common;
 
 import com.linkednest.ui.controller.base.BaseController;
 import com.linkednest.ui.navigation.ContentNavigator;
@@ -28,11 +28,11 @@ public class MainLayoutController extends BaseController {
         contentArea.minHeightProperty().bind(contentScroll.heightProperty());
 
         ContentNavigator.setContentArea(contentArea);
-        navigateTo("/com/linkednest/HomeView.fxml");
+        navigateTo("/com/linkednest/common/HomeView.fxml");
     }
 
     @FXML
     private void handleUserIconClicked() {
-        navigateTo("/com/linkednest/SettingsView.fxml");
+        navigateTo("/com/linkednest/common/SettingsView.fxml");
     }
 }

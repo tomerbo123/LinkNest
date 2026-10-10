@@ -8,7 +8,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.linkednest.groups.JoinGroupController"
+      fx:controller="com.linkednest.ui.groups.JoinGroupController"
       alignment="TOP_CENTER" spacing="24" maxWidth="340" maxHeight="-Infinity">
 
     <HBox alignment="CENTER_LEFT" maxWidth="Infinity">

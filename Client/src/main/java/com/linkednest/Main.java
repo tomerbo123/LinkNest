@@ -1,7 +1,8 @@
 package com.linkednest;
 
-import co.il.communication.ClientSocket;
-import co.il.communication.Cryptography;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.utils.security.Cryptography;
+import com.linkednest.ui.navigation.SceneManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -19,7 +20,7 @@ public class Main extends Application {
         stage.setTitle("LinkedNest");
         stage.setMinWidth(500);
         stage.setMinHeight(720);
-        SceneManager.switchTo("/com/linkednest/LoginView.fxml");
+        SceneManager.switchTo("/com/linkednest/common/LoginView.fxml");
         stage.show();
     }
 

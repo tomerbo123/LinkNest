@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.network;
 
 public enum CommunicationConstants {
     ACTION_ALLOWED(400),

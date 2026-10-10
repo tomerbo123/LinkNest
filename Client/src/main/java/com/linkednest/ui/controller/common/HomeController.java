@@ -1,4 +1,4 @@
-package com.linkednest;
+package com.linkednest.ui.controller.common;
 
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.fxml.FXML;

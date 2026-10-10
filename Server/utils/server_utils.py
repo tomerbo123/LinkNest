@@ -39,5 +39,5 @@ class ServerUtils:
 
     @staticmethod
     def construct_passive_message(code : int, data):
-        message = Constants.PASSIVE_MESSAGE + code + "\n" + data
+        message = Constants.PASSIVE_MESSAGE + code + "\n" + json.dumps([data])
 

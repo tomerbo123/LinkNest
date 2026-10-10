@@ -1,4 +1,4 @@
-package co.il.friendshandling;
+package com.linkednest.model;
 
 /**
  * A single friend, as shown in the Friends list.

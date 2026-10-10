@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.network;
 
 import javafx.application.Platform;
 import org.json.JSONArray;

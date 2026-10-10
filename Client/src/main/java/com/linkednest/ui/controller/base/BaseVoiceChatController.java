@@ -1,8 +1,9 @@
-package com.linkednest;
+package com.linkednest.ui.controller.base;
 
-import co.il.channels.CallParticipant;
-import co.il.channels.VoiceService;
-import co.il.messagehandling.ChatSession;
+import com.linkednest.model.CallParticipant;
+import com.linkednest.service.VoiceService;
+import com.linkednest.model.ChatSession;
+import com.linkednest.ui.components.ParticipantTileController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -92,7 +93,7 @@ public class BaseVoiceChatController extends BaseController {
 
     protected Node buildParticipantTile(CallParticipant participant) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/linkednest/ParticipantTile.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/linkednest/components/ParticipantTile.fxml"));
             Node tile = loader.load();
             ParticipantTileController controller = loader.getController();
             controller.setParticipant(participant);

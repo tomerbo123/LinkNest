@@ -1,4 +1,4 @@
-package co.il.groupshandling;
+package com.linkednest.model;
 
 /**
  * A group the user belongs to.

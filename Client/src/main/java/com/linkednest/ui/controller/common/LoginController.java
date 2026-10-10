@@ -1,8 +1,8 @@
-package com.linkednest;
+package com.linkednest.ui.controller.common;
 
-import co.il.communication.ClientSocket;
-import co.il.communication.Hashing;
-import co.il.communication.User;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.utils.security.Hashing;
+import com.linkednest.model.User;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -12,7 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.json.JSONArray;
 
-import static co.il.communication.ClientUtils.*;
+import static com.linkednest.network.ClientUtils.*;
 
 public class LoginController extends BaseController {
 
@@ -65,7 +65,7 @@ public class LoginController extends BaseController {
                         User.email = email;
                         User.id = data.getString(1);
                         User.username = data.getString(2);
-                        switchScene("/com/linkednest/MainLayout.fxml");
+                        switchScene("/com/linkednest/common/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Login Failed", "Failed to login.");
                     }
@@ -110,7 +110,7 @@ public class LoginController extends BaseController {
 
                 Platform.runLater(() -> {
                     if (statusCode == 400) {
-                        switchScene("/com/linkednest/MainLayout.fxml");
+                        switchScene("/com/linkednest/common/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Signup Failed", "Failed to signup.");
                     }

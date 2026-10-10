@@ -1,4 +1,4 @@
-package co.il.channels;
+package com.linkednest.model;
 
 public class CallParticipant {
 

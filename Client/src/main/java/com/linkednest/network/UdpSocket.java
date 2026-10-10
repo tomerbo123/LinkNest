@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.network;
 
 import java.io.IOException;
 import java.net.DatagramPacket;

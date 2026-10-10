@@ -209,7 +209,7 @@ class ClientHandlers:
         answer = groups.add_member_to_group(g_id, my_id)
         if not answer:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        return Constants.ACTION_ALLOWED + answer
+        return Constants.ACTION_ALLOWED + json.dumps([])
 
     def handle_creating_group(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)

@@ -1,5 +1,6 @@
-package com.linkednest;
+package com.linkednest.ui.navigation;
 
+import com.linkednest.ui.controller.base.BaseController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;

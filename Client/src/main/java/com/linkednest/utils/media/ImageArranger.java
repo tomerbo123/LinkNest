@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.utils.media;
 
 import java.util.HashMap;
 import java.util.Map;

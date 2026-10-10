@@ -1,4 +1,4 @@
-package com.linkednest;
+package com.linkednest.ui.navigation;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

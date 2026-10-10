@@ -1,6 +1,6 @@
-package com.linkednest;
+package com.linkednest.ui.components;
 
-import co.il.channels.CallParticipant;
+import com.linkednest.model.CallParticipant;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;

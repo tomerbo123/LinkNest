@@ -1,7 +1,6 @@
-package co.il.communication;
+package com.linkednest.network;
 
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 public class ClientUtils {
     /**

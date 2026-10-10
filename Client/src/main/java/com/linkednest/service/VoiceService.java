@@ -1,5 +1,6 @@
-package co.il.channels;
+package com.linkednest.service;
 
+import com.linkednest.model.CallParticipant;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

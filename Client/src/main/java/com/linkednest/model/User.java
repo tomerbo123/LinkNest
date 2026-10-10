@@ -1,4 +1,4 @@
-package co.il.communication;
+package com.linkednest.model;
 
 public class User {
     public static String username;

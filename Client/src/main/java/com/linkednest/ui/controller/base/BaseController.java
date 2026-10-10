@@ -1,5 +1,7 @@
-package com.linkednest;
+package com.linkednest.ui.controller.base;
 
+import com.linkednest.ui.navigation.ContentNavigator;
+import com.linkednest.ui.navigation.SceneManager;
 import javafx.scene.control.Alert;
 
 import java.io.IOException;

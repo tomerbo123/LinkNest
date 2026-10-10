@@ -1,8 +1,8 @@
-package com.linkednest.groups;
+package com.linkednest.ui.groups;
 
-import co.il.groupshandling.Group;
-import co.il.groupshandling.GroupService;
-import co.il.messagehandling.ChatSession;
+import com.linkednest.model.Group;
+import com.linkednest.service.GroupService;
+import com.linkednest.model.ChatSession;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -103,6 +103,6 @@ public class GroupsController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/HomeView.fxml");
+        navigateTo("/com/linkednest/common/HomeView.fxml");
     }
 }

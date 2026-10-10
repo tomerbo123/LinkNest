@@ -1,15 +1,16 @@
-package co.il.groupshandling;
+package com.linkednest.service;
 
-import co.il.channels.Channel;
-import co.il.communication.ClientSocket;
-import co.il.friendshandling.Friend;
+import com.linkednest.model.Channel;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.model.Friend;
+import com.linkednest.model.Group;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static co.il.communication.ClientUtils.*;
+import static com.linkednest.network.ClientUtils.*;
 
 public class GroupService {
 

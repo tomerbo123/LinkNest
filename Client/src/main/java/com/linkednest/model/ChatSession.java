@@ -1,7 +1,4 @@
-package co.il.messagehandling;
-
-import co.il.friendshandling.Friend;
-import co.il.groupshandling.Group;
+package com.linkednest.model;
 
 /**
  * Tiny shared holder for "which friend's DM are we looking at".
