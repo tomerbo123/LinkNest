@@ -31,7 +31,7 @@ class Server:
         self.server.listen()
 
         # {client : identifier}
-        self.connected_users = ConnectedUsers()
+        self.connected_users = ConnectedUsers[socket.socket]()
 
         # [client sockets]
         self.clients = Clients()
