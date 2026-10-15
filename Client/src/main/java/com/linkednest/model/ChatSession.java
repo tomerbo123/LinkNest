@@ -1,5 +1,8 @@
 package com.linkednest.model;
 
+import com.linkednest.model.idables.IChatable;
+import com.linkednest.model.idables.IDiable;
+
 /**
  * Chat session for saving the chat data, which group it is or which dm it is.
  */

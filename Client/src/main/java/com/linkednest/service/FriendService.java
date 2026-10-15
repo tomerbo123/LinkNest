@@ -1,7 +1,7 @@
 package com.linkednest.service;
 
 import com.linkednest.network.ClientSocket;
-import com.linkednest.model.Friend;
+import com.linkednest.model.idables.Friend;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

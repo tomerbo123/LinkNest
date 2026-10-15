@@ -1,9 +1,9 @@
 package com.linkednest.service;
 
-import com.linkednest.model.Channel;
+import com.linkednest.model.idables.Channel;
 import com.linkednest.network.ClientSocket;
-import com.linkednest.model.Friend;
-import com.linkednest.model.Group;
+import com.linkednest.model.idables.Friend;
+import com.linkednest.model.idables.Group;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

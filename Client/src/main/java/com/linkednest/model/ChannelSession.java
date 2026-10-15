@@ -1,5 +1,7 @@
 package com.linkednest.model;
 
+import com.linkednest.model.idables.Channel;
+
 /*
     a channelSession for every time a user is entering a channel.
  */

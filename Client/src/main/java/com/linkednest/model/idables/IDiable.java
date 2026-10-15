@@ -1,4 +1,4 @@
-package com.linkednest.model;
+package com.linkednest.model.idables;
 
 public abstract class IDiable {
     protected String id;

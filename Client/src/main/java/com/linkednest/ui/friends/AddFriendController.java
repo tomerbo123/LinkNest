@@ -1,7 +1,7 @@
 package com.linkednest.ui.friends;
 
 import com.linkednest.network.CommunicationConstants;
-import com.linkednest.model.Friend;
+import com.linkednest.model.idables.Friend;
 import com.linkednest.service.FriendService;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;

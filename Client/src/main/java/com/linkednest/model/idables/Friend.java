@@ -1,4 +1,4 @@
-package com.linkednest.model;
+package com.linkednest.model.idables;
 
 /**
  * A single friend, as shown in the Friends list.

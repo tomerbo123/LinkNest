@@ -1,7 +1,7 @@
 package com.linkednest.ui.groups;
 
 import com.linkednest.model.AppState;
-import com.linkednest.model.Group;
+import com.linkednest.model.idables.Group;
 import com.linkednest.service.GroupService;
 import com.linkednest.model.ChatSession;
 import com.linkednest.ui.controller.base.BaseController;

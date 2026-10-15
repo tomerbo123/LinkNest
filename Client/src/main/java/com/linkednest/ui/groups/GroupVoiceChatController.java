@@ -1,7 +1,6 @@
 package com.linkednest.ui.groups;
 
-import com.linkednest.model.AppState;
-import com.linkednest.model.Channel;
+import com.linkednest.model.idables.Channel;
 import com.linkednest.model.ChannelSession;
 import com.linkednest.ui.controller.base.BaseVoiceChatController;
 import javafx.fxml.FXML;

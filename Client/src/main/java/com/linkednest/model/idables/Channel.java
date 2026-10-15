@@ -1,4 +1,4 @@
-package com.linkednest.model;
+package com.linkednest.model.idables;
 
 /*
     A simple Channel object to save needed data.

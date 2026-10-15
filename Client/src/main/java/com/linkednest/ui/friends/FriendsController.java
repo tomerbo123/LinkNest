@@ -2,7 +2,7 @@ package com.linkednest.ui.friends;
 
 import com.linkednest.model.AppState;
 import com.linkednest.network.CommunicationConstants;
-import com.linkednest.model.Friend;
+import com.linkednest.model.idables.Friend;
 import com.linkednest.service.FriendService;
 import com.linkednest.model.ChatSession;
 import com.linkednest.ui.controller.base.BaseController;

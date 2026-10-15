@@ -1,6 +1,10 @@
 package com.linkednest.ui.groups;
 
 import com.linkednest.model.*;
+import com.linkednest.model.idables.Channel;
+import com.linkednest.model.idables.Friend;
+import com.linkednest.model.idables.Group;
+import com.linkednest.model.idables.IDiable;
 import com.linkednest.service.GroupService;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;

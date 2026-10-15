@@ -1,6 +1,6 @@
 package com.linkednest.service;
 
-import com.linkednest.model.CallParticipant;
+import com.linkednest.model.idables.CallParticipant;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

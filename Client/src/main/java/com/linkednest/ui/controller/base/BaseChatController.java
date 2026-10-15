@@ -1,6 +1,7 @@
 package com.linkednest.ui.controller.base;
 
 import com.linkednest.model.*;
+import com.linkednest.model.idables.IDiable;
 import com.linkednest.service.MessageService;
 import com.linkednest.ui.components.MessageBubbleController;
 import javafx.application.Platform;

@@ -1,8 +1,8 @@
 package com.linkednest.ui.controller.base;
 
 import com.linkednest.model.AppState;
-import com.linkednest.model.CallParticipant;
-import com.linkednest.model.IDiable;
+import com.linkednest.model.idables.CallParticipant;
+import com.linkednest.model.idables.IDiable;
 import com.linkednest.service.VoiceService;
 import com.linkednest.model.ChatSession;
 import com.linkednest.ui.components.ParticipantTileController;
@@ -14,7 +14,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import org.json.JSONArray;
 
