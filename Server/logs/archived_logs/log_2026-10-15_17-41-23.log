@@ -1,0 +1,148 @@
+2026-10-15 17:41:23,478 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 17:41:23,478 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 17:41:23,577 - INFO - SERVER - Connection Request from client ('127.0.0.1', 55363): Validating...
+2026-10-15 17:41:23,691 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 55363).
+2026-10-15 17:41:23,691 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 55363)
+2026-10-15 17:41:23,691 - INFO - SERVER - Client ('127.0.0.1', 55363) was accepted.
+2026-10-15 17:41:27,164 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 17:41:27,165 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 17:41:27,168 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 17:41:27,770 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+500
+[]
+2026-10-15 17:41:27,772 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-15 17:41:28,459 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+510
+["1"]
+2026-10-15 17:41:28,460 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-15 17:41:30,122 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+500
+[]
+2026-10-15 17:41:30,122 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-15 17:41:32,239 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+200
+[]
+2026-10-15 17:41:32,240 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 17:41:32,775 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 17:41:32,776 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:41:32,777 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:41:32,785 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[{"chatId": "xQ^fwXQrV%", "id": 1, "text": "hello", "sentAt": "2026-10-15T14:08:36Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 2, "text": "123", "sentAt": "2026-10-15T14:11:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 3, "text": "1", "sentAt": "2026-10-15T14:12:14Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 4, "text": "1", "sentAt": "2026-10-15T14:14:44Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 5, "text": "1", "sentAt": "2026-10-15T14:14:51Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 6, "text": "23", "sentAt": "2026-10-15T14:15:02Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 7, "text": "123", "sentAt": "2026-10-15T14:15:04Z", "sentBy": "gIfQ#ogaee", "senderName": "2"}, {"chatId": "xQ^fwXQrV%", "id": 8, "text": "123", "sentAt": "2026-10-15T14:16:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 9, "text": "3", "sentAt": "2026-10-15T14:19:21Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 10, "text": "123", "sentAt": "2026-10-15T14:19:31Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 11, "text": "1", "sentAt": "2026-10-15T14:19:33Z", "sentBy": "gIfQ#ogaee", "senderName": "2"}, {"chatId": "xQ^fwXQrV%", "id": 12, "text": "1", "sentAt": "2026-10-15T14:28:00Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 13, "text": "123", "sentAt": "2026-10-15T14:28:04Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 14, "text": "3", "sentAt": "2026-10-15T14:28:21Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 15, "text": "nnnnnnnnnnnnnnnnnnnnn", "sentAt": "2026-10-15T14:29:25Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 16, "text": "1", "sentAt": "2026-10-15T14:33:52Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 17, "text": "3", "sentAt": "2026-10-15T14:33:58Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 18, "text": "31231", "sentAt": "2026-10-15T14:34:05Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 17:41:35,439 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",true]
+2026-10-15 17:41:35,445 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:41:38,758 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",false]
+2026-10-15 17:41:38,764 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:41:40,579 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",true]
+2026-10-15 17:41:40,585 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:41:41,406 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",false]
+2026-10-15 17:41:41,412 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:41:43,691 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+900
+[]
+2026-10-15 17:41:43,692 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 55363)
+2026-10-15 17:41:44,270 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",true]
+2026-10-15 17:41:44,274 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:41:58,456 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+302
+["xQ^fwXQrV%",false]
+2026-10-15 17:41:58,462 - INFO - SERVER - Sending back to client ('127.0.0.1', 55363): LNP
+400
+[]
+2026-10-15 17:42:03,692 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 55363):  LNP
+900
+[]
+2026-10-15 17:42:03,692 - INFO - SERVER - Received passive message from client: ('127.0.0.1', 55363)
+2026-10-15 17:42:03,821 - INFO - SERVER - Client ('127.0.0.1', 55363) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-15 17:42:03,821 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 55363)
+2026-10-15 17:42:55,872 - INFO - SERVER - Connection Request from client ('127.0.0.1', 60667): Validating...
+2026-10-15 17:42:56,014 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 60667).
+2026-10-15 17:42:56,014 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 60667)
+2026-10-15 17:42:56,014 - INFO - SERVER - Client ('127.0.0.1', 60667) was accepted.
+2026-10-15 17:42:58,277 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 17:42:58,277 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 17:42:58,277 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 17:42:59,083 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+200
+[]
+2026-10-15 17:42:59,084 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 17:42:59,631 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 17:42:59,632 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:42:59,634 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:42:59,644 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+[{"chatId": "xQ^fwXQrV%", "id": 1, "text": "hello", "sentAt": "2026-10-15T14:08:36Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 2, "text": "123", "sentAt": "2026-10-15T14:11:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 3, "text": "1", "sentAt": "2026-10-15T14:12:14Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 4, "text": "1", "sentAt": "2026-10-15T14:14:44Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 5, "text": "1", "sentAt": "2026-10-15T14:14:51Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 6, "text": "23", "sentAt": "2026-10-15T14:15:02Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 7, "text": "123", "sentAt": "2026-10-15T14:15:04Z", "sentBy": "gIfQ#ogaee", "senderName": "2"}, {"chatId": "xQ^fwXQrV%", "id": 8, "text": "123", "sentAt": "2026-10-15T14:16:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 9, "text": "3", "sentAt": "2026-10-15T14:19:21Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 10, "text": "123", "sentAt": "2026-10-15T14:19:31Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 11, "text": "1", "sentAt": "2026-10-15T14:19:33Z", "sentBy": "gIfQ#ogaee", "senderName": "2"}, {"chatId": "xQ^fwXQrV%", "id": 12, "text": "1", "sentAt": "2026-10-15T14:28:00Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 13, "text": "123", "sentAt": "2026-10-15T14:28:04Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 14, "text": "3", "sentAt": "2026-10-15T14:28:21Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 15, "text": "nnnnnnnnnnnnnnnnnnnnn", "sentAt": "2026-10-15T14:29:25Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 16, "text": "1", "sentAt": "2026-10-15T14:33:52Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 17, "text": "3", "sentAt": "2026-10-15T14:33:58Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 18, "text": "31231", "sentAt": "2026-10-15T14:34:05Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 17:43:01,233 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+302
+["xQ^fwXQrV%",true]
+2026-10-15 17:43:01,237 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+[]
+2026-10-15 17:43:02,241 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60667):  LNP
+302
+["xQ^fwXQrV%",false]
+2026-10-15 17:43:02,245 - INFO - SERVER - Sending back to client ('127.0.0.1', 60667): LNP
+400
+[]
+2026-10-15 17:43:05,544 - INFO - SERVER - Client ('127.0.0.1', 60667) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-15 17:43:05,544 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 60667)

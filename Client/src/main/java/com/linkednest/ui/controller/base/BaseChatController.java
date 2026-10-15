@@ -50,6 +50,7 @@ public class BaseChatController extends BaseController {
     }
 
     protected void loadMessages() {
+        updateMuteButton();
         if (currentChatSession.getChatID() == null) {
             renderMessages(List.of());
             return;
@@ -116,15 +117,6 @@ public class BaseChatController extends BaseController {
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to send message."));
         }
-    }
-
-    protected void refreshMuteState() {
-        String id = currentChatSession.getChatID();
-        if (id == null) { muteButton.setDisable(true); return; }
-        try {
-            IncomingMessages.setMuted(id, messageService.fetchMuted(id)); // your call: action -> handle_get_muted
-        } catch (Exception ignored) { }
-        updateMuteButton();
     }
 
     protected void updateMuteButton() {

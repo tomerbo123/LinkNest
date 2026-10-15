@@ -27,6 +27,7 @@ class ClientHandlers:
             "299": self.handle_get_conversation_id,
             "300": self.handle_fetch_chats,
             "301": self.handle_sending_message,
+            "302": self.handle_set_muted,
             "500": self.handle_fetch_groups,
             "501": self.handle_creating_group,
             "502": self.handle_joining_group,
@@ -186,7 +187,7 @@ class ClientHandlers:
                 continue
             push = ServerUtils.construct_passive_message(Constants.C_P_TEXT, saved)
             ServerUtils.send_passive_message(self.cryptos, self.connected_users, push, user_id)
-            
+
         return Constants.ACTION_ALLOWED + json.dumps([saved])
 
     """
@@ -272,8 +273,6 @@ class ClientHandlers:
         if not chats.set_muted(chat_identifier, my_id, muted):
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([])
-
-
 
     def handle_disconnection(self):
         pass

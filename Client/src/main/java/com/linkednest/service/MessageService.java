@@ -42,11 +42,14 @@ public class MessageService implements IService{
     }
 
     public void setMuted(String conv_id, boolean muted) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(conv_id);
+        args.put(muted);
 
-    }
+        String payload = buildLnpMessage(302, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
 
-    public boolean fetchMuted(String conv_id) throws Exception {
-        return false;
+        String responseString = ClientSocket.sendReceive(requestBytes);
     }
 
     public int sendMessage(String conv_id, String text) throws Exception {
