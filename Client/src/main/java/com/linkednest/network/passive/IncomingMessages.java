@@ -1,4 +1,4 @@
-package com.linkednest.network;
+package com.linkednest.network.passive;
 
 import com.linkednest.model.Message;
 import javafx.collections.FXCollections;
@@ -8,22 +8,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-/**
- * Routes messages pushed by the server to whoever should see them.
- *
- * - If the chat the message belongs to is the one currently open, the open
- *   chat's listener gets it (and appends a bubble).
- * - Otherwise the chat's unread count goes up. unreadCounts() is an
- *   ObservableMap so friend/channel rows can bind a badge to it.
- *
- * Everything here must be called on the JavaFX thread (the network
- * handler wraps its call to deliver(...) in Platform.runLater).
- */
+import java.util.HashSet;
+import java.util.Set;
+
+
 public final class IncomingMessages {
 
     private static String activeChatId;
     private static Consumer<List<Message>> activeListener;
     private static final ObservableMap<String, Integer> unread = FXCollections.observableHashMap();
+    private static final Set<String> muted = new HashSet<>();
 
     private IncomingMessages() {
     }
@@ -38,25 +32,42 @@ public final class IncomingMessages {
     /** Only clears if this listener is still the active one, so a late call can't wipe a newer screen. */
     public static void clearActive(Consumer<List<Message>> listener) {
         if (activeListener == listener) {
-            activeChatId = null;
-            activeListener = null;
+            clearActive();
         }
     }
 
-    public static void deliver(String chatId, List<Message> messages) {
+    /** Call from central navigation so leaving a chat any way at all stops live-appending. */
+    public static void clearActive() {
+        activeChatId = null;
+        activeListener = null;
+    }
+
+    /**
+     * @return true if the messages were shown in the currently open chat,
+     *         false if they were counted as unread instead.
+     */
+    public static boolean deliver(String chatId, List<Message> messages) {
         if (activeListener != null && Objects.equals(activeChatId, chatId)) {
             activeListener.accept(messages);
-        } else {
-            unread.merge(chatId, messages.size(), Integer::sum);
+            return true;
         }
+        unread.merge(chatId, messages.size(), Integer::sum);
+        return false;
     }
 
     public static ObservableMap<String, Integer> unreadCounts() {
         return unread;
     }
 
-    public static void clearActive() {
-        activeChatId = null;
-        activeListener = null;
+    public static boolean isMuted(String chatId) {
+        return muted.contains(chatId);
+    }
+
+    public static void setMuted(String chatId, boolean value) {
+        if (value) {
+            muted.add(chatId);
+        } else {
+            muted.remove(chatId);
+        }
     }
 }

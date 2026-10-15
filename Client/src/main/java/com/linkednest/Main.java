@@ -1,6 +1,8 @@
 package com.linkednest;
 
 import com.linkednest.network.ClientSocket;
+import com.linkednest.network.passive.PassiveMessages;
+import com.linkednest.network.passive.handlers.TextMessageHandler;
 import com.linkednest.utils.security.Cryptography;
 import com.linkednest.ui.navigation.SceneManager;
 import javafx.application.Application;
@@ -15,6 +17,8 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
         // Start the server connection in the background
         connectToServer();
+
+        PassiveMessages.register(new TextMessageHandler());
 
         SceneManager.setStage(stage);
         stage.setTitle("LinkedNest");

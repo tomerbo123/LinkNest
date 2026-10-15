@@ -20,6 +20,7 @@ public class GroupTextChatController extends BaseChatController {
 
     @FXML
     private void handleBackClicked() {
+        stopListening();
         navigateTo("/com/linkednest/groups/GroupView.fxml");
     }
 }

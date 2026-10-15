@@ -35,6 +35,7 @@ def setup_table():
             CREATE TABLE IF NOT EXISTS conversation_participants (
                 conversation_id TEXT NOT NULL,
                 user_id         TEXT NOT NULL,
+                muted           INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (conversation_id, user_id)
             )
         """)
@@ -67,7 +68,36 @@ def save_message(sender_id, conversation_id, text):
         message_id = cur.lastrowid
     return {"chatId" : conversation_id, "id": message_id, "text": text, "sentAt": sent_at, "sentBy": sender_id, "senderName" : users.get_username_by_id(sender_id)}
 
+def get_chat_recipients(chat_id):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        rows = cur.execute(
+            "SELECT user_id, muted FROM conversation_participants WHERE conversation_id = ?",
+            (chat_id,)
+        ).fetchall()
+        return [(str(r["user_id"]), bool(r["muted"])) for r in rows]
 
+
+def is_muted(chat_id, user_id):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        row = cur.execute(
+            "SELECT muted FROM conversation_participants WHERE conversation_id = ? AND user_id = ?",
+            (chat_id, str(user_id))
+        ).fetchone()
+        return bool(row["muted"]) if row else False
+
+
+def set_muted(chat_id, user_id, muted):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "UPDATE conversation_participants SET muted = ? WHERE conversation_id = ? AND user_id = ?",
+            (1 if muted else 0, chat_id, str(user_id))
+        )
+        conn.commit()
+        return cur.rowcount > 0
+    
 def get_messages(my_id, chat_identifier, before_id, limit=50):
     query = "SELECT * FROM messages WHERE conversation_id = ?"
     args = [chat_identifier]
@@ -98,7 +128,7 @@ def get_or_create_dm(my_id, f_id):
     
     with get_db_connection() as conn:
         cur = conn.cursor()
-        
+
         cur.execute("""
             SELECT cp1.conversation_id 
             FROM conversation_participants cp1
@@ -107,7 +137,7 @@ def get_or_create_dm(my_id, f_id):
             GROUP BY cp1.conversation_id
             HAVING (SELECT COUNT(*) FROM conversation_participants WHERE conversation_id = cp1.conversation_id) = 2
         """, (my_id, f_id))
-        
+
         row = cur.fetchone()
         
         if row:

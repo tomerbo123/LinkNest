@@ -25,6 +25,7 @@ public class DMController extends BaseChatController {
 
     @FXML
     private void handleBackClicked() {
+        stopListening();
         navigateTo("/com/linkednest/friends/FriendsView.fxml");
     }
 }

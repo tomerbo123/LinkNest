@@ -171,21 +171,22 @@ class ClientHandlers:
         messages = chats.get_messages(my_id, chat_identifier, before_id)
         return Constants.ACTION_ALLOWED + json.dumps(messages)
 
-    def handle_sending_message(self, splitted : list, client : socket.socket):
+    def handle_sending_message(self, splitted: list, client: socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
         chat_identifier, text = message[0], message[1].strip()
-
+    
         if not text or len(text) > 2000:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
-        
+    
         saved = chats.save_message(my_id, chat_identifier, text)
-        to_who = chats.get_chat_participants(chat_identifier)
-        
-        sending = ServerUtils.construct_passive_message(Constants.C_P_TEXT, saved)
-
-        ServerUtils.send_passive_message_to_all(self.cryptos, self.connected_users, sending, to_who)
-
+    
+        for user_id, muted in chats.get_chat_recipients(chat_identifier):
+            if user_id == str(my_id) or muted:
+                continue
+            push = ServerUtils.construct_passive_message(Constants.C_P_TEXT, saved)
+            ServerUtils.send_passive_message(self.cryptos, self.connected_users, push, user_id)
+            
         return Constants.ACTION_ALLOWED + json.dumps([saved])
 
     """
@@ -256,6 +257,22 @@ class ClientHandlers:
     def handle_exit_group(self, splitted : list, client : socket.socket):
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
+
+
+
+    """
+        -------------- handling muting --------------
+    """
+    def handle_set_muted(self, splitted: list, client: socket.socket):
+        my_id = self.connected_users.get(client)
+        chat_identifier, muted = json.loads(splitted[2])
+ 
+        if not isinstance(muted, bool):
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        if not chats.set_muted(chat_identifier, my_id, muted):
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        return Constants.ACTION_ALLOWED + json.dumps([])
+
 
 
     def handle_disconnection(self):

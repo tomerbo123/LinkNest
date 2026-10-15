@@ -52,4 +52,24 @@ public class ClientUtils {
         }
         return ""; // Indicates a protocol error
     }
+
+    public static int parsePassiveSubCode(String message) {
+        if (message == null) {
+            return -1;
+        }
+        try {
+            String[] parts = message.split("\n", 4);   // LNP, 402, subCode, json
+            if (parts.length >= 4 && parts[0].trim().equals("LNP")) {
+                return Integer.parseInt(parts[2].trim());
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to parse passive message: " + e.getMessage());
+        }
+        return -1; // protocol error
+    }
+
+    public static JSONArray parsePassiveData(String message) {
+        String[] parts = message.split("\n", 4);
+        return new JSONArray(parts[3]);
+    }
 }

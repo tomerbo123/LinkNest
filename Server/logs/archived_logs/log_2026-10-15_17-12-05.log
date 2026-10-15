@@ -1,0 +1,48 @@
+2026-10-15 17:12:05,999 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 17:12:06,000 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 17:12:06,690 - INFO - SERVER - Connection Request from client ('127.0.0.1', 58904): Validating...
+2026-10-15 17:12:07,034 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 58904).
+2026-10-15 17:12:07,066 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 58904)
+2026-10-15 17:12:07,068 - INFO - SERVER - Client ('127.0.0.1', 58904) was accepted.
+2026-10-15 17:12:09,648 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 17:12:09,649 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 17:12:09,651 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 17:12:10,249 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+500
+[]
+2026-10-15 17:12:10,251 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-15 17:12:11,660 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+200
+[]
+2026-10-15 17:12:11,661 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 17:12:12,362 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 17:12:12,362 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:12:12,364 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:12:12,366 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): LNP
+400
+[{"chatId": "xQ^fwXQrV%", "id": 1, "text": "hello", "sentAt": "2026-10-15T14:08:36Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 2, "text": "123", "sentAt": "2026-10-15T14:11:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 17:12:14,467 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 58904):  LNP
+301
+["xQ^fwXQrV%","1"]
+2026-10-15 17:12:14,473 - INFO - SERVER - Sending back to client ('127.0.0.1', 58904): None
+2026-10-15 17:12:14,474 - INFO - SERVER - Client ('127.0.0.1', 58904) disconnected during communication: 'NoneType' object has no attribute 'encode', Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 109, in handle_client
+    encrypted = message.encode()
+                ^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+
+2026-10-15 17:12:14,474 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 58904)

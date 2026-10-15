@@ -1,14 +1,12 @@
 package com.linkednest.network;
 
+import com.linkednest.network.passive.PassiveMessages;
 import com.linkednest.utils.security.Cryptography;
 import org.json.JSONArray;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.net.Socket;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
 
 import static com.linkednest.network.ClientUtils.*;
 
@@ -111,8 +109,17 @@ public class ClientSocket {
                     int code = parseLnpResponseCode(message);
 
                     if (code == PASSIVE_CODE) {
-                        System.out.println("[LISTENER] Routing to Passive Handler.");
-                        PassiveMessageHandler.handle(code, message);
+                        try {
+                            int subCode = parsePassiveSubCode(message);
+                            if (subCode == -1) {
+                                System.err.println("[LISTENER] Malformed passive message, ignoring.");
+                            } else {
+                                PassiveMessages.dispatch(subCode, parsePassiveData(message));
+                            }
+                        } catch (Exception e) {
+                            System.err.println("[LISTENER] Bad passive message: " + e.getMessage());
+                            e.printStackTrace();
+                        }
                     } else {
                         System.out.println("[LISTENER] Normal response. Waking up UI thread.");
                         synchronized (lock) {

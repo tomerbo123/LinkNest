@@ -377,3 +377,14 @@
     -fx-background-radius: 10;
     -fx-padding: 1 7 1 7;
 }
+
+.toast {
+    -fx-background-color: rgba(17, 34, 64, 0.96);
+    -fx-background-radius: 12;
+    -fx-border-color: #3a7bd5;
+    -fx-border-radius: 12;
+    -fx-padding: 10 14 10 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0.2, 0, 6);
+}
+.toast-title { -fx-text-fill: #64b5f6; -fx-font-weight: bold; -fx-font-size: 12px; }
+.toast-body  { -fx-text-fill: #e8eef7; -fx-font-size: 13px; }

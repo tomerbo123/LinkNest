@@ -29,19 +29,19 @@ class Constants:
 class ServerUtils:
 
     @staticmethod
-    def send_passive_message_to_all(cryptos, connected_users, message: str, to_who: list) -> None:
-        for constructed in to_who:
-            identifier = constructed.split()[0]
-            
-            if identifier in connected_users.get_all():
-                soc = connected_users.find(identifier)
-                
-                if soc:
-                    crypto : CryptoHandler= cryptos.get(soc)
-                    try:
-                        soc.send(crypto.encrypt_with_symmetric_key(message.encode()))
-                    except (OSError, BrokenPipeError, ConnectionResetError):
-                        pass
+    def send_passive_message(cryptos, connected_users, message: str, user_id: str) -> None:
+        if user_id not in connected_users.get_all():
+            return
+        soc = connected_users.find(user_id)
+        if not soc:
+            return
+        crypto : CryptoHandler = cryptos.get(soc)
+        if not crypto:
+            return
+        try:
+            soc.send(crypto.encrypt_with_symmetric_key(message.encode()))
+        except Exception:
+            pass
 
     @staticmethod
     def construct_passive_message(code : int, data):

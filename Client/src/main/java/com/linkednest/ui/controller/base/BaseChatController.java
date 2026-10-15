@@ -2,17 +2,14 @@ package com.linkednest.ui.controller.base;
 
 import com.linkednest.model.*;
 import com.linkednest.model.idables.IDiable;
-import com.linkednest.network.IncomingMessages;
+import com.linkednest.network.passive.IncomingMessages;
 import com.linkednest.service.MessageService;
 import com.linkednest.ui.components.MessageBubbleController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import org.json.JSONArray;
 
@@ -26,6 +23,7 @@ public class BaseChatController extends BaseController {
     @FXML protected ScrollPane messagesScroll;
     @FXML protected VBox messagesContainer;
     @FXML protected TextField messageField;
+    @FXML protected Button muteButton;
 
     protected final MessageService messageService = new MessageService();
     protected int currentBeforeID = -1;
@@ -120,9 +118,30 @@ public class BaseChatController extends BaseController {
         }
     }
 
+    protected void refreshMuteState() {
+        String id = currentChatSession.getChatID();
+        if (id == null) { muteButton.setDisable(true); return; }
+        try {
+            IncomingMessages.setMuted(id, messageService.fetchMuted(id)); // your call: action -> handle_get_muted
+        } catch (Exception ignored) { }
+        updateMuteButton();
+    }
+
+    protected void updateMuteButton() {
+        boolean muted = IncomingMessages.isMuted(currentChatSession.getChatID());
+        muteButton.setText(muted ? "🔕" : "🔔");
+    }
+
     @FXML
-    private void handleBackClicked() {
-        stopListening();
-        navigateTo("/com/linkednest/friends/FriendsView.fxml");
+    protected void handleMuteClicked() {
+        String id = currentChatSession.getChatID();
+        boolean newState = !IncomingMessages.isMuted(id);
+        try {
+            messageService.setMuted(id, newState);       // your call: action -> handle_set_muted, args [id, newState]
+            IncomingMessages.setMuted(id, newState);
+            updateMuteButton();
+        } catch (Exception e) {
+            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to change mute."));
+        }
     }
 }

@@ -41,6 +41,14 @@ public class MessageService implements IService{
         return new JSONArray(parseLnpResponseData(responseString));
     }
 
+    public void setMuted(String conv_id, boolean muted) throws Exception {
+
+    }
+
+    public boolean fetchMuted(String conv_id) throws Exception {
+        return false;
+    }
+
     public int sendMessage(String conv_id, String text) throws Exception {
         JSONArray args = new JSONArray();
         args.put(conv_id);

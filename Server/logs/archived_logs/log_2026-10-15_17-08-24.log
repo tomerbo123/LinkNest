@@ -1,0 +1,63 @@
+2026-10-15 17:08:24,703 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 17:08:24,703 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 17:08:26,317 - INFO - SERVER - Connection Request from client ('127.0.0.1', 53325): Validating...
+2026-10-15 17:08:26,429 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 53325).
+2026-10-15 17:08:26,430 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 53325)
+2026-10-15 17:08:26,430 - INFO - SERVER - Client ('127.0.0.1', 53325) was accepted.
+2026-10-15 17:08:29,281 - INFO - SERVER - Connection Request from client ('127.0.0.1', 53329): Validating...
+2026-10-15 17:08:29,396 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 53329).
+2026-10-15 17:08:29,399 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 53329)
+2026-10-15 17:08:29,399 - INFO - SERVER - Client ('127.0.0.1', 53329) was accepted.
+2026-10-15 17:08:31,087 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53325):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 17:08:31,089 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 17:08:31,089 - INFO - SERVER - Sending back to client ('127.0.0.1', 53325): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 17:08:32,517 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53329):  LNP
+101
+["2","c81e728d9d4c2f636f067f89cc14862c"]
+2026-10-15 17:08:32,518 - INFO - USERS-D - Email '2' logged in successfully.
+2026-10-15 17:08:32,518 - INFO - SERVER - Sending back to client ('127.0.0.1', 53329): LNP
+400
+["2", "gIfQ#ogaee", "2"]
+2026-10-15 17:08:33,042 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53325):  LNP
+200
+[]
+2026-10-15 17:08:33,042 - INFO - SERVER - Sending back to client ('127.0.0.1', 53325): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 17:08:33,745 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53325):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 17:08:33,751 - INFO - SERVER - Sending back to client ('127.0.0.1', 53325): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:08:33,752 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53325):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:08:33,754 - INFO - SERVER - Sending back to client ('127.0.0.1', 53325): LNP
+400
+[]
+2026-10-15 17:08:36,671 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 53325):  LNP
+301
+["xQ^fwXQrV%","hello"]
+2026-10-15 17:08:36,680 - INFO - SERVER - Client ('127.0.0.1', 53325) disconnected during communication: no such column: chat_id, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 106, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 184, in handle_sending_message
+    for user_id, muted in chats.get_chat_recipients(chat_identifier):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\database\chats.py", line 74, in get_chat_recipients
+    rows = cur.execute(
+           ^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: chat_id
+
+2026-10-15 17:08:41,356 - INFO - SERVER - Client ('127.0.0.1', 53329) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+

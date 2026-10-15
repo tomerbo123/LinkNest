@@ -1,0 +1,78 @@
+2026-10-15 17:10:57,104 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 17:10:57,105 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 17:10:58,450 - INFO - SERVER - Connection Request from client ('127.0.0.1', 57775): Validating...
+2026-10-15 17:10:58,627 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 57775).
+2026-10-15 17:10:58,636 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 57775)
+2026-10-15 17:10:58,637 - INFO - SERVER - Client ('127.0.0.1', 57775) was accepted.
+2026-10-15 17:11:00,784 - INFO - SERVER - Connection Request from client ('127.0.0.1', 57779): Validating...
+2026-10-15 17:11:00,915 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 57779).
+2026-10-15 17:11:00,916 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 57779)
+2026-10-15 17:11:00,917 - INFO - SERVER - Client ('127.0.0.1', 57779) was accepted.
+2026-10-15 17:11:02,855 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57775):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 17:11:02,856 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 17:11:02,856 - INFO - SERVER - Sending back to client ('127.0.0.1', 57775): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 17:11:05,155 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57779):  LNP
+101
+["2","c81e728d9d4c2f636f067f89cc14862c"]
+2026-10-15 17:11:05,156 - INFO - USERS-D - Email '2' logged in successfully.
+2026-10-15 17:11:05,157 - INFO - SERVER - Sending back to client ('127.0.0.1', 57779): LNP
+400
+["2", "gIfQ#ogaee", "2"]
+2026-10-15 17:11:05,780 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57779):  LNP
+200
+[]
+2026-10-15 17:11:05,781 - INFO - SERVER - Sending back to client ('127.0.0.1', 57779): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "1"}]
+2026-10-15 17:11:06,232 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57775):  LNP
+200
+[]
+2026-10-15 17:11:06,233 - INFO - SERVER - Sending back to client ('127.0.0.1', 57775): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 17:11:06,647 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57775):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 17:11:06,648 - INFO - SERVER - Sending back to client ('127.0.0.1', 57775): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:11:06,649 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57775):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:11:06,650 - INFO - SERVER - Sending back to client ('127.0.0.1', 57775): LNP
+400
+[{"chatId": "xQ^fwXQrV%", "id": 1, "text": "hello", "sentAt": "2026-10-15T14:08:36Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 17:11:08,324 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57775):  LNP
+301
+["xQ^fwXQrV%","123"]
+2026-10-15 17:11:08,332 - INFO - SERVER - Sending back to client ('127.0.0.1', 57775): None
+2026-10-15 17:11:08,333 - INFO - SERVER - Client ('127.0.0.1', 57775) disconnected during communication: 'NoneType' object has no attribute 'encode', Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 109, in handle_client
+    encrypted = message.encode()
+                ^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'encode'
+
+2026-10-15 17:11:08,334 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 57775)
+2026-10-15 17:11:14,156 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57779):  LNP
+299
+["A@T!DpuwDR"]
+2026-10-15 17:11:14,157 - INFO - SERVER - Sending back to client ('127.0.0.1', 57779): LNP
+400
+["xQ^fwXQrV%"]
+2026-10-15 17:11:14,158 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 57779):  LNP
+300
+["xQ^fwXQrV%",-1]
+2026-10-15 17:11:14,159 - INFO - SERVER - Sending back to client ('127.0.0.1', 57779): LNP
+400
+[{"chatId": "xQ^fwXQrV%", "id": 1, "text": "hello", "sentAt": "2026-10-15T14:08:36Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"chatId": "xQ^fwXQrV%", "id": 2, "text": "123", "sentAt": "2026-10-15T14:11:08Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 17:11:20,096 - INFO - SERVER - Client ('127.0.0.1', 57779) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-15 17:11:20,098 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 57779)
