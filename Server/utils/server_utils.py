@@ -1,9 +1,9 @@
 import json
 from threading import Lock
 import socket
-from utils.Cryptos import Cryptos
-from utils.ConnectedUsers import ConnectedUsers
 from database import users
+from utils.DataSaver import DataSaver
+from my_cryptography.cryptography import CryptoHandler
 
 class Constants:
     BASE_PROTOCOL = "LNP"
@@ -29,7 +29,7 @@ class Constants:
 class ServerUtils:
 
     @staticmethod
-    def send_passive_message_to_all(client : socket.socket, cryptos : Cryptos, connected_users : ConnectedUsers, message : str, to_who : list) -> None:
+    def send_passive_message_to_all(client : socket.socket, cryptos : DataSaver[socket.socket, CryptoHandler], connected_users : DataSaver[socket.socket, str], message : str, to_who : list) -> None:
         for constructed in to_who:
             identifier = constructed.split()[0]
             if identifier in connected_users.get_all():
