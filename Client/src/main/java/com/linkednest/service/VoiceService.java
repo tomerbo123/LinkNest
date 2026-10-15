@@ -22,7 +22,7 @@ import java.util.List;
  * Expected participant JSON shape:
  *   { "id": "...", "name": "...", "cameraOn": true | false }
  */
-public class VoiceService {
+public class VoiceService implements IService {
 
     public JSONArray fetchParticipants(String channelId) throws Exception {
         // TODO: real call — who is currently connected to this voice channel

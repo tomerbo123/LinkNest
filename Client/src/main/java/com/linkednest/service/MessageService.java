@@ -13,7 +13,7 @@ import java.util.List;
 
 import static com.linkednest.network.ClientUtils.*;
 
-public class MessageService {
+public class MessageService implements IService{
 
     public String fetchConversationId(String friendId) throws Exception {
         JSONArray args = new JSONArray();

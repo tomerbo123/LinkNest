@@ -12,7 +12,7 @@ import java.util.List;
 
 import static com.linkednest.network.ClientUtils.*;
 
-public class GroupService {
+public class GroupService implements IService {
 
     private JSONArray data;
 

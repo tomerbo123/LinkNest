@@ -13,7 +13,7 @@ import static com.linkednest.network.ClientUtils.*;
 /**
  * Friend service will handle the communication against the server in all areas including a friend.
  */
-public class FriendService {
+public class FriendService implements IService{
 
     /**
      * fetch the friends list.
