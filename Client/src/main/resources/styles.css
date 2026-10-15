@@ -368,3 +368,12 @@
     -fx-font-size: 11px;
     -fx-font-weight: 600;
 }
+
+.unread-badge {
+    -fx-background-color: #e57373;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 1 7 1 7;
+}

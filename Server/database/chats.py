@@ -65,7 +65,7 @@ def save_message(sender_id, conversation_id, text):
         )
         conn.commit()
         message_id = cur.lastrowid
-    return {"id": message_id, "text": text, "sentAt": sent_at, "sentBy": sender_id, "senderName" : users.get_username_by_id(sender_id)}
+    return {"chatId" : conversation_id, "id": message_id, "text": text, "sentAt": sent_at, "sentBy": sender_id, "senderName" : users.get_username_by_id(sender_id)}
 
 
 def get_messages(my_id, chat_identifier, before_id, limit=50):
@@ -83,6 +83,7 @@ def get_messages(my_id, chat_identifier, before_id, limit=50):
 
     return [
         {
+            "chatId" : chat_identifier,
             "id": r["id"],
             "text": r["text"],
             "sentAt": r["sent_at"],

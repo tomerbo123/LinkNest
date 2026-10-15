@@ -89,7 +89,7 @@ public class AddFriendController extends BaseController {
 
     private void handleAcceptRequest(Friend requester) {
         try{
-            int ans = friendService.acceptFriendRequest(requester.getId());
+            int ans = friendService.acceptFriendRequest(requester.getID());
             if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
                 System.out.println("Failed to accept friend request");
             }
@@ -101,7 +101,7 @@ public class AddFriendController extends BaseController {
 
     private void handleDeclineRequest(Friend requester) {
         try{
-            int ans = friendService.declineFriendRequest(requester.getId());
+            int ans = friendService.declineFriendRequest(requester.getID());
             if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
                 System.out.println("Failed to decline friend request");
             }

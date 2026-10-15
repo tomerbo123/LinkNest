@@ -29,15 +29,21 @@ class Constants:
 class ServerUtils:
 
     @staticmethod
-    def send_passive_message_to_all(client : socket.socket, cryptos : DataSaver[socket.socket, CryptoHandler], connected_users : DataSaver[socket.socket, str], message : str, to_who : list) -> None:
+    def send_passive_message_to_all(cryptos, connected_users, message: str, to_who: list) -> None:
         for constructed in to_who:
             identifier = constructed.split()[0]
+            
             if identifier in connected_users.get_all():
                 soc = connected_users.find(identifier)
-                crypto = cryptos.get(soc)
-                soc.send(crypto.encrypt(message.encode()))
+                
+                if soc:
+                    crypto : CryptoHandler= cryptos.get(soc)
+                    try:
+                        soc.send(crypto.encrypt_with_symmetric_key(message.encode()))
+                    except (OSError, BrokenPipeError, ConnectionResetError):
+                        pass
 
     @staticmethod
     def construct_passive_message(code : int, data):
-        message = Constants.PASSIVE_MESSAGE + code + "\n" + json.dumps([data])
+        return Constants.PASSIVE_MESSAGE + code + "\n" + json.dumps([data])
 

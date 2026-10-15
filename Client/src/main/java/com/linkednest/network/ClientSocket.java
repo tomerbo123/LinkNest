@@ -25,7 +25,7 @@ public class ClientSocket {
     public static String lastReceivedMessage;
     public static final Object lock = new Object();
 
-    private static final Set<Integer> PASSIVE_CODES = new HashSet<>(Arrays.asList(0, 1));
+    private static final int PASSIVE_CODE = 402;
 
     public static void connect(String serverAddress, int serverPort) {
         try {
@@ -110,7 +110,7 @@ public class ClientSocket {
 
                     int code = parseLnpResponseCode(message);
 
-                    if (PASSIVE_CODES.contains(code)) {
+                    if (code == PASSIVE_CODE) {
                         System.out.println("[LISTENER] Routing to Passive Handler.");
                         PassiveMessageHandler.handle(code, message);
                     } else {

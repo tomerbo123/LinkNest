@@ -13,7 +13,7 @@ public class ParticipantTileController {
     @FXML private Label nameLabel;
 
     public void setParticipant(CallParticipant participant) {
-        nameLabel.setText(participant.getUsername());
+        nameLabel.setText(participant.getName());
         setCameraOn(participant.isCameraOn());
     }
 

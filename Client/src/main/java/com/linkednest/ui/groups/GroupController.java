@@ -57,7 +57,7 @@ public class GroupController extends BaseController {
 
     private void refreshGroupData() {
         try {
-            groupService.fetchGroupData(group.getId());
+            groupService.fetchGroupData(group.getID());
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load group data."));
             return;
@@ -68,7 +68,7 @@ public class GroupController extends BaseController {
 
     private void loadParticipants() {
         try {
-            JSONArray json = groupService.fetchParticipants(group.getId());
+            JSONArray json = groupService.fetchParticipants(group.getID());
             renderParticipants(GroupService.parseParticipants(json));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load participants."));
@@ -92,8 +92,8 @@ public class GroupController extends BaseController {
     }
 
     private HBox buildParticipantRow(Friend participant) {
-        boolean participantOwner = Objects.equals(participant.getId(), group.getOwnerId());
-        boolean participantMe = Objects.equals(participant.getId(), User.id);
+        boolean participantOwner = Objects.equals(participant.getID(), group.getOwnerId());
+        boolean participantMe = Objects.equals(participant.getID(), User.id);
 
         Label nameLabel = new Label((participantOwner ? "👑 " : "") + participant.getName());
         nameLabel.getStyleClass().add("friend-name");
@@ -119,7 +119,7 @@ public class GroupController extends BaseController {
 
     private void handleKick(Friend participant) {
         try {
-            groupService.kickParticipant(group.getId(), participant.getId());
+            groupService.kickParticipant(group.getID(), participant.getID());
             refreshGroupData();
             loadParticipants();
         } catch (Exception e) {
@@ -135,7 +135,7 @@ public class GroupController extends BaseController {
 
     private void loadChannels() {
         try {
-            JSONArray json = groupService.fetchChannels(group.getId());
+            JSONArray json = groupService.fetchChannels(group.getID());
             renderChannels(GroupService.parseChannels(json));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load channels."));
@@ -201,7 +201,7 @@ public class GroupController extends BaseController {
         }
 
         try {
-            groupService.createChannel(group.getId(), name, voice);
+            groupService.createChannel(group.getID(), name, voice);
             newChannelNameField.clear();
             refreshGroupData();
             loadChannels();

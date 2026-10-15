@@ -178,12 +178,13 @@ class ClientHandlers:
 
         if not text or len(text) > 2000:
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+        
         saved = chats.save_message(my_id, chat_identifier, text)
-
         to_who = chats.get_chat_participants(chat_identifier)
+        
         sending = ServerUtils.construct_passive_message(Constants.C_P_TEXT, saved)
 
-        ServerUtils.send_passive_message_to_all(client, self.cryptos, self.connected_users, sending, to_who)
+        ServerUtils.send_passive_message_to_all(self.cryptos, self.connected_users, sending, to_who)
 
         return Constants.ACTION_ALLOWED + json.dumps([saved])
 

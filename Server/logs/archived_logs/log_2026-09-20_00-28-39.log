@@ -1,4 +1,0 @@
-2026-09-20 00:28:39,497 - INFO - LOGGER - Finished Setting Up Logger
-2026-09-20 00:28:39,499 - INFO - SERVER - Finished setting up server - Server is listening
-2026-09-20 00:29:00,835 - INFO - SERVER - Connection Request from client ('127.0.0.1', 58622): Validating...
-2026-09-20 00:29:07,169 - INFO - SERVER - An error occured while handling client: [WinError 10054] An existing connection was forcibly closed by the remote host

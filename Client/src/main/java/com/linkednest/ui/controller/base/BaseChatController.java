@@ -2,6 +2,7 @@ package com.linkednest.ui.controller.base;
 
 import com.linkednest.model.*;
 import com.linkednest.model.idables.IDiable;
+import com.linkednest.network.IncomingMessages;
 import com.linkednest.service.MessageService;
 import com.linkednest.ui.components.MessageBubbleController;
 import javafx.application.Platform;
@@ -18,6 +19,7 @@ import org.json.JSONArray;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class BaseChatController extends BaseController {
     @FXML protected Label chatNameLabel;
@@ -28,6 +30,26 @@ public class BaseChatController extends BaseController {
     protected final MessageService messageService = new MessageService();
     protected int currentBeforeID = -1;
     protected ChatSession<? extends IDiable> currentChatSession = AppState.getCurrentChat();
+    private final Consumer<List<Message>> incomingListener = this :: appendMessages;
+
+    protected void startListening(String chatId) {
+        IncomingMessages.setActive(chatId, incomingListener);
+    }
+
+    protected void stopListening() {
+        IncomingMessages.clearActive(incomingListener);
+    }
+
+    private void appendMessages(List<Message> messages) {
+        for (Message m : messages) {
+            if (m.isSentByMe()) continue;
+            if (messagesContainer.getChildren().size() == 1
+                    && messagesContainer.getChildren().get(0) instanceof Label) {
+                messagesContainer.getChildren().clear();
+            }
+            messagesContainer.getChildren().add(buildBubble(m));
+        }
+    }
 
     protected void loadMessages() {
         if (currentChatSession.getChatID() == null) {
@@ -43,6 +65,7 @@ public class BaseChatController extends BaseController {
             }
 
             renderMessages(newMessages);
+            startListening(currentChatSession.getChatID());
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load messages."));
         }
@@ -99,6 +122,7 @@ public class BaseChatController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
+        stopListening();
         navigateTo("/com/linkednest/friends/FriendsView.fxml");
     }
 }

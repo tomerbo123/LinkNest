@@ -86,7 +86,7 @@ public class GroupsController extends BaseController {
 
     private void handleExitGroup(Group group) {
         try {
-            groupService.leaveGroup(group.getId());
+            groupService.leaveGroup(group.getID());
             loadGroups();
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to leave the group."));

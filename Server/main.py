@@ -65,7 +65,6 @@ class Server:
         except Exception as e:
             logger.critical(logger_source, error_message(e))
 
-
     def handle_client(self, client : socket.socket, addr : tuple):
         logger.log(logger_source, f"Established Communication with CLIENT {addr}")
 

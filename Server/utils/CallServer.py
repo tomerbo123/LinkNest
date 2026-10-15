@@ -2,7 +2,7 @@ import socket
 import os
 from logs import logger
 from database import calls
-from utils.ConnectedUsers import ConnectedUsers, ConnectedUsersIterator
+from utils.DataSaver import DataSaver, DataSaverIterator
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.backends import default_backend
@@ -30,7 +30,7 @@ KEEPALIVE = 0x08
 class CallServer:
     def __init__(self):
         self.port : int = calls.generate_available_port()
-        self.connected_users = ConnectedUsers[tuple[str : int]]()
+        self.connected_users = DataSaver[tuple[str : int], None]()
 
         self.udp_soc = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.udp_soc.bind(('', self.port))

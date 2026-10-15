@@ -89,7 +89,7 @@ public class FriendsController extends BaseController {
 
     private void handleRemoveFriend(Friend friend) {
         try{
-            int ans = friendService.removeFriend(friend.getId());
+            int ans = friendService.removeFriend(friend.getID());
             if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
                 System.out.println("Failed to remove friend");
             }

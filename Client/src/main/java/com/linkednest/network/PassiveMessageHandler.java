@@ -1,7 +1,11 @@
 package com.linkednest.network;
 
+import com.linkednest.model.Message;
+import com.linkednest.service.MessageService;
 import javafx.application.Platform;
 import org.json.JSONArray;
+
+import java.util.List;
 
 /**
  * A passive ,essage handler to have handling for passive messages.
@@ -27,9 +31,10 @@ public class PassiveMessageHandler {
 
     private static void handleIncomingMessage(JSONArray data) {
 
-        Platform.runLater(() -> {
-            // TODO: Append to chat UI, show notification badge, etc.
-        });
+        String chatId = data.getJSONObject(0).getString("chatId");
+        List<Message> messages = MessageService.parseMessages(data);
+
+        Platform.runLater(() -> IncomingMessages.deliver(chatId, messages));
     }
 
     private static void handleFriendRequest(JSONArray data) {

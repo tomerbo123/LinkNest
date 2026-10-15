@@ -1,0 +1,46 @@
+2026-10-15 12:14:23,139 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 12:14:23,140 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 12:14:29,040 - INFO - SERVER - Connection Request from client ('127.0.0.1', 51980): Validating...
+2026-10-15 12:14:29,159 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 51980).
+2026-10-15 12:14:29,159 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 51980)
+2026-10-15 12:14:29,160 - INFO - SERVER - Client ('127.0.0.1', 51980) was accepted.
+2026-10-15 12:14:32,151 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51980):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-15 12:14:32,152 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-15 12:14:32,153 - INFO - SERVER - Sending back to client ('127.0.0.1', 51980): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-15 12:14:32,969 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51980):  LNP
+200
+[]
+2026-10-15 12:14:32,970 - INFO - SERVER - Sending back to client ('127.0.0.1', 51980): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-15 12:14:33,627 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51980):  LNP
+299
+["gIfQ#ogaee"]
+2026-10-15 12:14:33,628 - INFO - SERVER - Sending back to client ('127.0.0.1', 51980): LNP
+400
+["@TfnCNRlgn"]
+2026-10-15 12:14:33,629 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51980):  LNP
+300
+["@TfnCNRlgn",-1]
+2026-10-15 12:14:33,633 - INFO - SERVER - Sending back to client ('127.0.0.1', 51980): LNP
+400
+[{"id": 1, "text": "123", "sentAt": "2026-09-28T15:04:57Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"id": 2, "text": "123", "sentAt": "2026-09-28T15:05:11Z", "sentBy": "gIfQ#ogaee", "senderName": "2"}, {"id": 3, "text": "1", "sentAt": "2026-09-28T17:11:49Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"id": 5, "text": "1", "sentAt": "2026-10-15T09:08:30Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}, {"id": 6, "text": "23", "sentAt": "2026-10-15T09:12:53Z", "sentBy": "A@T!DpuwDR", "senderName": "1"}]
+2026-10-15 12:14:35,464 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51980):  LNP
+301
+["@TfnCNRlgn","23"]
+2026-10-15 12:14:35,473 - INFO - SERVER - Client ('127.0.0.1', 51980) disconnected during communication: CryptoHandler.encrypt() missing 1 required positional argument: 'recipient_public_key', Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 107, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 187, in handle_sending_message
+    ServerUtils.send_passive_message_to_all(self.cryptos, self.connected_users, sending, to_who)
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\server_utils.py", line 42, in send_passive_message_to_all
+    soc.send(crypto.encrypt(message.encode()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CryptoHandler.encrypt() missing 1 required positional argument: 'recipient_public_key'
+
+2026-10-15 12:14:35,474 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 51980)
