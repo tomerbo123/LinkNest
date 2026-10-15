@@ -16,7 +16,7 @@ public class DMController extends BaseChatController {
         messagesContainer.heightProperty().addListener((obs, oldH, newH) -> messagesScroll.setVvalue(1.0));
 
         try {
-            currentChatSession.setChatID(messageService.fetchConversationId(currentChatSession.getCurrentInstance().getId()));
+            currentChatSession.setChatID(messageService.fetchConversationId(currentChatSession.getCurrentInstance().getID()));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to initialize chat."));
         }

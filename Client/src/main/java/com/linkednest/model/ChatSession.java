@@ -3,17 +3,15 @@ package com.linkednest.model;
 /**
  * Chat session for saving the chat data, which group it is or which dm it is.
  */
-public final class ChatSession<T extends IDiable>{
-    private String chatID;
+public final class ChatSession<T extends IDiable & IChatable>{
     private T currentInstance;
 
-    //chatId is always being set by setChatID after the request from the server is satisfied.
     public ChatSession(T currentChat) {
         this.currentInstance = currentChat;
     }
 
     public String getChatID() {
-        return chatID;
+        return currentInstance.getID();
     }
 
     public T getCurrentInstance() {
@@ -25,6 +23,6 @@ public final class ChatSession<T extends IDiable>{
     }
 
     public void setChatID(String chatID) {
-        this.chatID = chatID;
+        this.currentInstance.setID(chatID);
     }
 }
