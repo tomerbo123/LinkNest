@@ -1,8 +1,6 @@
 package com.linkednest.ui.controller.base;
 
-import com.linkednest.model.User;
-import com.linkednest.model.ChatSession;
-import com.linkednest.model.Message;
+import com.linkednest.model.*;
 import com.linkednest.service.MessageService;
 import com.linkednest.ui.components.MessageBubbleController;
 import javafx.application.Platform;
@@ -28,14 +26,15 @@ public class BaseChatController extends BaseController {
 
     protected final MessageService messageService = new MessageService();
     protected int currentBeforeID = -1;
+    protected ChatSession<? extends IDiable> currentChatSession = AppState.getCurrentChat();
 
     protected void loadMessages() {
-        if (ChatSession.getChatID() == null) {
+        if (currentChatSession.getChatID() == null) {
             renderMessages(List.of());
             return;
         }
         try{
-            JSONArray messagesJson = messageService.fetchMessages(ChatSession.getChatID(), currentBeforeID);
+            JSONArray messagesJson = messageService.fetchMessages(currentChatSession.getChatID(), currentBeforeID);
             List<Message> newMessages = MessageService.parseMessages(messagesJson);
 
             if (!newMessages.isEmpty()) {
@@ -78,12 +77,12 @@ public class BaseChatController extends BaseController {
     @FXML
     private void handleSendClicked() {
         String text = messageField.getText().trim();
-        if (text.isEmpty() || ChatSession.getChatID() == null) {
+        if (text.isEmpty() || currentChatSession.getChatID() == null) {
             return;
         }
 
         try{
-            messageService.sendMessage(ChatSession.getChatID(), text);
+            messageService.sendMessage(currentChatSession.getChatID(), text);
             messageField.clear();
             if (messagesContainer.getChildren().size() == 1
                     && messagesContainer.getChildren().get(0) instanceof Label) {

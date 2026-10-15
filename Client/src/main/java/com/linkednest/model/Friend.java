@@ -3,7 +3,7 @@ package com.linkednest.model;
 /**
  * A single friend, as shown in the Friends list.
  */
-public class Friend {
+public class Friend implements IDiable{
 
     private final String id;
     private final String username;
@@ -17,7 +17,7 @@ public class Friend {
         return id;
     }
 
-    public String getUsername() {
+    public String getName() {
         return username;
     }
 

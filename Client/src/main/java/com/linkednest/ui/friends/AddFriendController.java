@@ -62,7 +62,7 @@ public class AddFriendController extends BaseController {
     }
 
     private HBox buildRequestRow(Friend requester) {
-        Label nameLabel = new Label(requester.getUsername());
+        Label nameLabel = new Label(requester.getName());
         nameLabel.getStyleClass().add("friend-name");
 
 

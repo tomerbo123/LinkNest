@@ -1,6 +1,8 @@
 package com.linkednest.ui.controller.base;
 
+import com.linkednest.model.AppState;
 import com.linkednest.model.CallParticipant;
+import com.linkednest.model.IDiable;
 import com.linkednest.service.VoiceService;
 import com.linkednest.model.ChatSession;
 import com.linkednest.ui.components.ParticipantTileController;
@@ -34,14 +36,15 @@ public class BaseVoiceChatController extends BaseController {
     protected boolean connected = false;
     protected boolean muted = false;
     protected boolean cameraOn = false;
+    protected ChatSession<? extends IDiable> currentChatSession = AppState.getCurrentChat();
 
     protected void loadParticipants() {
-        if (ChatSession.getChatID() == null) {
+        if (currentChatSession.getChatID() == null) {
             renderParticipants(List.of());
             return;
         }
         try {
-            JSONArray json = voiceService.fetchParticipants(ChatSession.getChatID());
+            JSONArray json = voiceService.fetchParticipants(currentChatSession.getChatID());
             renderParticipants(VoiceService.parseParticipants(json));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load participants."));
@@ -80,20 +83,20 @@ public class BaseVoiceChatController extends BaseController {
 
     @FXML
     protected void handleJoinLeaveClicked() {
-        if (ChatSession.getChatID() == null) {
+        if (currentChatSession.getChatID() == null) {
             return;
         }
         boolean wasConnected = connected;
         try {
             if (connected) {
-                voiceService.leaveChannel(ChatSession.getChatID());
+                voiceService.leaveChannel(currentChatSession.getChatID());
                 connected = false;
                 muted = false;
                 cameraOn = false;
                 updateMuteButton();
                 updateCameraButton();
             } else {
-                voiceService.joinChannel(ChatSession.getChatID());
+                voiceService.joinChannel(currentChatSession.getChatID());
                 connected = true;
             }
             updateJoinLeaveButton();
@@ -111,7 +114,7 @@ public class BaseVoiceChatController extends BaseController {
         }
         boolean newMuted = !muted;
         try {
-            voiceService.setMuted(ChatSession.getChatID(), newMuted);
+            voiceService.setMuted(currentChatSession.getChatID(), newMuted);
             muted = newMuted;
             updateMuteButton();
         } catch (Exception e) {
@@ -126,7 +129,7 @@ public class BaseVoiceChatController extends BaseController {
         }
         boolean newCameraOn = !cameraOn;
         try {
-            voiceService.setCamera(ChatSession.getChatID(), newCameraOn);
+            voiceService.setCamera(currentChatSession.getChatID(), newCameraOn);
             cameraOn = newCameraOn;
             updateCameraButton();
         } catch (Exception e) {

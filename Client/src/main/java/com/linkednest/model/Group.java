@@ -3,7 +3,7 @@ package com.linkednest.model;
 /**
  * A group the user belongs to.
  */
-public class Group {
+public class Group implements IDiable{
 
     private final String id;
     private final String name;

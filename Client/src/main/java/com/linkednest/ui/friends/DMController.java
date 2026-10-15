@@ -11,12 +11,12 @@ public class DMController extends BaseChatController {
 
     @FXML
     private void initialize() {
-        chatNameLabel.setText(ChatSession.getFriend().getUsername());
+        chatNameLabel.setText(currentChatSession.getCurrentInstance().getName());
 
         messagesContainer.heightProperty().addListener((obs, oldH, newH) -> messagesScroll.setVvalue(1.0));
 
         try {
-            ChatSession.setChatID(messageService.fetchConversationId(ChatSession.getFriend().getId()));
+            currentChatSession.setChatID(messageService.fetchConversationId(currentChatSession.getCurrentInstance().getId()));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to initialize chat."));
         }

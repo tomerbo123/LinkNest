@@ -3,35 +3,28 @@ package com.linkednest.model;
 /**
  * Chat session for saving the chat data, which group it is or which dm it is.
  */
-public final class ChatSession {
+public final class ChatSession<T extends IDiable>{
+    private String chatID;
+    private T currentInstance;
 
-    private static String chatID;
-    private static Friend currentFriend;
-    private static Group currentGroup;
-
-    private ChatSession() {}
-
-    public static Friend getFriend() {
-        return currentFriend;
+    //chatId is always being set by setChatID after the request from the server is satisfied.
+    public ChatSession(T currentChat) {
+        this.currentInstance = currentChat;
     }
 
-    public static void setFriend(Friend friend) {
-        ChatSession.currentFriend = friend;
-    }
-
-    public static String getChatID() {
+    public String getChatID() {
         return chatID;
     }
 
-    public static void setChatID(String chatID) {
-        ChatSession.chatID = chatID;
+    public T getCurrentInstance() {
+        return currentInstance;
     }
 
-    public static void setCurrentGroup(Group group) {
-        ChatSession.currentGroup = group;
+    public void setCurrentChat(T currentChat) {
+        this.currentInstance = currentChat;
     }
 
-    public static Group getCurrentGroup() {
-        return currentGroup;
+    public void setChatID(String chatID) {
+        this.chatID = chatID;
     }
 }

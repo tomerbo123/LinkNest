@@ -1,5 +1,6 @@
 package com.linkednest.ui.friends;
 
+import com.linkednest.model.AppState;
 import com.linkednest.network.CommunicationConstants;
 import com.linkednest.model.Friend;
 import com.linkednest.service.FriendService;
@@ -60,7 +61,7 @@ public class FriendsController extends BaseController {
     }
 
     private HBox buildFriendRow(Friend friend) {
-        Label nameLabel = new Label(friend.getUsername());
+        Label nameLabel = new Label(friend.getName());
         nameLabel.getStyleClass().add("friend-name");
 
         Region spacer = new Region();
@@ -81,7 +82,8 @@ public class FriendsController extends BaseController {
     }
 
     private void handleFriendClicked(Friend friend) {
-        ChatSession.setFriend(friend);
+        ChatSession<Friend> session = new ChatSession<>(friend);
+        AppState.setCurrentChat(session);
         navigateTo("/com/linkednest/friends/DMView.fxml");
     }
 

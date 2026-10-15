@@ -1,12 +1,7 @@
 package com.linkednest.ui.groups;
 
-import com.linkednest.model.ChannelSession;
-import com.linkednest.model.User;
-import com.linkednest.model.Friend;
-import com.linkednest.model.Channel;
-import com.linkednest.model.Group;
+import com.linkednest.model.*;
 import com.linkednest.service.GroupService;
-import com.linkednest.model.ChatSession;
 import com.linkednest.ui.controller.base.BaseController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -25,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
-public class GroupController extends BaseController{
+public class GroupController extends BaseController {
 
     @FXML private Label groupNameLabel;
     @FXML private Label participantsTitle;
@@ -37,18 +32,15 @@ public class GroupController extends BaseController{
     private boolean isOwner;
     private Group group;
     private final GroupService groupService = new GroupService();
+    protected ChatSession<? extends IDiable> currentChatSession = AppState.getCurrentChat();
 
     @FXML
     private void initialize() {
-        group = ChatSession.getCurrentGroup();
+        group = (Group) currentChatSession.getCurrentInstance();
         if (group == null) {
             groupNameLabel.setText("Group");
             return;
         }
-
-        System.out.println("-----------------------------------------------------------");
-        System.out.println(group.getOwnerId());
-        System.out.println(User.id);
 
         groupNameLabel.setText(group.getName());
         isOwner = Objects.equals(User.id, group.getOwnerId());
@@ -99,7 +91,7 @@ public class GroupController extends BaseController{
         boolean participantOwner = Objects.equals(participant.getId(), group.getOwnerId());
         boolean participantMe = Objects.equals(participant.getId(), User.id);
 
-        Label nameLabel = new Label((participantOwner ? "👑 " : "") + participant.getUsername());
+        Label nameLabel = new Label((participantOwner ? "👑 " : "") + participant.getName());
         nameLabel.getStyleClass().add("friend-name");
         nameLabel.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(nameLabel, Priority.ALWAYS);
@@ -127,7 +119,7 @@ public class GroupController extends BaseController{
             refreshGroupData();
             loadParticipants();
         } catch (Exception e) {
-            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to kick " + participant.getUsername() + "."));
+            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to kick " + participant.getName() + "."));
         }
     }
 
@@ -216,7 +208,6 @@ public class GroupController extends BaseController{
 
     private void handleChannelClicked(Channel channel) {
         ChannelSession.setCurrentChannel(channel);
-        ChatSession.setChatID(channel.getId());
         navigateTo(channel.isVoice()
                 ? "/com/linkednest/groups/GroupVoiceChatView.fxml"
                 : "/com/linkednest/groups/GroupTextChatView.fxml");

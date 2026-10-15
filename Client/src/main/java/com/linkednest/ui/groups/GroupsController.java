@@ -1,5 +1,6 @@
 package com.linkednest.ui.groups;
 
+import com.linkednest.model.AppState;
 import com.linkednest.model.Group;
 import com.linkednest.service.GroupService;
 import com.linkednest.model.ChatSession;
@@ -78,7 +79,8 @@ public class GroupsController extends BaseController {
     }
 
     private void handleGroupClicked(Group group) {
-        ChatSession.setCurrentGroup(group);
+        ChatSession<Group> chatSession = new ChatSession<>(group);
+        AppState.setCurrentChat(chatSession);
         navigateTo("/com/linkednest/groups/GroupView.fxml");
     }
 
