@@ -5,13 +5,12 @@ import json
 import base64
 from datetime import datetime
 from utils.server_utils import Constants, ServerUtils
-from utils.ConnectedUsers import ConnectedUsers
-from utils.Cryptos import Cryptos
+from utils.DataSaver import DataSaver
 
 class ClientHandlers:
     def __init__(self, connected_users, cryptos):
-        self.connected_users : ConnectedUsers = connected_users
-        self.cryptos : Cryptos = cryptos
+        self.connected_users :  DataSaver[socket.socket, str] = connected_users
+        self.cryptos : DataSaver[socket.socket, CryptoHandler] = cryptos
 
         #set the handlers
         self.handlers = {

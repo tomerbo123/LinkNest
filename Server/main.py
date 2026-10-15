@@ -11,9 +11,7 @@ import json
 from utils import custom_errors
 from utils.client_utils import ClientHandlers
 from utils.server_utils import Constants, ServerUtils
-from utils.Clients import Clients
-from utils.ConnectedUsers import ConnectedUsers
-from utils.Cryptos import Cryptos
+from utils.DataSaver import DataSaver
 from my_cryptography.cryptography import CryptoHandler
 
 logger_source = "SERVER"
@@ -31,13 +29,10 @@ class Server:
         self.server.listen()
 
         # {client : identifier}
-        self.connected_users = ConnectedUsers[socket.socket]()
-
-        # [client sockets]
-        self.clients = Clients()
+        self.connected_users = DataSaver[socket.socket, str]()
 
         # {client socket : CryptoHandler} so it will be easy to access a clients crypto file (which has the symmetric key).
-        self.cryptos = Cryptos()
+        self.cryptos = DataSaver[socket.socket, CryptoHandler]()
 
         #set the client handlers object
         self.ch = ClientHandlers(self.connected_users, self.cryptos)
@@ -73,8 +68,6 @@ class Server:
 
     def handle_client(self, client : socket.socket, addr : tuple):
         logger.log(logger_source, f"Established Communication with CLIENT {addr}")
-
-        self.clients.add(client)
 
         crashed = False
         connected = False
@@ -122,7 +115,6 @@ class Server:
                 logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
 
         self.ch.handle_disconnection()
-        self.clients.delete(client)
         self.connected_users.delete(client)
         self.cryptos.delete(client)
         client.close()

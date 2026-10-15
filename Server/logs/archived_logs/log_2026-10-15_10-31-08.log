@@ -1,0 +1,6 @@
+2026-10-15 10:31:08,062 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-15 10:31:08,064 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-15 10:31:11,775 - INFO - SERVER - Connection Request from client ('127.0.0.1', 54768): Validating...
+2026-10-15 10:31:11,902 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 54768).
+2026-10-15 10:31:11,906 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 54768)
+2026-10-15 10:31:11,907 - INFO - SERVER - Client ('127.0.0.1', 54768) was accepted.
