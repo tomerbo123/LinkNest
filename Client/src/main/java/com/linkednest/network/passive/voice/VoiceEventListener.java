@@ -1,10 +1,5 @@
 package com.linkednest.network.passive.voice;
 
-/**
- * Events from the voice connection. IMPORTANT: these are called on the
- * network thread, NOT the JavaFX thread. The UI side must wrap anything that
- * touches the scene graph in Platform.runLater(...).
- */
 public interface VoiceEventListener {
 
     /** Someone else (identifier) is now in the call. May also fire for people already there when you join. */

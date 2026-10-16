@@ -7,16 +7,6 @@ import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Plays everyone's audio. Frames arrive per sender at uneven times (UDP), but
- * a speaker needs ONE steady stream, so:
- *   - each sender has a small queue (jitter buffer): playback for a sender
- *     only starts once PREBUFFER frames are queued, and restarts the same
- *     way after a gap
- *   - a single playback thread takes one frame from every sender every 20 ms,
- *     adds them together (clamped) and writes the result to the speaker.
- * SourceDataLine.write() blocks when the line is full, which paces the loop.
- */
 final class AudioMixer {
 
     private static final int PREBUFFER = 3;    // 60 ms before a sender starts playing
