@@ -30,6 +30,9 @@ class DataSaver[A, B]:
         with self.mutex:
             return list(self.data.keys())[list(self.data.values()).index(identifier)]
 
+    def __iter__(self):
+        return DataSaverIterator[A, B](self)
+
 
 class DataSaverIterator[A, B]:
     def __init__(self, data : DataSaver[A, B]):

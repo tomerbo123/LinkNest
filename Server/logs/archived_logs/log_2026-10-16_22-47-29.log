@@ -1,0 +1,61 @@
+2026-10-16 22:47:29,482 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-16 22:47:29,483 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-16 22:47:32,768 - INFO - SERVER - Connection Request from client ('127.0.0.1', 60154): Validating...
+2026-10-16 22:47:32,907 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 60154).
+2026-10-16 22:47:32,907 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 60154)
+2026-10-16 22:47:32,907 - INFO - SERVER - Client ('127.0.0.1', 60154) was accepted.
+2026-10-16 22:47:35,609 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-16 22:47:35,611 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-16 22:47:35,613 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-16 22:47:36,576 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+500
+[]
+2026-10-16 22:47:36,576 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-16 22:47:37,130 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+510
+["1"]
+2026-10-16 22:47:37,132 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-16 22:47:40,754 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+651
+["TUK&W$^yY&"]
+2026-10-16 22:47:40,756 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+401
+[]
+2026-10-16 22:47:41,707 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+650
+["TUK&W$^yY&"]
+2026-10-16 22:47:41,715 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+400
+[55486, "vc-Y7rXY3z18P6bvnV"]
+2026-10-16 22:47:41,941 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60154):  LNP
+651
+["TUK&W$^yY&"]
+2026-10-16 22:47:41,942 - INFO - SERVER - Sending back to client ('127.0.0.1', 60154): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "A@T!DpuwDR", "cameraOn": false}]
+2026-10-16 22:47:46,824 - INFO - SERVER - Connection Request from client ('127.0.0.1', 60174): Validating...
+2026-10-16 22:47:46,968 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 60174).
+2026-10-16 22:47:46,969 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 60174)
+2026-10-16 22:47:46,969 - INFO - SERVER - Client ('127.0.0.1', 60174) was accepted.
+2026-10-16 22:47:50,549 - INFO - SERVER - Client ('127.0.0.1', 60174) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-16 22:47:50,549 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 60174)
+2026-10-16 22:47:50,593 - INFO - SERVER - Client ('127.0.0.1', 60154) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-16 22:47:50,593 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 60154)

@@ -1,0 +1,47 @@
+2026-10-16 23:50:38,011 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-16 23:50:38,012 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-16 23:50:40,252 - INFO - SERVER - Connection Request from client ('127.0.0.1', 63212): Validating...
+2026-10-16 23:50:40,325 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 63212).
+2026-10-16 23:50:40,325 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 63212)
+2026-10-16 23:50:40,325 - INFO - SERVER - Client ('127.0.0.1', 63212) was accepted.
+2026-10-16 23:50:42,494 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63212):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-16 23:50:42,496 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-16 23:50:42,496 - INFO - SERVER - Sending back to client ('127.0.0.1', 63212): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-16 23:50:43,583 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63212):  LNP
+500
+[]
+2026-10-16 23:50:43,584 - INFO - SERVER - Sending back to client ('127.0.0.1', 63212): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-16 23:50:43,954 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63212):  LNP
+510
+["1"]
+2026-10-16 23:50:43,956 - INFO - SERVER - Sending back to client ('127.0.0.1', 63212): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-16 23:50:44,801 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63212):  LNP
+651
+["TUK&W$^yY&"]
+2026-10-16 23:50:44,802 - INFO - SERVER - Sending back to client ('127.0.0.1', 63212): LNP
+400
+[{"id": "A@T!DpuwDR", "name": "1", "cameraOn": false}]
+2026-10-16 23:50:47,026 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 63212):  LNP
+650
+["TUK&W$^yY&"]
+2026-10-16 23:50:47,032 - INFO - SERVER - Client ('127.0.0.1', 63212) disconnected during communication: 'vc-CyM4zbCk8UtToPA', Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 106, in handle_client
+    message = handler(splitted, client)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 289, in handle_fetch_udp_port
+    call_server = self.call_servers.get(call_id)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\DataSaver.py", line 23, in get
+    return self.data[client]
+           ~~~~~~~~~^^^^^^^^
+KeyError: 'vc-CyM4zbCk8UtToPA'
+
+2026-10-16 23:50:47,032 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 63212)

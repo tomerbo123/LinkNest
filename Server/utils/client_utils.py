@@ -6,11 +6,14 @@ import base64
 from datetime import datetime
 from utils.server_utils import Constants, ServerUtils
 from utils.DataSaver import DataSaver
+from utils.CallServer import CallServer
+import threading
 
 class ClientHandlers:
     def __init__(self, connected_users, cryptos):
         self.connected_users :  DataSaver[socket.socket, str] = connected_users
         self.cryptos : DataSaver[socket.socket, CryptoHandler] = cryptos
+        self.call_servers = DataSaver[str, CallServer]()
 
         #set the handlers
         self.handlers = {
@@ -33,7 +36,9 @@ class ClientHandlers:
             "502": self.handle_joining_group,
             "510": self.handle_group_data_request,
             "551": self.handle_create_channel,
-            "552": self.handle_kick_member
+            "552": self.handle_kick_member,
+            "650": self.handle_fetch_udp_port,
+            "651": self.handle_fetch_call_participants
         }
 
     def get(self, code : str):
@@ -259,11 +264,6 @@ class ClientHandlers:
         my_id = self.connected_users.get(client)
         message = json.loads(splitted[2])
 
-
-
-    """
-        -------------- handling muting --------------
-    """
     def handle_set_muted(self, splitted: list, client: socket.socket):
         my_id = self.connected_users.get(client)
         chat_identifier, muted = json.loads(splitted[2])
@@ -273,6 +273,51 @@ class ClientHandlers:
         if not chats.set_muted(chat_identifier, my_id, muted):
             return Constants.ACTION_NOT_ALLOWED + json.dumps([])
         return Constants.ACTION_ALLOWED + json.dumps([])
+
+    """
+        -------------------- calls - audio ------------------------
+    """
+
+    def handle_fetch_udp_port(self, splitted: list, client: socket.socket):
+        my_id = self.connected_users.get(client)
+        chat_identifier = json.loads(splitted[2])[0]
+
+        call_info = calls.get_call_port(chat_identifier)
+        
+        if call_info:
+            port, call_id = call_info
+            call_server = self.call_servers.get(call_id)
+            calls.add_call_participant(call_id, my_id)
+            key_b64 = base64.b64encode(call_server.get_symmetric_key()).decode('ascii')
+            return Constants.ACTION_ALLOWED + json.dumps([port, call_id, key_b64])
+
+        created_call_id = calls.start_call(my_id, chat_identifier)
+        if not created_call_id:
+            return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+
+        call_info = calls.get_call_port(chat_identifier)
+        if call_info:
+            port, call_id = call_info
+            call_server = CallServer(port, call_id)
+            self.call_servers.add(call_id, call_server)
+            threading.Thread(target=call_server.start_listening, daemon=True).start()
+            
+            key_b64 = base64.b64encode(call_server.get_symmetric_key()).decode('ascii')
+            return Constants.ACTION_ALLOWED + json.dumps([port, call_id, key_b64])
+            
+        return Constants.ACTION_NOT_ALLOWED + json.dumps([])
+
+    def handle_fetch_call_participants(self, splitted: list, client: socket.socket):
+        my_id = self.connected_users.get(client)
+        chat_identifier = json.loads(splitted[2])[0]
+
+        answer = calls.get_call_participants(chat_identifier)
+
+        formatted_participants = [
+            {"id": uid, "name": users.get_username_by_id(uid), "cameraOn": False} 
+            for uid in answer
+        ]
+        return Constants.ACTION_ALLOWED + json.dumps(formatted_participants)
 
     def handle_disconnection(self):
         pass

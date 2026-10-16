@@ -25,7 +25,7 @@ def setup_table():
     create_calls_query = """
     CREATE TABLE IF NOT EXISTS calls (
         call_id TEXT PRIMARY KEY,
-        call_type TEXT CHECK (call_type IN ('user', 'group')) NOT NULL,
+        chat_id TEXT NOT NULL,
         caller_id TEXT NOT NULL,
         port INTEGER NOT NULL,
         status TEXT CHECK (status IN ('ongoing', 'ended', 'missed')) DEFAULT 'ongoing',
@@ -72,10 +72,6 @@ def setup_table():
         print(e)
         logger.error(logger_source, f"Database error during calls setup: {e}")
 
-def generate_call_id() -> str:
-    characters = string.ascii_letters + string.digits
-    return "c-" + ''.join(random.choices(characters, k=15))
-
 """
  --------------- PORTS ---------------
 """
@@ -100,17 +96,14 @@ def generate_available_port():
         logger.error(logger_source, f"Failed to generate an available port: {e}")
         return None
 
-def get_call_port(call_id: str):
-    fetch_query = "SELECT port FROM calls WHERE call_id = ?"
+def get_call_port(chat_id: str):
+    fetch_query = "SELECT port, call_id FROM calls WHERE chat_id = ? AND status = 'ongoing'"
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(fetch_query, (call_id,))
+            cur.execute(fetch_query, (chat_id,))
             row = cur.fetchone()
-            if row is None:
-                logger.log(logger_source, f"Port fetch failed: call '{call_id}' not found.")
-                return None
-            return row[0]
+            return (row[0], row[1]) if row else None
     except Exception as e:
         logger.error(logger_source, f"Failed to fetch call port: {e}")
         return None
@@ -119,46 +112,38 @@ def get_call_port(call_id: str):
  --------------- CALLS ---------------
 """
 
-def _create_call(call_type: str, caller_id: str, participant_ids: list):
+def _create_call(chat_id: str, caller_id: str, participant_ids: list):
     insert_call_query = """
-    INSERT INTO calls (call_id, call_type, caller_id, port)
+    INSERT INTO calls (call_id, chat_id, caller_id, port)
     VALUES (?, ?, ?, ?)
     """
     insert_participant_query = """
     INSERT INTO call_participants (call_id, user_id)
     VALUES (?, ?)
     """
-
+    
+    # Generate a unique ID so we don't hit IntegrityErrors on subsequent calls
+    characters = string.ascii_letters + string.digits
+    
     for _ in range(MAX_CREATE_ATTEMPTS):
-        call_id = generate_call_id()
+        call_id = "vc-" + ''.join(random.choices(characters, k=15))
         try:
             with get_db_connection() as conn:
                 cur = conn.cursor()
-
                 port = _pick_port(cur)
                 if port is None:
-                    logger.error(logger_source, f"No free ports left in range {PORT_MIN}-{PORT_MAX}.")
                     return None
 
-                cur.execute(insert_call_query, (call_id, call_type, caller_id, port))
+                cur.execute(insert_call_query, (call_id, chat_id, caller_id, port))
                 cur.executemany(insert_participant_query, [(call_id, uid) for uid in participant_ids])
                 conn.commit()
-                logger.log(logger_source, f"{call_type.capitalize()} call {call_id} started by {caller_id} on port {port}")
                 return call_id
         except sqlite3.IntegrityError:
             continue
-        except Exception as e:
-            logger.error(logger_source, f"Failed to start {call_type} call: {e}")
-            return None
-
-    logger.error(logger_source, f"Failed to start {call_type} call after {MAX_CREATE_ATTEMPTS} attempts.")
     return None
 
-def start_user_call(caller_id: str, target_user_id: str):
-    return _create_call('user', caller_id, [caller_id, target_user_id])
-
-def start_group_call(caller_id: str):
-    return _create_call('group', caller_id, [caller_id])
+def start_call(caller_id: str, chat_id : str):
+    return _create_call(chat_id, caller_id, [caller_id])
 
 def end_call(call_id: str, status: str = 'ended') -> bool:
     if status not in ('ended', 'missed'):
@@ -195,30 +180,22 @@ def end_call(call_id: str, status: str = 'ended') -> bool:
  --------------- PARTICIPANTS ---------------
 """
 
-def add_call_participant(call_id: str, user_id: str) -> bool:
-    status_query = "SELECT status FROM calls WHERE call_id = ?"
-    upsert_query = """
-    INSERT INTO call_participants (call_id, user_id)
-    VALUES (?, ?)
-    ON CONFLICT (call_id, user_id) DO UPDATE SET left_at = NULL
+def get_call_participants(chat_id: str, only_active: bool = True) -> list:
+    fetch_query = """
+        SELECT cp.user_id 
+        FROM call_participants cp
+        JOIN calls c ON cp.call_id = c.call_id
+        WHERE c.chat_id = ? AND c.status = 'ongoing'
     """
+    if only_active:
+        fetch_query += " AND cp.left_at IS NULL"
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-
-            cur.execute(status_query, (call_id,))
-            row = cur.fetchone()
-            if row is None or row[0] != 'ongoing':
-                logger.log(logger_source, f"Cannot join: call '{call_id}' not found or not ongoing.")
-                return False
-
-            cur.execute(upsert_query, (call_id, user_id))
-            conn.commit()
-            logger.log(logger_source, f"User {user_id} joined call {call_id}.")
-            return True
-    except Exception as e:
-        logger.error(logger_source, f"Failed to add participant: {e}")
-        return False
+            cur.execute(fetch_query, (chat_id,))
+            return [row[0] for row in cur.fetchall()]
+    except Exception:
+        return []
 
 def remove_call_participant(call_id: str, user_id: str) -> bool:
     update_query = """
@@ -242,15 +219,30 @@ def remove_call_participant(call_id: str, user_id: str) -> bool:
         logger.error(logger_source, f"Failed to remove participant: {e}")
         return False
 
-def get_call_participants(call_id: str, only_active: bool = True) -> list:
-    fetch_query = "SELECT user_id FROM call_participants WHERE call_id = ?"
-    if only_active:
-        fetch_query += " AND left_at IS NULL"
+
+def add_call_participant(call_id: str, user_id: str) -> bool:
+    status_query = "SELECT status FROM calls WHERE call_id = ?"
+    upsert_query = """
+    INSERT INTO call_participants (call_id, user_id)
+    VALUES (?, ?)
+    ON CONFLICT (call_id, user_id) DO UPDATE SET left_at = NULL
+    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(fetch_query, (call_id,))
-            return [row[0] for row in cur.fetchall()]
+
+            # Ensure the call is still ongoing
+            cur.execute(status_query, (call_id,))
+            row = cur.fetchone()
+            if row is None or row[0] != 'ongoing':
+                logger.log(logger_source, f"Cannot join: call '{call_id}' not found or not ongoing.")
+                return False
+
+            # Add or rejoin the participant
+            cur.execute(upsert_query, (call_id, user_id))
+            conn.commit()
+            logger.log(logger_source, f"User {user_id} joined call {call_id}.")
+            return True
     except Exception as e:
-        logger.error(logger_source, f"Failed to fetch participants: {e}")
-        return []
+        logger.error(logger_source, f"Failed to add participant: {e}")
+        return False

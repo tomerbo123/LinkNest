@@ -1,0 +1,54 @@
+2026-10-16 18:38:52,464 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-16 18:38:52,465 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-16 18:38:55,044 - INFO - SERVER - Connection Request from client ('127.0.0.1', 60568): Validating...
+2026-10-16 18:38:55,140 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 60568).
+2026-10-16 18:38:55,140 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 60568)
+2026-10-16 18:38:55,141 - INFO - SERVER - Client ('127.0.0.1', 60568) was accepted.
+2026-10-16 18:38:59,250 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-16 18:38:59,251 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-16 18:38:59,253 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-16 18:39:00,544 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+200
+[]
+2026-10-16 18:39:00,545 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+400
+[{"id": "gIfQ#ogaee", "name": "2"}]
+2026-10-16 18:39:03,238 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+500
+[]
+2026-10-16 18:39:03,239 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-16 18:39:03,874 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+510
+["1"]
+2026-10-16 18:39:03,876 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-16 18:39:05,027 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+651
+["1"]
+2026-10-16 18:39:05,027 - INFO - CALLS-D - Failed to fetch participants: Error binding parameter 1: type 'list' is not supported
+2026-10-16 18:39:05,028 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+401
+[]
+2026-10-16 18:39:07,819 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 60568):  LNP
+650
+["1"]
+2026-10-16 18:39:07,820 - INFO - CALLS-D - Failed to fetch call port: Error binding parameter 1: type 'list' is not supported
+2026-10-16 18:39:07,821 - INFO - CALLS-D - Failed to start call: 4 values for 3 columns
+2026-10-16 18:39:07,821 - INFO - CALLS-D - Failed to fetch call port: Error binding parameter 1: type 'list' is not supported
+2026-10-16 18:39:07,821 - INFO - SERVER - Sending back to client ('127.0.0.1', 60568): LNP
+401
+[]
+2026-10-16 18:39:11,437 - INFO - SERVER - Client ('127.0.0.1', 60568) disconnected during communication: [WinError 10054] An existing connection was forcibly closed by the remote host, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 76, in handle_client
+    received = client.recv(1024)
+               ^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+2026-10-16 18:39:11,437 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 60568)

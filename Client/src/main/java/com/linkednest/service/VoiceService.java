@@ -1,11 +1,19 @@
 package com.linkednest.service;
 
+import com.linkednest.model.User;
 import com.linkednest.model.idables.CallParticipant;
+import com.linkednest.network.ClientSocket;
+import com.linkednest.network.passive.voice.VoiceCipher;
+import com.linkednest.network.passive.voice.VoiceClient;
+import com.linkednest.network.passive.voice.VoiceEventListener;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.linkednest.network.ClientUtils.*;
 
 /**
  * Everything voice/video-channel-related that talks to the backend.
@@ -24,33 +32,70 @@ import java.util.List;
  */
 public class VoiceService implements IService {
 
-    public JSONArray fetchParticipants(String channelId) throws Exception {
-        // TODO: real call — who is currently connected to this voice channel
-        return new JSONArray();
+    private VoiceClient voiceClient;
+    public record CallConnectionInfo(int port, String callId, byte[] symmetricKey) {}
+
+    public CallConnectionInfo fetchCallConnectionInfo(String channelId) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(channelId);
+
+        String payload = buildLnpMessage(650, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+
+        JSONArray response = new JSONArray(parseLnpResponseData(responseString));
+        int port = response.getInt(0);
+        String callId = response.getString(1);
+        byte[] key = java.util.Base64.getDecoder().decode(response.getString(2));
+        return new CallConnectionInfo(port, callId, key);
     }
 
-    public void joinChannel(String channelId) throws Exception {
-        // TODO: real call to tell the server you're joining, AND start your
-        // actual audio engine (capture + connect to whatever transport you use)
-        System.out.println("Joining voice channel: " + channelId);
+    public JSONArray fetchParticipants(String channelId) throws Exception {
+        JSONArray args = new JSONArray();
+        args.put(channelId);
+
+        String payload = buildLnpMessage(651, args);
+        byte[] requestBytes = ClientSocket.encode(payload);
+
+        String responseString = ClientSocket.sendReceive(requestBytes);
+
+        return new JSONArray(parseLnpResponseData(responseString));
+    }
+
+    public void joinChannel(String channelId, InetSocketAddress serverAddress, byte[] symmetricKey, VoiceEventListener listener) throws Exception {
+        if (voiceClient != null) {
+            voiceClient.disconnect();
+        }
+
+        VoiceCipher cipher = new VoiceCipher.AesGcm(symmetricKey);
+        voiceClient = new VoiceClient(User.id, cipher, listener);
+
+        voiceClient.connect(serverAddress);
     }
 
     public void leaveChannel(String channelId) throws Exception {
-        // TODO: real call to tell the server you're leaving, AND tear down
-        // the audio/video engine connection
-        System.out.println("Leaving voice channel: " + channelId);
+        if (voiceClient != null) {
+            voiceClient.disconnect();
+            voiceClient = null;
+        }
     }
 
     public void setMuted(String channelId, boolean muted) throws Exception {
-        // TODO: real call (if other participants need to see your mute
-        // state), AND actually mute/unmute your local audio capture
-        System.out.println((muted ? "Muting" : "Unmuting") + " in voice channel: " + channelId);
+        if (voiceClient != null) {
+            voiceClient.setMuted(muted);
+        }
     }
 
     public void setCamera(String channelId, boolean cameraOn) throws Exception {
-        // TODO: real call (so other participants know to expect your video
-        // feed), AND actually start/stop your local camera capture
-        System.out.println((cameraOn ? "Turning camera on" : "Turning camera off") + " in voice channel: " + channelId);
+        if (voiceClient != null) {
+            if (!cameraOn) {
+                voiceClient.sendStoppedCamera();
+            } else {
+                // TODO: Hook up webcam capture loop here.
+                // When you have a frame, call: voiceClient.sendImage(jpegBytes);
+            }
+        }
     }
 
     public static List<CallParticipant> parseParticipants(JSONArray json) {

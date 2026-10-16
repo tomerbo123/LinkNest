@@ -1,8 +1,10 @@
 package com.linkednest.ui.controller.base;
 
 import com.linkednest.model.AppState;
+import com.linkednest.model.ChannelSession;
 import com.linkednest.model.idables.CallParticipant;
 import com.linkednest.model.idables.IDiable;
+import com.linkednest.network.passive.voice.VoiceEventListener;
 import com.linkednest.service.VoiceService;
 import com.linkednest.model.ChatSession;
 import com.linkednest.ui.components.ParticipantTileController;
@@ -18,9 +20,12 @@ import javafx.scene.layout.Pane;
 import org.json.JSONArray;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-public class BaseVoiceChatController extends BaseController {
+public class BaseVoiceChatController extends BaseController implements VoiceEventListener {
 
     @FXML protected Label chatNameLabel;
     @FXML protected Label participantCountLabel;
@@ -35,16 +40,18 @@ public class BaseVoiceChatController extends BaseController {
     protected boolean connected = false;
     protected boolean muted = false;
     protected boolean cameraOn = false;
-    protected ChatSession<? extends IDiable> currentChatSession = AppState.getCurrentChat();
+
+    protected final Map<String, ParticipantTileController> activeTiles = new HashMap<>();
 
     protected void loadParticipants() {
-        if (currentChatSession.getChatID() == null) {
-            renderParticipants(List.of());
+        if (ChannelSession.getCurrentChannel() == null || ChannelSession.getCurrentChannel().getID() == null) {
+            Platform.runLater(() -> renderParticipants(List.of()));
             return;
         }
         try {
-            JSONArray json = voiceService.fetchParticipants(currentChatSession.getChatID());
-            renderParticipants(VoiceService.parseParticipants(json));
+            JSONArray json = voiceService.fetchParticipants(ChannelSession.getCurrentChannel().getID());
+            List<CallParticipant> participants = VoiceService.parseParticipants(json);
+            Platform.runLater(() -> renderParticipants(participants));
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to load participants."));
         }
@@ -55,6 +62,7 @@ public class BaseVoiceChatController extends BaseController {
             participantCountLabel.setText(participants.size() + (participants.size() == 1 ? " person" : " people") + " in call");
         }
         participantsContainer.getChildren().clear();
+        activeTiles.clear();
 
         if (participants.isEmpty()) {
             Label emptyLabel = new Label("No one else is here yet");
@@ -74,6 +82,9 @@ public class BaseVoiceChatController extends BaseController {
             Node tile = loader.load();
             ParticipantTileController controller = loader.getController();
             controller.setParticipant(participant);
+
+            activeTiles.put(participant.getID(), controller);
+
             return tile;
         } catch (IOException e) {
             throw new RuntimeException("Failed to load participant tile", e);
@@ -82,25 +93,28 @@ public class BaseVoiceChatController extends BaseController {
 
     @FXML
     protected void handleJoinLeaveClicked() {
-        if (currentChatSession.getChatID() == null) {
+        if (ChannelSession.getCurrentChannel().getID() == null) {
             return;
         }
         boolean wasConnected = connected;
         try {
             if (connected) {
-                voiceService.leaveChannel(currentChatSession.getChatID());
+                voiceService.leaveChannel(ChannelSession.getCurrentChannel().getID());
                 connected = false;
                 muted = false;
                 cameraOn = false;
                 updateMuteButton();
                 updateCameraButton();
             } else {
-                voiceService.joinChannel(currentChatSession.getChatID());
+                var connInfo = voiceService.fetchCallConnectionInfo(ChannelSession.getCurrentChannel().getID());
+                InetSocketAddress serverAddr = new InetSocketAddress("127.0.0.1", connInfo.port());
+                voiceService.joinChannel(ChannelSession.getCurrentChannel().getID(), serverAddr, connInfo.symmetricKey(), this);
                 connected = true;
             }
             updateJoinLeaveButton();
             loadParticipants();
         } catch (Exception e) {
+            e.printStackTrace();
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error",
                     wasConnected ? "Failed to leave the voice channel." : "Failed to join the voice channel."));
         }
@@ -113,7 +127,7 @@ public class BaseVoiceChatController extends BaseController {
         }
         boolean newMuted = !muted;
         try {
-            voiceService.setMuted(currentChatSession.getChatID(), newMuted);
+            voiceService.setMuted(ChannelSession.getCurrentChannel().getID(), newMuted);
             muted = newMuted;
             updateMuteButton();
         } catch (Exception e) {
@@ -128,7 +142,7 @@ public class BaseVoiceChatController extends BaseController {
         }
         boolean newCameraOn = !cameraOn;
         try {
-            voiceService.setCamera(currentChatSession.getChatID(), newCameraOn);
+            voiceService.setCamera(ChannelSession.getCurrentChannel().getID(), newCameraOn);
             cameraOn = newCameraOn;
             updateCameraButton();
         } catch (Exception e) {
@@ -157,5 +171,55 @@ public class BaseVoiceChatController extends BaseController {
         if (localCameraOffLabel != null) {
             localCameraOffLabel.setVisible(!cameraOn);
         }
+    }
+
+    @Override
+    public void onParticipantJoined(String id) {
+        Platform.runLater(this::loadParticipants);
+    }
+
+    @Override
+    public void onParticipantLeft(String id) {
+        Platform.runLater(this::loadParticipants);
+    }
+
+    @Override
+    public void onVideoFrame(String id, byte[] imageBytes) {
+        Platform.runLater(() -> {
+            ParticipantTileController tile = activeTiles.get(id);
+            if (tile != null) {
+                // TODO: Implement setVideoFrame(byte[]) inside ParticipantTileController
+                // tile.setVideoFrame(imageBytes);
+            }
+        });
+    }
+
+    @Override
+    public void onCameraStopped(String id) {
+        Platform.runLater(() -> {
+            ParticipantTileController tile = activeTiles.get(id);
+            if (tile != null) {
+                // TODO: Clear the image view inside ParticipantTileController
+                // tile.clearVideoFrame();
+            }
+        });
+    }
+
+    @Override
+    public void onAlreadyConnected() {
+        Platform.runLater(() -> {
+            connected = false;
+            updateJoinLeaveButton();
+            showAlert(Alert.AlertType.WARNING, "Connection Error", "You are already connected to a voice channel from another session.");
+        });
+    }
+
+    @Override
+    public void onError(String message) {
+        Platform.runLater(() -> {
+            connected = false;
+            updateJoinLeaveButton();
+            showAlert(Alert.AlertType.ERROR, "Voice Error", message);
+        });
     }
 }
