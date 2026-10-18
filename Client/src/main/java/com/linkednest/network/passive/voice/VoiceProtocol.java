@@ -21,18 +21,38 @@ public final class VoiceProtocol {
     private static final int SEQ_OFFSET = 16;
 
     public static final int DATA_SIZE = 640;
-    public static final int PLAIN_SIZE = OPENER_SIZE + DATA_SIZE;    // 664
+    public static final int PLAIN_SIZE = OPENER_SIZE + DATA_SIZE;           // 664
     public static final int TAG_SIZE = 16;
     public static final int IV_SIZE = 12;
-    public static final int PACKET_SIZE = PLAIN_SIZE + TAG_SIZE + IV_SIZE; // 692
+    public static final int PACKET_SIZE = PLAIN_SIZE + TAG_SIZE + IV_SIZE;  // 692
 
     public static final float SAMPLE_RATE = 16000f;
-    public static final int FRAME_SAMPLES = DATA_SIZE / 2;           // 320 samples = 20 ms
+    public static final int FRAME_SAMPLES = DATA_SIZE / 2;                  // 320 samples = 20 ms
 
     private VoiceProtocol() {
     }
 
-    /** A decoded packet: its type, who it is from, the header's long, and the 640 data bytes. */
+    /**
+     * Packs [frameId (32 bits) | totalChunks (16 bits) | chunkIndex (16 bits)] into the 64-bit header.
+     */
+    public static long frameHeader(long frameId, int chunkIndex, int totalChunks) {
+        return ((frameId & 0xFFFFFFFFL) << 32)
+                | ((totalChunks & 0xFFFFL) << 16)
+                | (chunkIndex & 0xFFFFL);
+    }
+
+    public static long frameOf(long header) {
+        return (header >>> 32) & 0xFFFFFFFFL;
+    }
+
+    public static int totalOf(long header) {
+        return (int) ((header >>> 16) & 0xFFFFL);
+    }
+
+    public static int indexOf(long header) {
+        return (int) (header & 0xFFFFL);
+    }
+
     public static final class Packet {
         public final byte type;
         public final String id;
@@ -47,11 +67,10 @@ public final class VoiceProtocol {
         }
     }
 
-    /** Builds the 664-byte plaintext block (before encryption). data may be shorter than 640; it is zero-padded. */
     public static byte[] encode(byte type, String id, long seq, byte[] data) {
         byte[] idBytes = id.getBytes(StandardCharsets.US_ASCII);
         if (idBytes.length > MAX_ID_BYTES) {
-            throw new IllegalArgumentException("identifier longer than " + MAX_ID_BYTES + " bytes: " + id);
+            idBytes = Arrays.copyOf(idBytes, MAX_ID_BYTES);
         }
         if (data.length > DATA_SIZE) {
             throw new IllegalArgumentException("data longer than " + DATA_SIZE + " bytes");
@@ -59,12 +78,11 @@ public final class VoiceProtocol {
         byte[] plain = new byte[PLAIN_SIZE];
         plain[0] = type;
         System.arraycopy(idBytes, 0, plain, ID_OFFSET, idBytes.length);
-        ByteBuffer.wrap(plain).putLong(SEQ_OFFSET, seq); // big-endian, like struct '>q'
+        ByteBuffer.wrap(plain).putLong(SEQ_OFFSET, seq);
         System.arraycopy(data, 0, plain, OPENER_SIZE, data.length);
         return plain;
     }
 
-    /** Parses a 664-byte plaintext block. */
     public static Packet decode(byte[] plain) {
         if (plain.length != PLAIN_SIZE) {
             throw new IllegalArgumentException("expected " + PLAIN_SIZE + " bytes, got " + plain.length);

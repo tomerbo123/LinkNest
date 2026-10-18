@@ -1,4 +1,6 @@
-package com.linkednest.network.passive.voice;
+package com.linkednest.network.passive.voice.audio;
+
+import com.linkednest.network.passive.voice.VoiceProtocol;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;

@@ -17,13 +17,13 @@ public class ParticipantTileController {
         setCameraOn(participant.isCameraOn());
     }
 
-    /** Toggles between showing the video feed and the "camera off" placeholder. */
     public void setCameraOn(boolean cameraOn) {
         videoView.setVisible(cameraOn);
+        videoView.setManaged(cameraOn);
         cameraOffLabel.setVisible(!cameraOn);
+        cameraOffLabel.setManaged(!cameraOn);
     }
 
-    /** Call this with each new decoded frame as your video pipeline delivers them. */
     public void setVideoFrame(Image frame) {
         videoView.setImage(frame);
     }

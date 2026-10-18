@@ -22,6 +22,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     implementation("org.json:json:20240303")
+    implementation("org.bytedeco:javacv-platform:1.5.10")
 }
 
 tasks.test {

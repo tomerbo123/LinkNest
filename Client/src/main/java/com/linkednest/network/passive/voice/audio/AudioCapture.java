@@ -1,4 +1,6 @@
-package com.linkednest.network.passive.voice;
+package com.linkednest.network.passive.voice.audio;
+
+import com.linkednest.network.passive.voice.VoiceProtocol;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
@@ -7,7 +9,7 @@ import javax.sound.sampled.TargetDataLine;
 import java.util.function.Consumer;
 
 /** Reads the microphone and hands out exact 640-byte (20 ms) frames. */
-final class AudioCapture {
+public final class AudioCapture {
 
     static final AudioFormat FORMAT = new AudioFormat(VoiceProtocol.SAMPLE_RATE, 16, 1, true, false);
 
@@ -15,11 +17,11 @@ final class AudioCapture {
     private TargetDataLine line;
     private volatile boolean running;
 
-    AudioCapture(Consumer<byte[]> onFrame) {
+    public AudioCapture(Consumer<byte[]> onFrame) {
         this.onFrame = onFrame;
     }
 
-    void start() throws LineUnavailableException {
+    public void start() throws LineUnavailableException {
         line = AudioSystem.getTargetDataLine(FORMAT);
         line.open(FORMAT, VoiceProtocol.DATA_SIZE * 4);
         line.start();
@@ -45,7 +47,7 @@ final class AudioCapture {
         t.start();
     }
 
-    void stop() {
+    public void stop() {
         running = false;
         if (line != null) {
             line.stop();

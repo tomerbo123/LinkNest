@@ -1,5 +1,11 @@
 package com.linkednest.network.passive.voice;
 
+import com.linkednest.network.passive.voice.audio.AudioCapture;
+import com.linkednest.network.passive.voice.audio.AudioMixer;
+import com.linkednest.network.passive.voice.audio.VoiceCipher;
+import com.linkednest.network.passive.voice.audio.VoiceEventListener;
+import com.linkednest.network.passive.voice.video.ImageAssembly;
+
 import javax.sound.sampled.LineUnavailableException;
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -15,12 +21,14 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.LockSupport;
 
 import static com.linkednest.network.passive.voice.VoiceProtocol.*;
 
 public class VoiceClient {
 
     private static final long KEEPALIVE_SECONDS = 2;
+    private static final long VIDEO_PACKET_PACE_NANOS = 200_000L; // 0.2 ms between video chunks
 
     private final String myId;
     private final VoiceCipher cipher;
@@ -33,9 +41,9 @@ public class VoiceClient {
 
     private final AtomicBoolean active = new AtomicBoolean(false);
     private volatile boolean muted;
-    private final AtomicLong seq = new AtomicLong(); // goes in the header's long
+    private final AtomicLong seq = new AtomicLong();
+    private final AtomicLong frameCounter = new AtomicLong();
 
-    // only touched by the receive thread
     private final Map<String, ImageAssembly> assemblies = new HashMap<>();
 
     public VoiceClient(String myId, VoiceCipher cipher, VoiceEventListener listener) {
@@ -44,11 +52,11 @@ public class VoiceClient {
         this.listener = listener;
     }
 
-    // ------------------------------------------------------------------ lifecycle
-
     public void connect(InetSocketAddress server) throws IOException {
         socket = new DatagramSocket();
-        socket.connect(server); // also makes the OS drop datagrams from anyone else
+        socket.setReceiveBufferSize(1 << 20);
+        socket.setSendBufferSize(1 << 20);
+        socket.connect(server);
         active.set(true);
 
         send(CONNECTION, new byte[0]);
@@ -65,11 +73,10 @@ public class VoiceClient {
         keepAlive.scheduleAtFixedRate(() -> send(KEEPALIVE, new byte[0]),
                 KEEPALIVE_SECONDS, KEEPALIVE_SECONDS, TimeUnit.SECONDS);
 
-        // A missing mic or speaker shouldn't end the call: you can still listen / still talk.
         try {
             mixer.start();
         } catch (LineUnavailableException | IllegalArgumentException e) {
-            listener.onError("Could not open the speakers: " + e.getMessage());
+            listener.onWarning("Could not open the speakers: " + e.getMessage());
         }
         try {
             capture = new AudioCapture(frame -> {
@@ -80,11 +87,10 @@ public class VoiceClient {
             capture.start();
         } catch (LineUnavailableException | IllegalArgumentException e) {
             capture = null;
-            listener.onError("Could not open the microphone: " + e.getMessage());
+            listener.onWarning("Could not open the microphone: " + e.getMessage());
         }
     }
 
-    /** Leaves the call. Safe to call more than once. */
     public void disconnect() {
         shutdown(true);
     }
@@ -94,7 +100,7 @@ public class VoiceClient {
             return;
         }
         if (tellServer) {
-            send(DISCONNECTION, new byte[0]); // sent while the socket is still open
+            send(DISCONNECTION, new byte[0]);
         }
         if (keepAlive != null) {
             keepAlive.shutdownNow();
@@ -104,27 +110,39 @@ public class VoiceClient {
         }
         mixer.stop();
         if (socket != null) {
-            socket.close(); // unblocks the receive thread
+            socket.close();
         }
     }
-
-    // ------------------------------------------------------------------ outgoing
 
     public void setMuted(boolean muted) {
         this.muted = muted;
     }
 
-    /**
-     * Sends one picture (JPEG/PNG bytes): IMAGE_START with the packet count,
-     * then the picture in 640-byte VIDEO packets. Keep pictures small
-     * (e.g. 320x240 JPEG), every 640 bytes is one UDP packet.
-     */
     public void sendImage(byte[] image) {
+        if (image == null || image.length == 0 || !active.get()) {
+            return;
+        }
         int count = (image.length + DATA_SIZE - 1) / DATA_SIZE;
-        send(IMAGE_START, ByteBuffer.allocate(4).putInt(count).array());
-        for (int i = 0; i < count; i++) {
+        if (count == 0 || count > ImageAssembly.MAX_PACKETS) {
+            return;
+        }
+
+        long frameId = frameCounter.incrementAndGet();
+
+        // First 4 bytes = count (expected by CallServer.py), next 4 bytes = exact image byte length
+        byte[] startPayload = ByteBuffer.allocate(8)
+                .putInt(count)
+                .putInt(image.length)
+                .array();
+        send(IMAGE_START, startPayload, frameHeader(frameId, 0, count));
+
+        for (int i = 0; i < count && active.get(); i++) {
             int from = i * DATA_SIZE;
-            send(VIDEO, Arrays.copyOfRange(image, from, Math.min(from + DATA_SIZE, image.length)));
+            byte[] chunk = Arrays.copyOfRange(image, from, Math.min(from + DATA_SIZE, image.length));
+            send(VIDEO, chunk, frameHeader(frameId, i + 1, count));
+            if (VIDEO_PACKET_PACE_NANOS > 0) {
+                LockSupport.parkNanos(VIDEO_PACKET_PACE_NANOS);
+            }
         }
     }
 
@@ -133,18 +151,19 @@ public class VoiceClient {
     }
 
     private void send(byte type, byte[] data) {
+        send(type, data, seq.incrementAndGet());
+    }
+
+    private void send(byte type, byte[] data, long header) {
         if (!active.get() && type != DISCONNECTION) {
             return;
         }
         try {
-            byte[] packet = cipher.seal(encode(type, myId, seq.incrementAndGet(), data));
+            byte[] packet = cipher.seal(encode(type, myId, header, data));
             socket.send(new DatagramPacket(packet, packet.length));
-        } catch (IOException | RuntimeException e) {
-            // UDP: a lost send is not worth interrupting the call for
+        } catch (IOException | RuntimeException ignored) {
         }
     }
-
-    // ------------------------------------------------------------------ incoming
 
     private void receiveLoop() {
         byte[] buf = new byte[PACKET_SIZE];
@@ -152,14 +171,13 @@ public class VoiceClient {
 
         while (active.get()) {
             try {
-                dp.setLength(buf.length); // receive() shrinks it to the last packet's size
+                dp.setLength(buf.length);
                 socket.receive(dp);
             } catch (SocketException e) {
                 if (active.get()) {
                     Object remote = socket.getRemoteSocketAddress();
                     String why = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
                     if (e instanceof java.net.PortUnreachableException) {
-                        // a connected UDP socket reports "ICMP port unreachable" this way, usually with no message
                         why += " - nothing is listening at " + remote;
                     }
                     shutdown(false);
@@ -171,12 +189,11 @@ public class VoiceClient {
             }
 
             if (dp.getLength() != PACKET_SIZE) {
-                continue; // not one of ours
+                continue;
             }
             try {
                 handle(decode(cipher.open(Arrays.copyOf(buf, PACKET_SIZE))));
-            } catch (RuntimeException e) {
-                // bad/forged/corrupt packet: drop it, keep the call alive
+            } catch (RuntimeException ignored) {
             }
         }
     }
@@ -202,18 +219,41 @@ public class VoiceClient {
                 break;
 
             case IMAGE_START: {
-                int count = ByteBuffer.wrap(p.data).getInt();
+                ByteBuffer bb = ByteBuffer.wrap(p.data);
+                int count = bb.getInt();
+                int exactLen = bb.remaining() >= 4 ? bb.getInt() : -1;
+                long frameId = frameOf(p.seq);
+
                 if (count > 0 && count <= ImageAssembly.MAX_PACKETS) {
-                    assemblies.put(p.id, new ImageAssembly(count)); // replaces any half-finished picture
+                    ImageAssembly existing = assemblies.get(p.id);
+                    if (existing == null || existing.frameId() != frameId) {
+                        existing = new ImageAssembly(frameId, count);
+                        assemblies.put(p.id, existing);
+                    }
+                    existing.setExactByteLength(exactLen);
                 }
                 break;
             }
 
             case VIDEO: {
+                long frameId = frameOf(p.seq);
+                int total = totalOf(p.seq);
+                if (total <= 0 || total > ImageAssembly.MAX_PACKETS) {
+                    break;
+                }
+
                 ImageAssembly a = assemblies.get(p.id);
-                if (a != null && a.add(p.data)) {
+                if (a == null || a.frameId() != frameId) {
+                    a = new ImageAssembly(frameId, total);
+                    assemblies.put(p.id, a);
+                }
+
+                int state = a.add(p);
+                if (state == ImageAssembly.COMPLETE) {
                     assemblies.remove(p.id);
                     listener.onVideoFrame(p.id, a.bytes());
+                } else if (state == ImageAssembly.BROKEN) {
+                    assemblies.remove(p.id);
                 }
                 break;
             }
@@ -224,7 +264,6 @@ public class VoiceClient {
                 break;
 
             case ALREADY_CONNECTED:
-                // Don't send DISCONNECTION here: same identifier, it could kick the OTHER session.
                 shutdown(false);
                 listener.onAlreadyConnected();
                 break;
@@ -232,36 +271,6 @@ public class VoiceClient {
             case KEEPALIVE:
             default:
                 break;
-        }
-    }
-
-    /** Collects the VIDEO packets of one picture. ASSUMES they arrive in order (the protocol has no sequence number). */
-    private static final class ImageAssembly {
-        static final int MAX_PACKETS = 512; // 320 KB, far more than a small webcam JPEG
-
-        private final byte[] buffer;
-        private int received;
-        private final int expected;
-
-        ImageAssembly(int expected) {
-            this.expected = expected;
-            this.buffer = new byte[expected * DATA_SIZE];
-        }
-
-        /** @return true once the picture is complete */
-        boolean add(byte[] data) {
-            System.arraycopy(data, 0, buffer, received * DATA_SIZE, DATA_SIZE);
-            received++;
-            return received == expected;
-        }
-
-        /** The last packet is zero-padded; JPEG ends in FF D9 and PNG in 82, so trailing zeros are never picture data. */
-        byte[] bytes() {
-            int end = buffer.length;
-            while (end > 0 && buffer[end - 1] == 0) {
-                end--;
-            }
-            return Arrays.copyOf(buffer, end);
         }
     }
 }

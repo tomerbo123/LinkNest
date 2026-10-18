@@ -1,12 +1,10 @@
 package com.linkednest.ui.controller.base;
 
-import com.linkednest.model.AppState;
 import com.linkednest.model.ChannelSession;
+import com.linkednest.model.User;
 import com.linkednest.model.idables.CallParticipant;
-import com.linkednest.model.idables.IDiable;
-import com.linkednest.network.passive.voice.VoiceEventListener;
+import com.linkednest.network.passive.voice.audio.VoiceEventListener;
 import com.linkednest.service.VoiceService;
-import com.linkednest.model.ChatSession;
 import com.linkednest.ui.components.ParticipantTileController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -15,15 +13,15 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import org.json.JSONArray;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class BaseVoiceChatController extends BaseController implements VoiceEventListener {
 
@@ -41,6 +39,8 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
     protected boolean muted = false;
     protected boolean cameraOn = false;
 
+    protected final Map<String, Image> lastFrames = new HashMap<>();
+    protected final Set<String> camerasOn = new HashSet<>();
     protected final Map<String, ParticipantTileController> activeTiles = new HashMap<>();
 
     protected void loadParticipants() {
@@ -83,7 +83,17 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
             ParticipantTileController controller = loader.getController();
             controller.setParticipant(participant);
 
-            activeTiles.put(participant.getID(), controller);
+            String id = participant.getID();
+            activeTiles.put(id, controller);
+
+            // Restore camera state and latest frame if this participant is actively streaming
+            if (camerasOn.contains(id)) {
+                controller.setCameraOn(true);
+                Image last = lastFrames.get(id);
+                if (last != null) {
+                    controller.setVideoFrame(last);
+                }
+            }
 
             return tile;
         } catch (IOException e) {
@@ -103,6 +113,8 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
                 connected = false;
                 muted = false;
                 cameraOn = false;
+                camerasOn.clear();
+                lastFrames.clear();
                 updateMuteButton();
                 updateCameraButton();
             } else {
@@ -140,13 +152,62 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
         if (!connected) {
             return;
         }
-        boolean newCameraOn = !cameraOn;
-        try {
-            voiceService.setCamera(ChannelSession.getCurrentChannel().getID(), newCameraOn);
-            cameraOn = newCameraOn;
+        if (cameraOn) {
+            voiceService.stopCamera();
+            cameraOn = false;
+            if (User.id != null) {
+                camerasOn.remove(User.id);
+                lastFrames.remove(User.id);
+                ParticipantTileController selfTile = activeTiles.get(User.id);
+                if (selfTile != null) {
+                    selfTile.setVideoFrame(null);
+                    selfTile.setCameraOn(false);
+                }
+            }
             updateCameraButton();
-        } catch (Exception e) {
-            Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to change camera state."));
+        } else {
+            cameraOn = true;
+            updateCameraButton();
+            voiceService.startCamera(
+                    jpeg -> {
+                        Image preview = new Image(new ByteArrayInputStream(jpeg));
+                        if (preview.isError()) {
+                            return;
+                        }
+                        Platform.runLater(() -> {
+                            if (!cameraOn) {
+                                return;
+                            }
+                            if (localVideoView != null) {
+                                localVideoView.setImage(preview);
+                            }
+                            if (User.id != null) {
+                                camerasOn.add(User.id);
+                                lastFrames.put(User.id, preview);
+                                ParticipantTileController selfTile = activeTiles.get(User.id);
+                                if (selfTile != null) {
+                                    selfTile.setCameraOn(true);
+                                    selfTile.setVideoFrame(preview);
+                                }
+                            }
+                        });
+                    },
+                    message -> Platform.runLater(() -> {
+                        voiceService.stopCamera();
+                        cameraOn = false;
+                        if (User.id != null) {
+                            camerasOn.remove(User.id);
+                            lastFrames.remove(User.id);
+                            ParticipantTileController selfTile = activeTiles.get(User.id);
+                            if (selfTile != null) {
+                                selfTile.setVideoFrame(null);
+                                selfTile.setCameraOn(false);
+                            }
+                        }
+                        updateCameraButton();
+                        showAlert(Alert.AlertType.ERROR, "Camera", message);
+                    })
+            );
         }
     }
 
@@ -171,6 +232,9 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
         if (localCameraOffLabel != null) {
             localCameraOffLabel.setVisible(!cameraOn);
         }
+        if (!cameraOn && localVideoView != null) {
+            localVideoView.setImage(null);
+        }
     }
 
     @Override
@@ -180,16 +244,26 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
 
     @Override
     public void onParticipantLeft(String id) {
-        Platform.runLater(this::loadParticipants);
+        Platform.runLater(() -> {
+            camerasOn.remove(id);
+            lastFrames.remove(id);
+            loadParticipants();
+        });
     }
 
     @Override
     public void onVideoFrame(String id, byte[] imageBytes) {
+        Image image = new Image(new ByteArrayInputStream(imageBytes));
+        if (image.isError()) {
+            return;
+        }
         Platform.runLater(() -> {
+            camerasOn.add(id);
+            lastFrames.put(id, image);
             ParticipantTileController tile = activeTiles.get(id);
             if (tile != null) {
-                // TODO: Implement setVideoFrame(byte[]) inside ParticipantTileController
-                // tile.setVideoFrame(imageBytes);
+                tile.setCameraOn(true);
+                tile.setVideoFrame(image);
             }
         });
     }
@@ -197,10 +271,12 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
     @Override
     public void onCameraStopped(String id) {
         Platform.runLater(() -> {
+            camerasOn.remove(id);
+            lastFrames.remove(id);
             ParticipantTileController tile = activeTiles.get(id);
             if (tile != null) {
-                // TODO: Clear the image view inside ParticipantTileController
-                // tile.clearVideoFrame();
+                tile.setVideoFrame(null);
+                tile.setCameraOn(false);
             }
         });
     }
@@ -208,18 +284,49 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
     @Override
     public void onAlreadyConnected() {
         Platform.runLater(() -> {
-            connected = false;
-            updateJoinLeaveButton();
-            showAlert(Alert.AlertType.WARNING, "Connection Error", "You are already connected to a voice channel from another session.");
+            dropCall();
+            showAlert(Alert.AlertType.WARNING, "Connection Error",
+                    "You are already connected to a voice channel from another session.");
         });
     }
 
     @Override
     public void onError(String message) {
         Platform.runLater(() -> {
-            connected = false;
-            updateJoinLeaveButton();
+            dropCall();
             showAlert(Alert.AlertType.ERROR, "Voice Error", message);
         });
+    }
+
+    @Override
+    public void onWarning(String message) {
+        Platform.runLater(() -> showAlert(Alert.AlertType.WARNING, "Voice", message));
+    }
+
+    private void dropCall() {
+        voiceService.stopCamera();
+        connected = false;
+        muted = false;
+        cameraOn = false;
+        camerasOn.clear();
+        lastFrames.clear();
+        updateJoinLeaveButton();
+        updateMuteButton();
+        updateCameraButton();
+    }
+
+    protected void cleanup() {
+        if (!connected) {
+            return;
+        }
+        try {
+            voiceService.leaveChannel(ChannelSession.getCurrentChannel().getID());
+        } catch (Exception ignored) {
+        }
+        connected = false;
+        muted = false;
+        cameraOn = false;
+        camerasOn.clear();
+        lastFrames.clear();
     }
 }

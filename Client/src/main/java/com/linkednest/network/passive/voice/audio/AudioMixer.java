@@ -1,4 +1,6 @@
-package com.linkednest.network.passive.voice;
+package com.linkednest.network.passive.voice.audio;
+
+import com.linkednest.network.passive.voice.VoiceProtocol;
 
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.LineUnavailableException;
@@ -7,7 +9,7 @@ import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-final class AudioMixer {
+public final class AudioMixer {
 
     private static final int PREBUFFER = 3;    // 60 ms before a sender starts playing
     private static final int MAX_QUEUE = 12;   // 240 ms; older frames are dropped so delay can't grow
@@ -42,7 +44,7 @@ final class AudioMixer {
     private SourceDataLine line;
     private volatile boolean running;
 
-    void start() throws LineUnavailableException {
+    public void start() throws LineUnavailableException {
         line = AudioSystem.getSourceDataLine(AudioCapture.FORMAT);
         line.open(AudioCapture.FORMAT, VoiceProtocol.DATA_SIZE * 6);
         line.start();
@@ -53,18 +55,18 @@ final class AudioMixer {
         t.start();
     }
 
-    void push(String senderId, byte[] frame) {
+    public void push(String senderId, byte[] frame) {
         if (frame.length != VoiceProtocol.DATA_SIZE) {
             return;
         }
         tracks.computeIfAbsent(senderId, k -> new Track()).push(frame);
     }
 
-    void remove(String senderId) {
+    public void remove(String senderId) {
         tracks.remove(senderId);
     }
 
-    void stop() {
+    public void stop() {
         running = false;
         if (line != null) {
             line.stop();
