@@ -149,34 +149,25 @@ def start_call(caller_id: str, chat_id : str):
     return _create_call(chat_id, caller_id, [caller_id])
 
 def end_call(call_id: str, status: str = 'ended') -> bool:
-    if status not in ('ended', 'missed'):
-        logger.error(logger_source, f"Invalid end status '{status}' for call {call_id}.")
-        return False
+    delete_participants_query = "DELETE FROM call_participants WHERE call_id = ?"
+    delete_call_query = "DELETE FROM calls WHERE call_id = ?"
 
-    update_call_query = """
-    UPDATE calls 
-    SET status = ?, end_time = CURRENT_TIMESTAMP 
-    WHERE call_id = ? AND status = 'ongoing'
-    """
-    update_participants_query = """
-    UPDATE call_participants
-    SET left_at = CURRENT_TIMESTAMP
-    WHERE call_id = ? AND left_at IS NULL
-    """
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
-            cur.execute(update_call_query, (status, call_id))
+            # Explicitly delete participants, then the call itself
+            cur.execute(delete_participants_query, (call_id,))
+            cur.execute(delete_call_query, (call_id,))
+            
             if cur.rowcount == 0:
-                logger.log(logger_source, f"Call {call_id} not found or already finished.")
+                logger.log(logger_source, f"Call {call_id} not found or already deleted.")
                 return False
 
-            cur.execute(update_participants_query, (call_id,))
             conn.commit()
-            logger.log(logger_source, f"Call {call_id} marked as {status}.")
+            logger.log(logger_source, f"Call {call_id} and all associated data deleted.")
             return True
     except Exception as e:
-        logger.error(logger_source, f"Failed to end call: {e}")
+        logger.error(logger_source, f"Failed to delete call {call_id}: {e}")
         return False
 
 """
