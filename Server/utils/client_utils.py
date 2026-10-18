@@ -285,11 +285,11 @@ class ClientHandlers:
         call_info = calls.get_call_port(chat_identifier)
         
         if call_info:
-            port, call_id = call_info
+            address, port, call_id = call_info
             call_server = self.call_servers.get(call_id)
             calls.add_call_participant(call_id, my_id)
             key_b64 = base64.b64encode(call_server.get_symmetric_key()).decode('ascii')
-            return Constants.ACTION_ALLOWED + json.dumps([port, call_id, key_b64])
+            return Constants.ACTION_ALLOWED + json.dumps([address, port, call_id, key_b64])
 
         created_call_id = calls.start_call(my_id, chat_identifier)
         if not created_call_id:
@@ -297,13 +297,13 @@ class ClientHandlers:
 
         call_info = calls.get_call_port(chat_identifier)
         if call_info:
-            port, call_id = call_info
-            call_server = CallServer(port, call_id)
+            address, port, call_id = call_info
+            call_server = CallServer(address, port, call_id)
             self.call_servers.add(call_id, call_server)
             threading.Thread(target=call_server.start_listening, daemon=True).start()
             
             key_b64 = base64.b64encode(call_server.get_symmetric_key()).decode('ascii')
-            return Constants.ACTION_ALLOWED + json.dumps([port, call_id, key_b64])
+            return Constants.ACTION_ALLOWED + json.dumps([address, port, call_id, key_b64])
             
         return Constants.ACTION_NOT_ALLOWED + json.dumps([])
 

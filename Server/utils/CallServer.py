@@ -38,13 +38,13 @@ PACKET_SIZE = PLAIN_SIZE + TAG_SIZE + IV_SIZE  # 692
 
 
 class CallServer:
-    def __init__(self, port : int, call_id : str):
+    def __init__(self, address : str, port : int, call_id : str):
         self.port: int = port
         self.call_id : str = call_id
         self.connected_users = DataSaver[tuple[str, int], str]()
 
         self.udp_soc = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.udp_soc.bind(('', self.port))
+        self.udp_soc.bind((address, self.port))
         self.udp_soc.settimeout(7.0)
 
         self.symmetric_key = os.urandom(32)

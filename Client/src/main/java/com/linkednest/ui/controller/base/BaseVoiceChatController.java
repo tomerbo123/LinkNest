@@ -107,7 +107,7 @@ public class BaseVoiceChatController extends BaseController implements VoiceEven
                 updateCameraButton();
             } else {
                 var connInfo = voiceService.fetchCallConnectionInfo(ChannelSession.getCurrentChannel().getID());
-                InetSocketAddress serverAddr = new InetSocketAddress("127.0.0.1", connInfo.port());
+                InetSocketAddress serverAddr = new InetSocketAddress(connInfo.ipAddr(), connInfo.port());
                 voiceService.joinChannel(ChannelSession.getCurrentChannel().getID(), serverAddr, connInfo.symmetricKey(), this);
                 connected = true;
             }

@@ -15,25 +15,10 @@ import java.util.List;
 
 import static com.linkednest.network.ClientUtils.*;
 
-/**
- * Everything voice/video-channel-related that talks to the backend.
- * Network calls are TODO stubs, same pattern as MessageService/GroupService.
- *
- * IMPORTANT: this only manages connection state and the participant list
- * (including who currently has their camera on). It does not capture,
- * encode, transmit, decode or render any actual audio/video — that's a
- * separate concern (e.g. a WebRTC library, or your own streaming
- * transport) that plugs in wherever joinChannel/leaveChannel/setMuted/
- * setCamera are marked TODO below, and wherever decoded video frames are
- * pushed into a ParticipantTileController via its setVideoFrame(...).
- *
- * Expected participant JSON shape:
- *   { "id": "...", "name": "...", "cameraOn": true | false }
- */
 public class VoiceService implements IService {
 
     private VoiceClient voiceClient;
-    public record CallConnectionInfo(int port, String callId, byte[] symmetricKey) {}
+    public record CallConnectionInfo(String ipAddr, int port, String callId, byte[] symmetricKey) {}
 
     public CallConnectionInfo fetchCallConnectionInfo(String channelId) throws Exception {
         JSONArray args = new JSONArray();
@@ -45,10 +30,12 @@ public class VoiceService implements IService {
         String responseString = ClientSocket.sendReceive(requestBytes);
 
         JSONArray response = new JSONArray(parseLnpResponseData(responseString));
-        int port = response.getInt(0);
-        String callId = response.getString(1);
-        byte[] key = java.util.Base64.getDecoder().decode(response.getString(2));
-        return new CallConnectionInfo(port, callId, key);
+
+        String ipAddr = response.getString(0);
+        int port = response.getInt(1);
+        String callId = response.getString(2);
+        byte[] key = java.util.Base64.getDecoder().decode(response.getString(3));
+        return new CallConnectionInfo(ipAddr, port, callId, key);
     }
 
     public JSONArray fetchParticipants(String channelId) throws Exception {

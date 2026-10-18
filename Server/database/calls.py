@@ -3,6 +3,7 @@ import random
 import string
 import os
 from logs import logger
+import socket
 
 logger_source = "CALLS-D"
 
@@ -27,6 +28,7 @@ def setup_table():
         call_id TEXT PRIMARY KEY,
         chat_id TEXT NOT NULL,
         caller_id TEXT NOT NULL,
+        address TEXT NOT NULL,
         port INTEGER NOT NULL,
         status TEXT CHECK (status IN ('ongoing', 'ended', 'missed')) DEFAULT 'ongoing',
         start_time DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -97,13 +99,13 @@ def generate_available_port():
         return None
 
 def get_call_port(chat_id: str):
-    fetch_query = "SELECT port, call_id FROM calls WHERE chat_id = ? AND status = 'ongoing'"
+    fetch_query = "SELECT address, port, call_id FROM calls WHERE chat_id = ? AND status = 'ongoing'"
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
             cur.execute(fetch_query, (chat_id,))
             row = cur.fetchone()
-            return (row[0], row[1]) if row else None
+            return (row[0], row[1], row[2]) if row else None
     except Exception as e:
         logger.error(logger_source, f"Failed to fetch call port: {e}")
         return None
@@ -114,8 +116,8 @@ def get_call_port(chat_id: str):
 
 def _create_call(chat_id: str, caller_id: str, participant_ids: list):
     insert_call_query = """
-    INSERT INTO calls (call_id, chat_id, caller_id, port)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO calls (call_id, chat_id, caller_id, address, port)
+    VALUES (?, ?, ?, ?, ?)
     """
     insert_participant_query = """
     INSERT INTO call_participants (call_id, user_id)
@@ -133,8 +135,9 @@ def _create_call(chat_id: str, caller_id: str, participant_ids: list):
                 port = _pick_port(cur)
                 if port is None:
                     return None
+                print((call_id, chat_id, caller_id, socket.gethostbyname(socket.gethostname()), port))
 
-                cur.execute(insert_call_query, (call_id, chat_id, caller_id, port))
+                cur.execute(insert_call_query, (call_id, chat_id, caller_id, socket.gethostbyname(socket.gethostname()), port))
                 cur.executemany(insert_participant_query, [(call_id, uid) for uid in participant_ids])
                 conn.commit()
                 return call_id

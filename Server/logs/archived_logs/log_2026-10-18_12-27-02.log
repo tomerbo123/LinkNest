@@ -1,0 +1,47 @@
+2026-10-18 12:27:02,473 - INFO - LOGGER - Finished Setting Up Logger
+2026-10-18 12:27:02,474 - INFO - SERVER - Finished setting up server - Server is listening
+2026-10-18 12:27:03,926 - INFO - SERVER - Connection Request from client ('127.0.0.1', 51216): Validating...
+2026-10-18 12:27:04,195 - INFO - SERVER - Finished cryptography exchange with client: ('127.0.0.1', 51216).
+2026-10-18 12:27:04,197 - INFO - SERVER - Established Communication with CLIENT ('127.0.0.1', 51216)
+2026-10-18 12:27:04,197 - INFO - SERVER - Client ('127.0.0.1', 51216) was accepted.
+2026-10-18 12:27:07,230 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51216):  LNP
+101
+["1","c4ca4238a0b923820dcc509a6f75849b"]
+2026-10-18 12:27:07,234 - INFO - USERS-D - Email '1' logged in successfully.
+2026-10-18 12:27:07,235 - INFO - SERVER - Sending back to client ('127.0.0.1', 51216): LNP
+400
+["1", "A@T!DpuwDR", "1"]
+2026-10-18 12:27:07,968 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51216):  LNP
+500
+[]
+2026-10-18 12:27:07,968 - INFO - SERVER - Sending back to client ('127.0.0.1', 51216): LNP
+400
+[{"id": 1, "name": "12", "ownerId": "A@T!DpuwDR"}]
+2026-10-18 12:27:08,379 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51216):  LNP
+510
+["1"]
+2026-10-18 12:27:08,381 - INFO - SERVER - Sending back to client ('127.0.0.1', 51216): LNP
+400
+[{"groupId": "1", "ownerId": "A@T!DpuwDR", "ownerName": "1", "members": [{"id": "A@T!DpuwDR", "name": "1"}, {"id": "gIfQ#ogaee", "name": "2"}], "channels": [{"id": "814O-dVOO6", "name": "general", "type": "TEXT"}, {"id": "TUK&W$^yY&", "name": "General Voice", "type": "VOICE"}, {"id": "P+cOuqK&3@", "name": "new aaaa", "type": "VOICE"}, {"id": "Y_qZBSJx55", "name": "aaa", "type": "TEXT"}]}]
+2026-10-18 12:27:09,229 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51216):  LNP
+651
+["TUK&W$^yY&"]
+2026-10-18 12:27:09,230 - INFO - SERVER - Sending back to client ('127.0.0.1', 51216): LNP
+400
+[]
+2026-10-18 12:27:10,047 - INFO - SERVER - Received message from CLIENT ('127.0.0.1', 51216):  LNP
+650
+["TUK&W$^yY&"]
+2026-10-18 12:27:10,219 - INFO - SERVER - Client ('127.0.0.1', 51216) disconnected during communication: 4 values for 5 columns, Trace: Traceback (most recent call last):
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\main.py", line 106, in handle_client
+    message = handler(splitted, client)
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\utils\client_utils.py", line 294, in handle_fetch_udp_port
+    created_call_id = calls.start_call(my_id, chat_identifier)
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\database\calls.py", line 149, in start_call
+    return _create_call(chat_id, caller_id, [caller_id])
+  File "c:\Users\User\Desktop\Projects\LinkNest\Server\database\calls.py", line 140, in _create_call
+    cur.execute(insert_call_query, (call_id, chat_id, caller_id, socket.gethostbyname(socket.gethostname()), port))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: 4 values for 5 columns
+
+2026-10-18 12:27:10,219 - INFO - SERVER - Cleaned up connected client: ('127.0.0.1', 51216)
