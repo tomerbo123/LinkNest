@@ -1,20 +1,18 @@
 # LinkNest
 
-## The communication protocol:
+## The APP:
 
-### structure:
+A discord desktop app made in java.
+has a python server that handles the communication between the clients & the server,
+and sqlite databases.
+
+### The communication protocol:
 
 LNP\ncode\n{json of the rest of the data}
 
-  **codes sent by the server:**
+### TODO:
 
-  * 400: Authorized operation
-  * 401: Unauthorized operation
+* live removing from group.
+* adding the option to get out of call page while staying in call.
+* adding share screen
 
-  **codes sent by the client:**
-  
-  * 101: Connection request
-  * 102: New User request
-  * 103: User Data request
-  * 104: User Password Change request
-  * 200: User Fetch Friends List request
