@@ -1,0 +1,9 @@
+[project]
+name = "linknest-server"
+version = "0.1.0"
+description = "local host server"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=43.0.0"
+    "python-dotenv>=1.0.1"
+]
