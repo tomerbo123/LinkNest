@@ -3,7 +3,6 @@ from database import users, groups, calls, chats
 from my_cryptography.cryptography import CryptoHandler
 import json
 import base64
-from datetime import datetime
 from utils.server_utils import Constants, ServerUtils
 from utils.DataSaver import DataSaver
 from utils.CallServer import CallServer
@@ -321,3 +320,15 @@ class ClientHandlers:
 
     def handle_disconnection(self):
         pass
+
+
+
+"""
+TODO list:
+
+* live removing from group.
+
+* adding the option to get out of call page while staying in call.
+
+* adding share screen
+"""
