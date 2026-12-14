@@ -1,18 +1,27 @@
 # LinkNest
 
-## The APP:
+A lightweight, Discord-inspired desktop messaging and voice/video communication application built from scratch. LinkNest features a **JavaFX** desktop client communicating with a multi-threaded **Python** backend over a custom encrypted network protocol, backed by **SQLite** storage.
 
-A discord desktop app made in java.
-has a python server that handles the communication between the clients & the server,
-and sqlite databases.
+## Key Features
 
-### The communication protocol:
+* **Real-Time Messaging & Groups:** Direct messages (DMs) with message pagination and multi-channel group servers (text & voice channels).
 
-LNP\ncode\n{json of the rest of the data}
+* **Voice & Video Calls:** Real-time audio/video communication over UDP alongside persistent TCP control channels.
 
-### TODO:
+* **End-to-End / Transport Security:** Hybrid encryption combining **RSA** key exchange and **AES-GCM** authenticated encryption.
 
-* live removing from group.
-* adding the option to get out of call page while staying in call.
-* adding share screen
+* **Custom Application Protocol (LNP):** Built-in framing, status/action code routing, and background heartbeat/watchdog monitoring.
 
+## Architecture & Tech Stack
+
+| Component | Technology | Responsibility |
+| :--- | :--- | :--- |
+| **Desktop Client** | Java, JavaFX, FXML | UI views, asynchronous socket listeners, media capture & playback |
+| **Backend Server** | Python 3 (Multi-threaded) | Client session management, message routing, group/channel orchestration |
+| **Database** | SQLite (`users.db`, `chats.db`, `groups.db`) | Persistent storage for accounts, friend lists, conversations, and servers |
+| **Networking** | TCP & UDP Sockets | Reliable control/chat delivery (TCP) and low-latency media streaming (UDP) |
+
+### Communication Protocol (`LNP`)
+All control and messaging traffic follows a structured custom protocol over TCP:
+```text
+LNP\n<code>\n<json_payload>
