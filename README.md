@@ -26,3 +26,20 @@ this application runs on local host only (for now).
 All control and messaging traffic follows a structured custom protocol over TCP:
 ```text
 LNP\n<code>\n<json_payload>
+```
+
+### Start The Server
+
+```bash
+cd Server
+pip install .
+python main.py
+```
+### Run The Client
+
+#### prerequisites
+* **Java JDK 21**
+* **JavaFX SDK 21**
+
+#### run
+* run launcher.java
