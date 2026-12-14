@@ -1,6 +1,7 @@
 # LinkNest
 
 A lightweight, Discord-inspired desktop messaging and voice/video communication application built from scratch. LinkNest features a **JavaFX** desktop client communicating with a multi-threaded **Python** backend over a custom encrypted network protocol, backed by **SQLite** storage.
+this application runs on local host only (for now).
 
 ## Key Features
 
