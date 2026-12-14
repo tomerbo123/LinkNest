@@ -19,7 +19,7 @@ A lightweight, Discord-inspired desktop messaging and voice/video communication 
 | **Desktop Client** | Java, JavaFX, FXML | UI views, asynchronous socket listeners, media capture & playback |
 | **Backend Server** | Python 3 (Multi-threaded) | Client session management, message routing, group/channel orchestration |
 | **Database** | SQLite (`users.db`, `chats.db`, `groups.db`) | Persistent storage for accounts, friend lists, conversations, and servers |
-| **Networking** | TCP & UDP Sockets | Reliable control/chat delivery (TCP) and low-latency media streaming (UDP) |
+| **Networking** | TCP & UDP Sockets | Reliable control/chat delivery (TCP) and media streaming (UDP) |
 
 ### Communication Protocol (`LNP`)
 All control and messaging traffic follows a structured custom protocol over TCP:
