@@ -33,6 +33,7 @@ LNP\n<code>\n<json_payload>
 ```bash
 cd Server
 pip install .
+python reset.py
 python main.py
 ```
 ### Run The Client
