@@ -25,7 +25,6 @@ def setup_table():
         username TEXT NOT NULL,
         password TEXT NOT NULL,
         online TEXT CHECK (online IN ('F', 'T')) DEFAULT 'F',
-        groups TEXT DEFAULT '[]'
     );
     """
 
@@ -95,11 +94,10 @@ def add_new_user(email: str, username: str, password: str) -> tuple:
     user_id = generate_identifier()
     
     insert_query = """
-    INSERT INTO users (identifier, email, username, password, online, groups)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO users (identifier, email, username, password, online)
+    VALUES (?, ?, ?, ?, ?)
     """
     
-    groups_json = json.dumps([])
 
     try:
         with get_db_connection() as conn:
@@ -109,8 +107,7 @@ def add_new_user(email: str, username: str, password: str) -> tuple:
                 email, 
                 username, 
                 password, 
-                'T', 
-                groups_json
+                'T'
             ))
             conn.commit()
             logger.log(logger_source, f"User '{username}' created successfully with identifier: {user_id}")
