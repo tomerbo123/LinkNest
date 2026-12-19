@@ -27,6 +27,15 @@ class Constants:
     PASSIVE_MESSAGE = BASE_PROTOCOL + "\n" + C_PASSIVE + "\n"
 
 class ServerUtils:
+    @staticmethod
+    def construct_message(type: str, req_id: str, status: str, data: dict):
+        return json.dumps({
+            "version" : 1,
+            "type" : type,
+            "status": status,
+            "req_id": req_id,
+            "data": data
+        })
 
     @staticmethod
     def send_passive_message(cryptos, connected_users, message: str, user_id: str) -> None:
