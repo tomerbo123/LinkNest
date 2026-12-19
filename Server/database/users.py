@@ -24,12 +24,10 @@ def setup_table():
         email TEXT UNIQUE NOT NULL,
         username TEXT NOT NULL,
         password TEXT NOT NULL,
-        online TEXT CHECK (online IN ('F', 'T')) DEFAULT 'F',
+        online TEXT CHECK (online IN ('F', 'T')) DEFAULT 'F'
     );
     """
 
-    # One row per direction of a friendship (user_id -> friend_id).
-    # Storing both directions keeps every query a plain "WHERE user_id = ?" lookup.
     create_friends_query = """
     CREATE TABLE IF NOT EXISTS friends (
         user_id TEXT NOT NULL,
