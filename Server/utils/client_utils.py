@@ -227,9 +227,9 @@ class ClientHandlers:
         saved = chats.save_message(my_id, chat_identifier, text)
     
         for user_id, muted in chats.get_chat_recipients(chat_identifier):
-            if user_id == str(my_id) or muted:
+            if user_id == str(my_id):
                 continue
-            push = ServerUtils.construct_passive_message(C_P_TEXT, saved)
+            push = ServerUtils.construct_passive_message("PUSH_TEXT_MESSAGE", {"message": saved, "muted": muted})
             ServerUtils.send_passive_message(self.cryptos, self.connected_users, push, user_id)
 
         return self.__build_response("SENDING_MESSAGE_RESPONSE", OK, req_id, {"message": saved})
@@ -258,7 +258,7 @@ class ClientHandlers:
 
         answer = groups.add_member_to_group(g_id, my_id)
         if not answer:
-            return self.__build_response("JOINING_GROUP_RESPONSE", ERROR, req_id, {})
+            return self.__build_response("JOINING_GROUP_RESPONSE", NOT_FOUND, req_id, {})
         return self.__build_response("JOINING_GROUP_RESPONSE", OK, req_id, {})
 
     def handle_creating_group(self, envelope : dict, client : socket.socket):

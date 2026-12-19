@@ -1,4 +1,5 @@
 import json
+import struct
 from threading import Lock
 import socket
 from database import users
@@ -44,7 +45,7 @@ class ServerUtils:
         }
 
     @staticmethod
-    def send_passive_message(cryptos, connected_users, message: str, user_id: str) -> None:
+    def send_passive_message(cryptos, connected_users, envelope: dict, user_id: str) -> None:
         if user_id not in connected_users.get_all():
             return
         soc = connected_users.find(user_id)
@@ -54,11 +55,20 @@ class ServerUtils:
         if not crypto:
             return
         try:
-            soc.send(crypto.encrypt_with_symmetric_key(message.encode()))
+            payload = json.dumps(envelope).encode()
+            encrypted = crypto.encrypt_with_symmetric_key(payload)
+            header = struct.pack(">I", len(encrypted))
+            soc.sendall(header + encrypted)
         except Exception:
             pass
 
     @staticmethod
-    def construct_passive_message(code : int, data):
-        return PASSIVE_MESSAGE + code + "\n" + json.dumps([data])
+    def construct_passive_message(msg_type: str, data: dict) -> dict:
+        return {
+            "version": 1,
+            "type": msg_type,
+            "status": OK,
+            "req_id": None,
+            "data": data
+        }
 
