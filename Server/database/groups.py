@@ -188,3 +188,14 @@ def is_owner(group_id, user_id):
         cur = conn.cursor()
         row = cur.execute("SELECT owner_id FROM groups WHERE id = ?", (group_id,)).fetchone()
         return row is not None and row["owner_id"] == str(user_id)
+
+def get_channel_member_ids(channel_id: str) -> list[str]:
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        rows = cur.execute("""
+            SELECT gm.user_id
+            FROM group_members gm
+            JOIN group_channels gc ON gc.group_id = gm.group_id
+            WHERE gc.channel_id = ?
+        """, (str(channel_id),)).fetchall()
+        return [str(r["user_id"]) for r in rows]

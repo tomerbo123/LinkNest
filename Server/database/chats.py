@@ -92,8 +92,12 @@ def set_muted(chat_id, user_id, muted):
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
-            "UPDATE conversation_participants SET muted = ? WHERE conversation_id = ? AND user_id = ?",
-            (1 if muted else 0, chat_id, str(user_id))
+            """
+            INSERT INTO conversation_participants (conversation_id, user_id, muted)
+            VALUES (?, ?, ?)
+            ON CONFLICT(conversation_id, user_id) DO UPDATE SET muted = excluded.muted
+            """,
+            (chat_id, str(user_id), 1 if muted else 0)
         )
         conn.commit()
         return cur.rowcount > 0

@@ -226,7 +226,13 @@ class ClientHandlers:
     
         saved = chats.save_message(my_id, chat_identifier, text)
     
-        for user_id, muted in chats.get_chat_recipients(chat_identifier):
+        group_member_ids = groups.get_channel_member_ids(chat_identifier)
+        if group_member_ids:
+            recipients = [(uid, chats.is_muted(chat_identifier, uid)) for uid in group_member_ids]
+        else:
+            recipients = chats.get_chat_recipients(chat_identifier)
+
+        for user_id, muted in recipients:
             if user_id == str(my_id):
                 continue
             push = ServerUtils.construct_passive_message("PUSH_TEXT_MESSAGE", {"message": saved, "muted": muted})
