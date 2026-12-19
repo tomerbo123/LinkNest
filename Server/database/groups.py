@@ -112,13 +112,25 @@ def add_channel(group_id, name, channel_type):
     return {"id": channel_id, "name": name, "type": channel_type}
  
 def add_member_to_group(group_id, user_id):
+    try:
+        parsed_group_id = int(group_id)
+    except (TypeError, ValueError):
+        return False
+
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with get_db_connection() as conn:
-        cur = conn.cursor()
-        cur.execute("INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?, ?, ?)",
-                    (group_id, str(user_id), now))
-        conn.commit()
-    return True
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            exists = cur.execute("SELECT 1 FROM groups WHERE id = ?", (parsed_group_id,)).fetchone()
+            if exists is None:
+                return False
+            cur.execute("INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?, ?, ?)",
+                        (parsed_group_id, str(user_id), now))
+            conn.commit()
+        return True
+    except sqlite3.Error as e:
+        logger.log(logger_source, f"Database error during group join: {e}")
+        return False
  
 def remove_member(group_id, user_id):
     with get_db_connection() as conn:

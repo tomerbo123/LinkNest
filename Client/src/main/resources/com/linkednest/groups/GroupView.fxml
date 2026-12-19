@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
@@ -13,8 +14,11 @@
       fx:controller="com.linkednest.ui.groups.GroupController"
       alignment="TOP_CENTER" spacing="16" maxWidth="440" maxHeight="-Infinity">
 
-    <HBox alignment="CENTER_LEFT" maxWidth="Infinity">
+    <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="10">
         <Button text="←  Back to Groups" styleClass="secondary-button" onAction="#handleBackClicked"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="settingsButton" text="⚙  Settings" styleClass="secondary-button"
+                visible="false" managed="false" onAction="#handleSettingsClicked"/>
     </HBox>
 
     <Label fx:id="groupNameLabel" text="Group" styleClass="page-title" wrapText="true"/>
