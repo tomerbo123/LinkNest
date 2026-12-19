@@ -25,7 +25,14 @@ this application runs on local host only (for now).
 ### Communication Protocol (`LNP`)
 All control and messaging traffic follows a structured custom protocol over TCP:
 ```text
-LNP\n<code>\n<json_payload>
+{
+    "version": 1,
+    "type": "",
+    "req_id": "",
+    "data": {
+        
+    }
+}
 ```
 
 ### Start The Server
