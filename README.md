@@ -25,6 +25,7 @@ this application runs on local host only (for now).
 ### Communication Protocol (`LNP`)
 All control and messaging traffic follows a structured custom protocol over TCP:
 ```text
+[ 4 bytes: payload length (N) ] [ N bytes: AES-GCM encrypted payload]
 {
     "version": 1,
     "type": "",
