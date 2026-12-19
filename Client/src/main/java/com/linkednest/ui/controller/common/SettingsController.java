@@ -11,10 +11,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import org.json.JSONArray;
+import org.json.JSONObject;
 
-import static com.linkednest.network.ClientUtils.buildLnpMessage;
-import static com.linkednest.network.ClientUtils.parseLnpResponseCode;
+import static com.linkednest.network.ClientUtils.isOk;
 
 /**
  * Placeholder — the real Settings page will be built later.
@@ -43,7 +42,7 @@ public class SettingsController extends BaseController {
 
     @FXML
     private void handleBackClicked() {
-        navigateTo("/com/linkednest/ui/controller/common/HomeView.fxml");
+        navigateTo("/com/linkednest/common/HomeView.fxml");
     }
 
     @FXML
@@ -75,30 +74,22 @@ public class SettingsController extends BaseController {
         //A thread to send the request to the server
         new Thread(() -> {
             try {
-                //making the login json data which will be sent to the server.
-                JSONArray loginArgs = new JSONArray();
-                loginArgs.put(currentPassword);
-                loginArgs.put(newPassword);
+                JSONObject data = new JSONObject();
+                data.put("current_password", currentPassword);
+                data.put("new_password", newPassword);
 
-                //build the message.
-                String payload = buildLnpMessage(104, loginArgs);
-                byte[] requestBytes = ClientSocket.encode(payload);
+                JSONObject response = ClientSocket.sendRequest("CHANGE_PASSWORD_REQUEST", data);
 
-                //send and receive back the response from the server (automatically decrypted in the func).
-                String responseString = ClientSocket.sendReceive(requestBytes);
-
-                //handle the message received.
-                int statusCode = parseLnpResponseCode(responseString);
                 Platform.runLater(() -> {
-                    if (statusCode == 400) {
-                        showAlert(Alert.AlertType.ERROR, "Success", "Password updated successfully.");
+                    if (isOk(response)) {
+                        showAlert(Alert.AlertType.INFORMATION, "Success", "Password updated successfully.");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Fail", "Password update failed.");
                     }
                 });
             } catch (Exception e) {
                 e.printStackTrace();
-                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to log in."));
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to update password."));
             }
         }).start();
 

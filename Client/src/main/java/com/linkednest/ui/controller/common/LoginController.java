@@ -10,7 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import org.json.JSONArray;
+import org.json.JSONObject;
 
 import static com.linkednest.network.ClientUtils.*;
 
@@ -45,26 +45,18 @@ public class LoginController extends BaseController {
 
         new Thread(() -> {
             try {
-                //making the login json data which will be sent to the server.
-                JSONArray loginArgs = new JSONArray();
-                loginArgs.put(email);
-                loginArgs.put(password);
+                JSONObject data = new JSONObject();
+                data.put("email", email);
+                data.put("password", password);
 
-                //build the message.
-                String payload = buildLnpMessage(101, loginArgs);
-                byte[] requestBytes = ClientSocket.encode(payload);
+                JSONObject response = ClientSocket.sendRequest("LOGIN_REQUEST", data);
 
-                //send and receive back the response from the server (automatically decrypted in the func).
-                String responseString = ClientSocket.sendReceive(requestBytes);
-
-                //handle the message received.
-                int statusCode = parseLnpResponseCode(responseString);
                 Platform.runLater(() -> {
-                    if (statusCode == 400) {
-                        JSONArray data = new JSONArray(parseLnpResponseData(responseString));
+                    if (isOk(response)) {
+                        JSONObject resData = getResponseData(response);
                         User.email = email;
-                        User.id = data.getString(1);
-                        User.username = data.getString(2);
+                        User.id = resData.getString("user_id");
+                        User.username = resData.getString("username");
                         switchScene("/com/linkednest/common/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Login Failed", "Failed to login.");
@@ -96,20 +88,19 @@ public class LoginController extends BaseController {
 
         new Thread(() -> {
             try {
-                JSONArray loginArgs = new JSONArray();
-                loginArgs.put(email);
-                loginArgs.put(name);
-                loginArgs.put(password);
+                JSONObject data = new JSONObject();
+                data.put("email", email);
+                data.put("username", name);
+                data.put("password", password);
 
-                String payload = buildLnpMessage(102, loginArgs);
-                byte[] requestBytes = ClientSocket.encode(payload);
-
-                String responseString = ClientSocket.sendReceive(requestBytes);
-
-                int statusCode = parseLnpResponseCode(responseString);
+                JSONObject response = ClientSocket.sendRequest("REGISTER_REQUEST", data);
 
                 Platform.runLater(() -> {
-                    if (statusCode == 400) {
+                    if (isOk(response)) {
+                        JSONObject resData = getResponseData(response);
+                        User.email = email;
+                        User.id = resData.getString("user_id");
+                        User.username = resData.optString("username", name);
                         switchScene("/com/linkednest/common/MainLayout.fxml");
                     } else {
                         showAlert(Alert.AlertType.ERROR, "Signup Failed", "Failed to signup.");

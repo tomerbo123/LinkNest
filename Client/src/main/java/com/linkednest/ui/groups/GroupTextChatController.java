@@ -10,6 +10,11 @@ public class GroupTextChatController extends BaseChatController {
     @FXML
     private void initialize() {
         Channel channel = ChannelSession.getCurrentChannel();
+        if (channel != null) {
+            ChatSession<Channel> session = new ChatSession<>(channel);
+            session.setChatID(channel.getID());
+            currentChatSession = session;
+        }
         chatNameLabel.setText(channel != null ? ("#  " + channel.getName()) : "Text Channel");
 
         // Keep the newest message in view as the list grows.

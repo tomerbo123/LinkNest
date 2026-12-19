@@ -16,53 +16,46 @@ import static com.linkednest.network.ClientUtils.*;
 public class MessageService implements IService{
 
     public String fetchConversationId(String friendId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(friendId);
+        JSONObject data = new JSONObject();
+        data.put("friend_id", friendId);
 
-        String payload = buildLnpMessage(299, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
+        JSONObject response = ClientSocket.sendRequest("GET_CONVERSATION_ID", data);
+        System.out.println(response);
 
-        String responseString = ClientSocket.sendReceive(requestBytes);
-        System.out.println(responseString);
-
-        return new JSONArray(parseLnpResponseData(responseString)).getString(0);
+        if (isOk(response)) {
+            return getResponseData(response).getString("conversation_id");
+        }
+        return null;
     }
 
     public JSONArray fetchMessages(String conv_id, int beforeID) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(conv_id);
-        args.put(beforeID);
+        JSONObject data = new JSONObject();
+        data.put("chat_id", conv_id);
+        data.put("before_id", beforeID);
 
-        String payload = buildLnpMessage(300, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        return new JSONArray(parseLnpResponseData(responseString));
+        JSONObject response = ClientSocket.sendRequest("FETCH_CHATS_REQUEST", data);
+        if (isOk(response)) {
+            return getResponseData(response).getJSONArray("messages");
+        }
+        return new JSONArray();
     }
 
-    public void setMuted(String conv_id, boolean muted) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(conv_id);
-        args.put(muted);
+    public boolean setMuted(String conv_id, boolean muted) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("chat_id", conv_id);
+        data.put("muted", muted);
 
-        String payload = buildLnpMessage(302, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
+        JSONObject response = ClientSocket.sendRequest("SET_MUTED_REQUEST", data);
+        return isOk(response);
     }
 
-    public int sendMessage(String conv_id, String text) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(conv_id);
-        args.put(text);
+    public boolean sendMessage(String conv_id, String text) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("chat_id", conv_id);
+        data.put("text", text);
 
-        String payload = buildLnpMessage(301, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        return parseLnpResponseCode(responseString);
+        JSONObject response = ClientSocket.sendRequest("SENDING_MESSAGE_REQUEST", data);
+        return isOk(response);
     }
 
     public static List<Message> parseMessages(JSONArray json) {

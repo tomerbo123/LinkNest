@@ -1,75 +1,65 @@
 package com.linkednest.network;
 
-import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class ClientUtils {
+
+    public static final int PROTOCOL_VERSION = 1;
+    public static final String STATUS_OK = "OK";
+
     /**
-     * Builds an outgoing LNP message.
-     * @param code The action code (e.g., 100 for Login)
-     * @param data The JSON array of arguments
-     * @return The formatted string to be sent
+     * Builds an outgoing JSON envelope.
+     * @param type The action name (e.g., "LOGIN_REQUEST")
+     * @param reqId The unique request ID (UUID)
+     * @param data The JSON object of named arguments (may be null)
+     * @return The formatted envelope JSONObject
      */
-    public static String buildLnpMessage(int code, JSONArray data) {
-        return "LNP\n" + code + "\n" + data.toString();
+    public static JSONObject buildEnvelope(String type, String reqId, JSONObject data) {
+        JSONObject envelope = new JSONObject();
+        envelope.put("version", PROTOCOL_VERSION);
+        envelope.put("type", type);
+        envelope.put("req_id", reqId);
+        envelope.put("data", data != null ? data : new JSONObject());
+        return envelope;
     }
 
     /**
-     * Parses an incoming LNP message.
-     * @param rawMessage The decrypted string received from the server
-     * @return The status code, or -1 if the protocol is invalid
+     * Extracts the status string from a server response envelope.
      */
-    public static int parseLnpResponseCode(String rawMessage) {
-        if (rawMessage == null) {
-            return -1;
+    public static String getResponseStatus(JSONObject response) {
+        if (response == null) {
+            return "ERROR";
         }
-        try {
-            String[] parts = rawMessage.split("\n", 3);
-            if (parts.length >= 3 && parts[0].equals("LNP")) {
-                return Integer.parseInt(parts[1]);
-            }
-        } catch (Exception e) {
-            System.err.println("Failed to parse LNP message: " + e.getMessage());
-        }
-        return -1; // Indicates a protocol error
+        return response.optString("status", "ERROR");
     }
 
     /**
-     * Parses an incoming LNP message.
-     * @param rawMessage The decrypted string received from the server
-     * @return The JsonObject of the data
+     * Returns true if the server response envelope has status "OK".
      */
-    public static String parseLnpResponseData(String rawMessage) {
-        if (rawMessage == null) {
+    public static boolean isOk(JSONObject response) {
+        return STATUS_OK.equals(getResponseStatus(response));
+    }
+
+    /**
+     * Extracts the "data" JSONObject from a server response envelope.
+     */
+    public static JSONObject getResponseData(JSONObject response) {
+        if (response == null || !response.has("data") || response.isNull("data")) {
+            return new JSONObject();
+        }
+        return response.getJSONObject("data");
+    }
+
+    /**
+     * Extracts the message type from a server envelope (supports both "type" and "msg_type").
+     */
+    public static String getEnvelopeType(JSONObject envelope) {
+        if (envelope == null) {
             return "";
         }
-        try {
-            String[] parts = rawMessage.split("\n", 3);
-            if (parts.length >= 3 && parts[0].equals("LNP")) {
-                return parts[2];
-            }
-        } catch (Exception e) {
-            System.err.println("Failed to parse LNP message: " + e.getMessage());
+        if (envelope.has("type")) {
+            return envelope.optString("type", "");
         }
-        return ""; // Indicates a protocol error
-    }
-
-    public static int parsePassiveSubCode(String message) {
-        if (message == null) {
-            return -1;
-        }
-        try {
-            String[] parts = message.split("\n", 4);   // LNP, 402, subCode, json
-            if (parts.length >= 4 && parts[0].trim().equals("LNP")) {
-                return Integer.parseInt(parts[2].trim());
-            }
-        } catch (Exception e) {
-            System.err.println("Failed to parse passive message: " + e.getMessage());
-        }
-        return -1; // protocol error
-    }
-
-    public static JSONArray parsePassiveData(String message) {
-        String[] parts = message.split("\n", 4);
-        return new JSONArray(parts[3]);
+        return envelope.optString("msg_type", "");
     }
 }

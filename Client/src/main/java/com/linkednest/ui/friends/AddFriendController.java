@@ -1,6 +1,5 @@
 package com.linkednest.ui.friends;
 
-import com.linkednest.network.CommunicationConstants;
 import com.linkednest.model.idables.Friend;
 import com.linkednest.service.FriendService;
 import com.linkednest.ui.controller.base.BaseController;
@@ -89,8 +88,8 @@ public class AddFriendController extends BaseController {
 
     private void handleAcceptRequest(Friend requester) {
         try{
-            int ans = friendService.acceptFriendRequest(requester.getID());
-            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+            boolean ok = friendService.acceptFriendRequest(requester.getID());
+            if (!ok) {
                 System.out.println("Failed to accept friend request");
             }
             loadFriendRequests();
@@ -101,8 +100,8 @@ public class AddFriendController extends BaseController {
 
     private void handleDeclineRequest(Friend requester) {
         try{
-            int ans = friendService.declineFriendRequest(requester.getID());
-            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+            boolean ok = friendService.declineFriendRequest(requester.getID());
+            if (!ok) {
                 System.out.println("Failed to decline friend request");
             }
             loadFriendRequests();
@@ -118,8 +117,8 @@ public class AddFriendController extends BaseController {
             return;
         }
 
-        int status = friendService.sendFriendRequest(friendId);
-        if (status == CommunicationConstants.ACTION_ALLOWED.code) {
+        boolean ok = friendService.sendFriendRequest(friendId);
+        if (ok) {
             Platform.runLater(() -> {showAlert(Alert.AlertType.CONFIRMATION, "Status", "Sent request successfully");});
         } else {
             Platform.runLater(() -> {showAlert(Alert.AlertType.ERROR, "Status", "ID is invalid");});

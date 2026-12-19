@@ -14,27 +14,41 @@ import java.util.Objects;
 
 public class TextMessageHandler extends PassiveMessageHandler {
 
-    public static final int CODE = 410;
+    public static final String TYPE = "PUSH_TEXT_MESSAGE";
 
     @Override
-    public int code() {
-        return CODE;
+    public String type() {
+        return TYPE;
     }
 
     @Override
-    public void handle(JSONArray data) {
-        JSONObject first = data.getJSONObject(0);
+    public void handle(JSONObject data) {
+        JSONArray messageArray;
+        if (data.has("messages")) {
+            messageArray = data.getJSONArray("messages");
+        } else if (data.has("message")) {
+            messageArray = new JSONArray().put(data.getJSONObject("message"));
+        } else {
+            messageArray = new JSONArray().put(data);
+        }
+
+        if (messageArray.isEmpty()) {
+            return;
+        }
+
+        JSONObject first = messageArray.getJSONObject(0);
         String chatId = first.getString("chatId");
 
-        List<Message> messages = MessageService_parse(data);
-        messages.removeIf(m -> Objects.equals(m.getSenderName(), User.id));
+        List<Message> messages = MessageService_parse(messageArray);
+        messages.removeIf(Message::isSentByMe);
         if (messages.isEmpty()) {
             return;
         }
 
         boolean shownInOpenChat = IncomingMessages.deliver(chatId, messages);
+        boolean isMuted = data.optBoolean("muted", false) || IncomingMessages.isMuted(chatId);
 
-        if (!shownInOpenChat) {
+        if (!shownInOpenChat && !isMuted) {
             Message last = messages.get(messages.size() - 1);
             Notifications.show(last.getSenderName(), last.getText());
         }

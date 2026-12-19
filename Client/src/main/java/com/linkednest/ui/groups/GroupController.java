@@ -32,6 +32,7 @@ public class GroupController extends BaseController {
     @FXML private VBox channelsContainer;
     @FXML private VBox addChannelBox;
     @FXML private TextField newChannelNameField;
+    @FXML private Button settingsButton;
 
     private boolean isOwner;
     private Group group;
@@ -51,6 +52,8 @@ public class GroupController extends BaseController {
 
         addChannelBox.setVisible(isOwner);
         addChannelBox.setManaged(isOwner);
+        settingsButton.setVisible(isOwner);
+        settingsButton.setManaged(isOwner);
 
         refreshGroupData();
     }
@@ -215,6 +218,14 @@ public class GroupController extends BaseController {
         navigateTo(channel.isVoice()
                 ? "/com/linkednest/groups/GroupVoiceChatView.fxml"
                 : "/com/linkednest/groups/GroupTextChatView.fxml");
+    }
+
+    @FXML
+    private void handleSettingsClicked() {
+        if (!isOwner) {
+            return;
+        }
+        navigateTo("/com/linkednest/groups/GroupSettingsView.fxml");
     }
 
     @FXML

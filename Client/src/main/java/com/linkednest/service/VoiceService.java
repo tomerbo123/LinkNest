@@ -26,31 +26,31 @@ public class VoiceService implements IService {
     public record CallConnectionInfo(String ipAddr, int port, String callId, byte[] symmetricKey) {}
 
     public CallConnectionInfo fetchCallConnectionInfo(String channelId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(channelId);
+        JSONObject data = new JSONObject();
+        data.put("chat_id", channelId);
 
-        String payload = buildLnpMessage(650, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
+        JSONObject response = ClientSocket.sendRequest("FETCH_UDP_PORT_REQUEST", data);
+        if (!isOk(response)) {
+            throw new Exception("Failed to fetch call connection info: " + getResponseStatus(response));
+        }
+        JSONObject resData = getResponseData(response);
 
-        String responseString = ClientSocket.sendReceive(requestBytes);
-        JSONArray response = new JSONArray(parseLnpResponseData(responseString));
-
-        String ipAddr = response.getString(0);
-        int port = response.getInt(1);
-        String callId = response.getString(2);
-        byte[] key = java.util.Base64.getDecoder().decode(response.getString(3));
+        String ipAddr = resData.getString("address");
+        int port = resData.getInt("port");
+        String callId = resData.getString("call_id");
+        byte[] key = java.util.Base64.getDecoder().decode(resData.getString("symmetric_key"));
         return new CallConnectionInfo(ipAddr, port, callId, key);
     }
 
     public JSONArray fetchParticipants(String channelId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(channelId);
+        JSONObject data = new JSONObject();
+        data.put("chat_id", channelId);
 
-        String payload = buildLnpMessage(651, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-        return new JSONArray(parseLnpResponseData(responseString));
+        JSONObject response = ClientSocket.sendRequest("FETCH_CALL_PARTICIPANTS_REQUEST", data);
+        if (isOk(response)) {
+            return getResponseData(response).getJSONArray("participants");
+        }
+        return new JSONArray();
     }
 
     public void joinChannel(String channelId, InetSocketAddress serverAddress, byte[] symmetricKey, VoiceEventListener listener) throws Exception {

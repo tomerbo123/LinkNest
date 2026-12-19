@@ -23,10 +23,13 @@ public class JoinGroupController extends BaseController {
         }
 
         try {
-            int val = groupService.joinGroup(groupId);
+            boolean joined = groupService.joinGroup(groupId);
             groupIdField.clear();
-            if (val == 400)
+            if (joined) {
                 showAlert(Alert.AlertType.INFORMATION, "INFO", "Joined group successfully.");
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Error", "Group not found. Please check the Group ID.");
+            }
         } catch (Exception e) {
             Platform.runLater(() -> showAlert(Alert.AlertType.ERROR, "Network Error", "Failed to send the join request."));
         }

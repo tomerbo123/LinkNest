@@ -1,14 +1,14 @@
 package com.linkednest.network.passive.handlers;
 
-import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
- * A passive ,essage handler to have handling for passive messages.
+ * A passive message handler for server push envelopes.
  */
 public abstract class PassiveMessageHandler {
 
-    /** The code the server puts in the passive message (e.g. Constants.C_P_TEXT). */
-    public abstract int code();
+    /** The push message type the server puts in the envelope (e.g. "PUSH_TEXT_MESSAGE"). */
+    public abstract String type();
 
-    public abstract void handle(JSONArray data) throws Exception;
+    public abstract void handle(JSONObject data) throws Exception;
 }

@@ -14,112 +14,83 @@ import static com.linkednest.network.ClientUtils.*;
 
 public class GroupService implements IService {
 
-    private JSONArray data;
+    private JSONObject groupData;
 
     public JSONArray fetchGroups() throws Exception {
-        JSONArray args = new JSONArray();
-
-        String payload = buildLnpMessage(500, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        int statusCode = parseLnpResponseCode(responseString);
-
-        if (statusCode == 400) {
-            return new JSONArray(parseLnpResponseData(responseString));
+        JSONObject response = ClientSocket.sendRequest("FETCH_GROUPS_REQUEST");
+        if (isOk(response)) {
+            return getResponseData(response).getJSONArray("groups");
         }
         return null;
     }
 
-    public int createGroup(String name) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(name);
+    public boolean createGroup(String name) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("name", name);
 
-        String payload = buildLnpMessage(501, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        return parseLnpResponseCode(responseString);
+        JSONObject response = ClientSocket.sendRequest("CREATING_GROUP_REQUEST", data);
+        return isOk(response);
     }
 
-    public int joinGroup(String groupId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(groupId);
+    public boolean joinGroup(String groupId) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("group_id", groupId);
 
-        String payload = buildLnpMessage(502, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        return parseLnpResponseCode(responseString);
+        JSONObject response = ClientSocket.sendRequest("JOINING_GROUP_REQUEST", data);
+        return isOk(response);
     }
 
-    public void leaveGroup(String groupId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(groupId);
+    public boolean leaveGroup(String groupId) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("group_id", groupId);
 
-        String payload = buildLnpMessage(0000, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-    }
-
-    private JSONObject firstGroupObject() {
-        if (data == null || data.length() == 0) {
-            return new JSONObject();
-        }
-        return data.getJSONObject(0);
+        JSONObject response = ClientSocket.sendRequest("EXIT_GROUP_REQUEST", data);
+        return isOk(response);
     }
 
     public void fetchGroupData(String groupId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(groupId);
+        JSONObject data = new JSONObject();
+        data.put("group_id", groupId);
 
-        String payload = buildLnpMessage(510, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
-
-        this.data =  new JSONArray(parseLnpResponseData(responseString));
+        JSONObject response = ClientSocket.sendRequest("GROUP_DATA_REQUEST", data);
+        if (isOk(response)) {
+            this.groupData = getResponseData(response).optJSONObject("group");
+        } else {
+            this.groupData = null;
+        }
     }
 
     public JSONArray fetchParticipants(String groupId) throws Exception {
-        JSONArray members = firstGroupObject().optJSONArray("members");
+        JSONArray members = groupData != null ? groupData.optJSONArray("members") : null;
         return members != null ? members : new JSONArray();
     }
 
     public JSONArray fetchChannels(String groupId) throws Exception {
-        JSONArray channels = firstGroupObject().optJSONArray("channels");
+        JSONArray channels = groupData != null ? groupData.optJSONArray("channels") : null;
         return channels != null ? channels : new JSONArray();
     }
 
     //2 functions which will only apply if you are the owner of the group.
 
-    public void createChannel(String groupId, String name, boolean voice) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(groupId);
-        args.put(name);
-        args.put(voice ? "VOICE" : "TEXT");
+    public boolean createChannel(String groupId, String name, boolean voice) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("group_id", groupId);
+        data.put("name", name);
+        data.put("channel_type", voice ? "VOICE" : "TEXT");
 
-        String payload = buildLnpMessage(551, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
+        JSONObject response = ClientSocket.sendRequest("CREATE_CHANNEL_REQUEST", data);
         System.out.println("Creating " + (voice ? "voice" : "text") + " channel '" + name + "' in group " + groupId);
+        return isOk(response);
     }
 
-    public void kickParticipant(String groupId, String userId) throws Exception {
-        JSONArray args = new JSONArray();
-        args.put(groupId);
-        args.put(userId);
+    public boolean kickParticipant(String groupId, String userId) throws Exception {
+        JSONObject data = new JSONObject();
+        data.put("group_id", groupId);
+        data.put("user_id", userId);
 
-        String payload = buildLnpMessage(552, args);
-        byte[] requestBytes = ClientSocket.encode(payload);
-
-        String responseString = ClientSocket.sendReceive(requestBytes);
+        JSONObject response = ClientSocket.sendRequest("KICK_MEMBER_REQUEST", data);
         System.out.println("Kicking " + userId + " from group " + groupId);
+        return isOk(response);
     }
 
     public static List<Group> parseGroups(JSONArray json) {

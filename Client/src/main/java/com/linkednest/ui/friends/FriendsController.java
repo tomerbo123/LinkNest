@@ -1,7 +1,6 @@
 package com.linkednest.ui.friends;
 
 import com.linkednest.model.AppState;
-import com.linkednest.network.CommunicationConstants;
 import com.linkednest.model.idables.Friend;
 import com.linkednest.service.FriendService;
 import com.linkednest.model.ChatSession;
@@ -89,8 +88,8 @@ public class FriendsController extends BaseController {
 
     private void handleRemoveFriend(Friend friend) {
         try{
-            int ans = friendService.removeFriend(friend.getID());
-            if (ans != CommunicationConstants.ACTION_ALLOWED.code) {
+            boolean ok = friendService.removeFriend(friend.getID());
+            if (!ok) {
                 System.out.println("Failed to remove friend");
             }
             loadFriends();
