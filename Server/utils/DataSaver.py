@@ -4,7 +4,6 @@ from threading import Lock
 
 class DataSaver[A, B]:
     def __init__(self):
-        # {client : identifier}
         self.data : dict[A, B] = {}
         self.mutex = Lock()
 
