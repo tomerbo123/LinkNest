@@ -1,5 +1,6 @@
 import socket
-from threading import Thread, Lock
+from threading import Thread
+import struct
 import traceback
 from dotenv import load_dotenv
 
@@ -17,6 +18,9 @@ from my_cryptography.cryptography import CryptoHandler
 logger_source = "SERVER"
 
 error_message = lambda e : f"An error occured while handling client: {e}"
+UNAUTHENTICATED_TYPES = {"LOGIN_REQUEST", "REGISTER_REQUEST"}
+UNAUTHORIZED = "UNAUTHORIZED"
+MAX_PAYLOAD_SIZE = 10 * 1024 * 1024
 
 class Server:
     def __init__(self):
@@ -65,60 +69,87 @@ class Server:
         except Exception as e:
             logger.critical(logger_source, error_message(e))
 
+    def recv_exact(self, client: socket.socket, n: int):
+        buf = bytearray()
+        while len(buf) < n:
+            chunk = client.recv(n - len(buf))
+            if not chunk:
+                raise ConnectionError("Client disconnected unexpectedly")
+            buf.extend(chunk)
+        return bytes(buf)
+
+    def recv_envelope(self, client: socket.socket) -> dict:
+        length_bytes = self.recv_exact(client, 4)
+        payload_len = struct.unpack(">I", length_bytes)[0]
+        if payload_len == 0 or payload_len > MAX_PAYLOAD_SIZE:
+            raise custom_errors.InvalidProtocolError(f"Invalid payload length: {payload_len}")
+        
+        encrypted = self.recv_exact(client, payload_len)
+        decrypted = self.cryptos.get(client).decrypt_with_symmetric_key(encrypted)
+        return json.loads(decrypted.decode())
+
+    def send_envelope(self, client: socket.socket, envelope: dict):
+        message = json.dumps(envelope).encode()
+        encrypted = self.cryptos.get(client).encrypt_with_symmetric_key(message)
+        header = struct.pack(">I", len(encrypted))
+        client.sendall(header + encrypted)
+
+
     def handle_client(self, client : socket.socket, addr : tuple):
-        logger.log(logger_source, f"Established Communication with CLIENT {addr}")
+            logger.log(logger_source, f"Established Communication with CLIENT {addr}")
+    
+            crashed = False
+            connected = False
+    
+            while not crashed:
+                try:
+                    envelope = self.recv_envelope(client)
+                    msg_type = envelope.get("type")
+                    req_id = envelope.get("req_id")
+                    logger.log(logger_source, f"Received message from CLIENT {addr}:  {envelope}")
 
-        crashed = False
-        connected = False
+                    
+                    if not msg_type:
+                        raise custom_errors.InvalidProtocolError("Missing msg_type")
+                    if not req_id:
+                        raise custom_errors.InvalidProtocolError("Missing req_id")
 
-        while not crashed:
-            try:
-                received = client.recv(1024)
-                if not received:
-                    raise custom_errors.BuggedPythonReceiving
-                
-                decrypted = self.cryptos.get(client).decrypt_with_symmetric_key(received).decode()
-                logger.log(logger_source, f"Received message from CLIENT {addr}:  {decrypted}")
-
-                splitted = decrypted.split("\n")
-
-                if splitted[0] != Constants.BASE_PROTOCOL or len(splitted) != 3:
-                    raise custom_errors.InvalidProtocolError
-
-                if splitted[1] == Constants.C_WATCHDOG:
-                    logger.log(logger_source, f"Received passive message from client: {addr}")
-                    continue
-
-                if not connected:
-                    if splitted[1] != Constants.C_CONNECTION and splitted[1] != Constants.C_NEW_USER:
-                        message = Constants.ACTION_NOT_ALLOWED + json.dumps([])
+                    if not connected and msg_type not in UNAUTHENTICATED_TYPES:
+                        response =  ServerUtils.construct_message(
+                            msg_type = f"{msg_type}_RESPONSE",
+                            status = UNAUTHORIZED,
+                            req_id = req_id,
+                            data = {"reason" : "Authentication required"}
+                        )
                     else:
-                        handler = self.ch.get(splitted[1])
-                        message = handler(splitted, client)
-                        if message.startswith(Constants.ACTION_ALLOWED):
-                            self.connected_users.add(client, json.loads(message.split("\n")[2])[1])    #this complex json.loads is the identifier part of the message.
-                            connected = True
-                else:
-                    handler = self.ch.get(splitted[1])
-                    if not handler:
-                        message = Constants.ACTION_NOT_ALLOWED + json.dumps([])
-                    else:
-                        message = handler(splitted, client)
+                        handler = self.ch.get(msg_type)
+                        if not handler:
+                            response =  ServerUtils.construct_message(
+                                msg_type = f"{msg_type}_RESPONSE",
+                                status = UNAUTHORIZED,
+                                req_id = req_id,
+                                data = {"reason" : f"Unknown message type: {msg_type}"}
+                            )
+                        else:
+                            response = handler(envelope, client)
+                            if not connected and response.get("status") == "OK":
+                                user_id = response["data"]["user_id"]
+                                self.connected_users.add(client, user_id)
+                                connected = True
+    
+                    logger.log(logger_source, f"Sending back to client {addr}: {response}")
+                    self.send_envelope(client, response)
+    
+                except Exception as e:
+                    crashed = True
+                    logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
 
-                logger.log(logger_source, f"Sending back to client {addr}: {message}")
-                encrypted = message.encode()
-                client.send(self.cryptos.get(client).encrypt_with_symmetric_key(encrypted))
-
-            except Exception as e:
-                crashed = True
-                logger.critical(logger_source, f"Client {addr} disconnected during communication: {e}, Trace: {traceback.format_exc()}")
-
-        self.ch.handle_disconnection()
-        self.connected_users.delete(client)
-        self.cryptos.delete(client)
-        client.close()
-
-        logger.warning(logger_source, f"Cleaned up connected client: {addr}")
+            self.ch.handle_disconnection()
+            self.connected_users.delete(client)
+            self.cryptos.delete(client)
+            client.close()
+    
+            logger.warning(logger_source, f"Cleaned up connected client: {addr}")
 
 if __name__ == "__main__":
     server = Server()
